@@ -1,0 +1,19 @@
+{
+    "zones":  {
+                  "contracts":  [
+                                    "src/types"
+                                ],
+                  "infra":  [
+                                "src/lib"
+                            ],
+                  "features":  [
+                                   "src/components",
+                                   "src/app"
+                               ],
+                  "bootstrap":  [
+
+                                ]
+              },
+    "max_test_lines":  500,
+    "max_lines":  300
+}
