@@ -26,8 +26,8 @@ export default function AboutPage() {
   return (
     <>
       {/* 首屏 */}
-      <section aria-labelledby="about-title" className="px-6">
-        <div className="mx-auto max-w-5xl pb-20 pt-24 md:pb-24 md:pt-32">
+      <section aria-labelledby="about-title">
+        <div className="page-wrap pb-20 pt-24 md:pb-24 md:pt-32">
           <div className="max-w-[44rem]">
             <Eyebrow>关于</Eyebrow>
             <h1
@@ -71,8 +71,11 @@ export default function AboutPage() {
         </div>
         <p className="mt-8 text-base leading-[1.8] text-[var(--color-text-secondary)]">
           具体怎么做，见{" "}
-          <Link href="/approach" className={linkClass}>
-            方法 →
+          <Link href="/approach" className={`${linkClass} inline-flex min-h-11 items-center gap-1`}>
+            方法
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" className="shrink-0">
+              <path d="M2 6h8M7 2.5 10.5 6 7 9.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+            </svg>
           </Link>
         </p>
       </Section>

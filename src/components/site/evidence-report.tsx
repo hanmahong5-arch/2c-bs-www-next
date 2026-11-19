@@ -5,6 +5,7 @@ import {
   evidenceReportFieldRows,
   type EvidenceReportInput,
 } from "@/lib/evidence-report";
+import { SampleMark } from "./icon-mark";
 import { ScopeSplit } from "./scope-split";
 
 export interface EvidenceReportProps {
@@ -43,10 +44,7 @@ export function EvidenceReport({ input, className = "" }: EvidenceReportProps) {
         </div>
       </div>
       <p className="mt-2 font-mono text-[11px] leading-[1.6] text-[var(--color-text-muted)]">
-        <span aria-hidden="true" className="text-[var(--lt-accent)]">
-          ●
-        </span>{" "}
-        示例 · 栏位留空，不是某一个月的报告
+        <SampleMark /> 示例 · 栏位留空，不是某一个月的报告
       </p>
       <ScopeSplit className="mt-10" included={EVIDENCE_REPORT_RECORDS} excluded={EVIDENCE_REPORT_NON_CLAIMS} />
     </div>

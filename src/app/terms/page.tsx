@@ -19,7 +19,8 @@ export default function TermsPage() {
   const site = siteProfile();
   if (site.id === "company") {
     return (
-      <div className="mx-auto max-w-3xl px-6 py-20 md:py-28">
+      <div className="page-wrap pb-20 pt-24 md:pb-28 md:pt-32">
+        <div className="max-w-[44rem]">
         <h1 className="mb-4 font-display text-3xl font-semibold tracking-[-0.02em] text-[var(--lt-ink)] md:text-4xl">
           合同
         </h1>
@@ -39,15 +40,15 @@ export default function TermsPage() {
           </p>
         </div>
         <div className="mt-16 border-t border-[var(--color-border)] pt-8">
-          <Link href="/" className="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]">
-            ← 返回首页
-          </Link>
+          <HomeLink muted />
+        </div>
         </div>
       </div>
     );
   }
   return (
-    <div className="mx-auto max-w-3xl px-6 pb-20 pt-24 md:pb-28 md:pt-32">
+    <div className="page-wrap pb-20 pt-24 md:pb-28 md:pt-32">
+      <div className="max-w-[44rem]">
       <h1 className="font-display text-[2.125rem] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--lt-ink)] md:text-[2.75rem] md:leading-[1.15]">
         服务条款
       </h1>
@@ -103,14 +104,28 @@ export default function TermsPage() {
       </div>
 
       <div className="mt-16 border-t border-[var(--lt-rule)] pt-8">
-        <Link
-          href="/"
-          className="text-sm text-[var(--lt-ink)] underline decoration-[var(--color-text-muted)] underline-offset-4 hover:decoration-[var(--lt-ink)]"
-        >
-          ← 返回首页
-        </Link>
+        <HomeLink />
+      </div>
       </div>
     </div>
+  );
+}
+
+function HomeLink({ muted = false }: { muted?: boolean }) {
+  return (
+    <Link
+      href="/"
+      className={
+        muted
+          ? "inline-flex min-h-11 items-center gap-1 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]"
+          : "inline-flex min-h-11 items-center gap-1 text-sm text-[var(--lt-ink)] underline decoration-[var(--color-text-muted)] underline-offset-4 hover:decoration-[var(--lt-ink)]"
+      }
+    >
+      <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true">
+        <path d="M10 6H2M5 2.5 1.5 6 5 9.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      </svg>
+      返回首页
+    </Link>
   );
 }
 

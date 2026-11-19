@@ -74,8 +74,8 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
   return (
     <>
-      <section aria-labelledby="blog-title" className="px-6">
-        <div className="mx-auto max-w-5xl pb-16 pt-24 md:pt-32">
+      <section aria-labelledby="blog-title">
+        <div className="page-wrap pb-16 pt-24 md:pt-32">
           <div className="max-w-[44rem]">
             <Eyebrow>更新日志</Eyebrow>
             <h1
@@ -214,8 +214,8 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
             rel="noopener noreferrer"
             className="text-[var(--lt-ink)] underline decoration-[var(--color-text-muted)] underline-offset-4 hover:decoration-[var(--lt-ink)]"
           >
-            docs.lurus.cn ↗
-            <NewWindowNote />
+            docs.lurus.cn
+            <NewWindowNote arrow />
           </a>
           。
         </p>

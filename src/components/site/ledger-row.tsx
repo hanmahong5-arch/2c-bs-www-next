@@ -1,3 +1,4 @@
+import { ExternalArrow } from "@/components/site/icon-mark";
 import { NewWindowNote } from "@/components/site/new-window-note";
 
 export interface LedgerRowProps {
@@ -10,7 +11,7 @@ export interface LedgerRowProps {
 }
 
 /**
- * 纸面账行：一行链接，左标签、右附注、末尾 ↗。
+ * 纸面账行：一行链接，左标签、右附注、末尾箭头。
  * 边用已经量过的灰色。发丝线在纸面上只有 1.35:1。悬停时边改成墨色。
  * 无填充、无阴影、无圆角、无光晕。整行可点。
  */
@@ -25,9 +26,7 @@ export function LedgerRow({ href, label, meta, className = "" }: LedgerRowProps)
       <span className="min-w-0 text-[15px] leading-[1.6]">{label}</span>
       <span className="ml-auto flex shrink-0 items-baseline gap-x-4">
         <span className="font-mono text-[12px] leading-[1.6] text-[var(--color-text-muted)]">{meta}</span>
-        <span aria-hidden="true" className="text-[13px] leading-none text-[var(--color-text-muted)]">
-          ↗
-        </span>
+        <ExternalArrow className="text-[var(--color-text-muted)]" />
       </span>
       {external ? <NewWindowNote /> : null}
     </a>

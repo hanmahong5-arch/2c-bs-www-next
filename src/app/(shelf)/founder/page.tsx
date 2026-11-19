@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Eyebrow, Lead, ProductHeader, Section } from "@/components/site";
+import { RuleMark } from "@/components/site/icon-mark";
 import { publicContact } from "@/lib/site-profile";
 import {
   RELEASES_BASE,
@@ -67,9 +68,7 @@ function SectionTitle({
 function Dash({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span aria-hidden="true" className="text-[var(--color-text-muted)]">
-        —
-      </span>
+      <RuleMark />
       <span>{children}</span>
     </li>
   );

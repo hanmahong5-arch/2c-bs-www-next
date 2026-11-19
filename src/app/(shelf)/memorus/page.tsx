@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EvidenceLine, EvidenceList, Eyebrow, Lead, NextStep, ProductHeader, Section } from "@/components/site";
+import { RuleMark } from "@/components/site/icon-mark";
 import { NewWindowNote } from "@/components/site/new-window-note";
 import { publicContact } from "@/lib/site-profile";
 import { AsOfDemo } from "./asof-demo";
@@ -50,9 +51,7 @@ function SectionTitle({ id, eyebrow, children }: { id: string; eyebrow: string; 
 function Item({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span aria-hidden="true" className="text-[var(--color-text-muted)]">
-        —
-      </span>
+      <RuleMark />
       <span>{children}</span>
     </li>
   );
@@ -116,8 +115,7 @@ export default function MemorusPage() {
           nextStep: "先看基准与文档；要试点，邮件说明现有 AI 栈与记忆需求。尚未上公共包仓库。",
         }}
       />
-      <div className="px-6">
-        <div className="mx-auto max-w-5xl pb-16 md:pb-24">
+      <div className="page-wrap pb-16 md:pb-24">
           <dl className="grid border-y border-[var(--lt-rule)] md:grid-cols-3">
             {HERO_STATS.map((s) => (
               <div
@@ -144,7 +142,6 @@ export default function MemorusPage() {
               <code>{`memorus-r search "项目预算"`}</code>
             </pre>
           </figure>
-        </div>
       </div>
 
       {/* S2 痛点 → 能力 */}
@@ -158,8 +155,11 @@ export default function MemorusPage() {
               <p className={th}>问题</p>
               <p className="mt-2 font-display text-lg font-semibold text-[var(--color-text-secondary)]">{p.pain}</p>
               <p className="mt-1 text-[15px] leading-[1.7] text-[var(--color-text-secondary)]">{p.painDetail}</p>
-              <p className={`${th} mt-6`}>
-                <span aria-hidden="true">↓ </span>Memorus
+              <p className={`${th} mt-6 inline-flex items-center gap-2`}>
+                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" className="text-[var(--lt-ink)]">
+                  <path d="M6 1.5v9M3.2 7.6 6 10.2l2.8-2.6" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                </svg>
+                Memorus
               </p>
               <p className="mt-2 font-display text-lg font-semibold text-[var(--lt-ink)]">{p.answer}</p>
               <p className="mt-1 text-[15px] leading-[1.7] text-[var(--lt-ink)]">{p.answerDetail}</p>

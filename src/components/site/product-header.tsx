@@ -38,9 +38,8 @@ export function ProductHeader({
   access,
 }: ProductHeaderProps) {
   return (
-    <div className="px-6">
-      <div className="mx-auto max-w-5xl pb-14 pt-20 md:pb-20 md:pt-28">
-        <div className="max-w-[44rem]">
+    <div className="page-wrap pb-14 pt-20 md:pb-20 md:pt-28">
+      <div className="max-w-[44rem]">
           <Eyebrow>{eyebrow}</Eyebrow>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <BrandMark line={mark} className="h-12 w-12 md:h-14 md:w-14" />
@@ -67,7 +66,6 @@ export function ProductHeader({
             </figcaption>
           </figure>
         )}
-      </div>
     </div>
   );
 }

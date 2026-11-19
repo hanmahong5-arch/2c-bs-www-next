@@ -9,6 +9,7 @@ test("the new-window note is read aloud and the arrow is hidden from that readin
 
   const marked = renderToStaticMarkup(<NewWindowNote arrow />);
   expect(marked).toContain('aria-hidden="true"');
-  expect(marked).toContain("↗");
+  expect(marked).toContain("<svg");
+  expect(marked).not.toContain("↗");
   expect(marked).toContain(NEW_WINDOW_LABEL);
 });

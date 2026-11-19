@@ -15,7 +15,7 @@ export interface SectionProps {
 
 const widthMap = {
   prose: "max-w-[44rem]",
-  wide: "max-w-5xl",
+  wide: "max-w-none",
 } as const;
 
 /** 页面区块：左对齐、窄栏、大留白、可选顶部细线。纯服务端组件，无动效。 */
@@ -31,10 +31,10 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`scroll-mt-20 px-6 ${className}`}
+      className={`scroll-mt-20 ${className}`}
     >
       <div
-        className={`mx-auto max-w-5xl py-16 md:py-24 ${
+        className={`page-wrap py-16 md:py-24 ${
           rule ? "border-t border-[var(--lt-rule)]" : ""
         }`}
       >

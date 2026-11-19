@@ -31,11 +31,49 @@ function SectionTitle({ id, eyebrow, children }: { id: string; eyebrow: string; 
 function Item({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span aria-hidden="true" className="text-[var(--color-text-muted)]">
-        —
-      </span>
+      <svg
+        viewBox="0 0 12 12"
+        width="12"
+        height="12"
+        aria-hidden="true"
+        className="mt-[0.55em] shrink-0 text-[var(--color-text-muted)]"
+      >
+        <path d="M1 6h10" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      </svg>
       <span>{children}</span>
     </li>
+  );
+}
+
+const DESK_ROWS: readonly { name: string; place: string; note: string }[] = [
+  { name: "Claude Code", place: "配置", note: "表单与文本，带校验" },
+  { name: "Codex", place: "配置", note: "和上面同一处" },
+  { name: "Gemini CLI", place: "配置", note: "预设放在同一张表" },
+  { name: "本机网关", place: "转发", note: "出错时换备用线路" },
+  { name: "快照", place: "还原", note: "改坏了回到上一份" },
+];
+
+/** 桌面上那几行。标题栏写明示例，不写成正在跑的账单。 */
+function SwitchDesk() {
+  return (
+    <div className="border border-[var(--color-text-muted)] bg-[var(--lt-paper)]">
+      <div className="flex items-center justify-between border-b border-[var(--lt-rule)] px-4 py-2 font-mono text-[11px] tracking-[0.14em] text-[var(--color-text-muted)]">
+        <span>Switch</span>
+        <span>示例</span>
+      </div>
+      <ul>
+        {DESK_ROWS.map((row) => (
+          <li
+            key={row.name}
+            className="grid grid-cols-1 gap-1 border-b border-[var(--lt-rule)] px-4 py-3 last:border-b-0 sm:grid-cols-[8.5rem_4.5rem_1fr] sm:items-baseline sm:gap-3"
+          >
+            <span className="font-medium text-[var(--lt-ink)]">{row.name}</span>
+            <span className="font-mono text-[12px] text-[var(--color-text-muted)]">{row.place}</span>
+            <span className="text-[15px] leading-[1.6] text-[var(--color-text-secondary)]">{row.note}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -58,14 +96,24 @@ export default function SwitchPage() {
             },
           ],
           nextStep:
-            "安装 → 在 Switch 里登录 Lurus 账号 →（若有推广码）在「开始」页填写，注册 7 天内、只能填一次；已安装可用推广链接里的「在 Switch 中打开」。",
+            "安装，然后在 Switch 里登录 Lurus 账号。若有推广码，在「开始」页填写，注册 7 天内、只能填一次；已安装可用推广链接里的「在 Switch 中打开」。",
         }}
       />
-      <div className="px-6">
-        <div className="mx-auto max-w-5xl pb-2">
-          <ReferralNotice />
-        </div>
+      <div className="page-wrap pb-2">
+        <ReferralNotice />
       </div>
+
+      <Section id="desk" width="wide" labelledBy="desk-title">
+        <SectionTitle id="desk-title" eyebrow="桌面">
+          配置、网关和快照在同一张桌上。
+        </SectionTitle>
+        <Lead className="mt-6">
+          下面是那几行的样子。这里不写用量，安装包在下载一节。
+        </Lead>
+        <div className="mt-10">
+          <SwitchDesk />
+        </div>
+      </Section>
 
       <Section id="what" labelledBy="what-title">
         <SectionTitle id="what-title" eyebrow="能做什么">

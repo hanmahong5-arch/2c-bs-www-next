@@ -12,6 +12,7 @@ import {
   ScopeSplit,
   Section,
 } from "@/components/site";
+import { RuleMark, SampleMark } from "@/components/site/icon-mark";
 import { NewWindowNote } from "@/components/site/new-window-note";
 import { EVIDENCE_REPORT_INTRO } from "@/lib/evidence-report";
 import { siteProfile } from "@/lib/site-profile";
@@ -60,7 +61,7 @@ function Code({ children }: { children: React.ReactNode }) {
 function Dash({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span aria-hidden="true" className="text-[var(--color-text-muted)]">—</span>
+      <RuleMark />
       <span>{children}</span>
     </li>
   );
@@ -262,10 +263,7 @@ export default function WitnessPage() {
           </div>
         </div>
         <p className="mt-2 font-mono text-[11px] leading-[1.6] text-[var(--color-text-muted)]">
-          <span aria-hidden="true" className="text-[var(--lt-accent)]">
-            ●
-          </span>{" "}
-          定义 · 这一格留空，不是某一次演练
+          <SampleMark /> 定义 · 这一格留空，不是某一次演练
         </p>
         <ScopeSplit className="mt-8" included={measure.measured} excluded={measure.notMeasured} />
       </Section>

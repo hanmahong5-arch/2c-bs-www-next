@@ -17,8 +17,8 @@ export default function LucrumPage() {
   const contact = publicContact();
   return (
     <>
-      <section aria-labelledby="lucrum-title" className="px-6">
-        <div className="mx-auto max-w-5xl pb-16 pt-24 md:pt-32">
+      <section aria-labelledby="lucrum-title">
+        <div className="page-wrap pb-16 pt-24 md:pt-32">
           <div className="max-w-[44rem]">
             <Eyebrow>产品 · 冻结维护</Eyebrow>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">

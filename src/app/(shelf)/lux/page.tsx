@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Eyebrow, Lead, ProductHeader, Section } from "@/components/site";
+import { RuleMark } from "@/components/site/icon-mark";
 import { publicContact } from "@/lib/site-profile";
 
 // /lux：编码 Agent CLI（@lurus/lux）。事实出处：2c-cli-lux docs/PRODUCT.md、
@@ -45,9 +46,7 @@ function SectionTitle({
 function Dash({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span aria-hidden="true" className="text-[var(--color-text-muted)]">
-        —
-      </span>
+      <RuleMark />
       <span>{children}</span>
     </li>
   );

@@ -4,7 +4,7 @@
  *
  * Section({ id?, children, width?: "prose" | "wide" = "prose", rule?: boolean = true,
  *           labelledBy?, className? })
- *   页面区块。左对齐，外框 max-w-5xl + px-6；正文栏 prose≈44rem / wide=整宽；
+ *   页面区块。左对齐，外框 page-wrap（与页眉页脚同一栏宽）；正文栏 prose≈44rem / wide=整宽；
  *   rule=true 在区块顶部画一条细线。
  *
  * Eyebrow({ children, as?: "p" | "span" | "div" = "p", id?, className? })

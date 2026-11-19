@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CommandPaletteTrigger, MobilePaletteButton } from "@/components/command-palette";
 import { BrandLockup } from "@/components/brand-mark";
+import { ExternalArrow } from "@/components/site/icon-mark";
 import { NewWindowNote } from "@/components/site/new-window-note";
 import { themeColor } from "@/lib/theme-chrome";
 
@@ -34,6 +35,31 @@ function setDarkMode(next: boolean) {
   themeListeners.forEach((l) => l());
 }
 
+function ThemeGlyph({ dark }: { dark: boolean }) {
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" className="text-[var(--lt-ink)]">
+      {dark ? (
+        <>
+          <circle cx="8" cy="8" r="2.3" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <path
+            d="M8 1.6v1.7M8 12.7v1.7M1.6 8h1.7M12.7 8h1.7M3.5 3.5l1.2 1.2M11.3 11.3l1.2 1.2M12.5 3.5l-1.2 1.2M4.7 11.3l-1.2 1.2"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          />
+        </>
+      ) : (
+        <path
+          d="M9.1 2.1a4.7 4.7 0 1 0 4.5 6.3A3.7 3.7 0 0 1 9.1 2.1Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+      )}
+    </svg>
+  );
+}
+
 function ThemeToggle() {
   const dark = useSyncExternalStore(subscribeTheme, getDarkSnapshot, getServerDarkSnapshot);
   return (
@@ -43,7 +69,7 @@ function ThemeToggle() {
       aria-label={dark ? "切换到浅色模式" : "切换到深色模式"}
       className={`p-2 font-mono text-[11px] text-[var(--color-text-muted)] transition-colors hover:text-[var(--lt-ink)] ${focusInk}`}
     >
-      <span aria-hidden="true">{dark ? "○" : "●"}</span>
+      <ThemeGlyph dark={dark} />
     </button>
   );
 }
@@ -109,9 +135,7 @@ function NavLink({
         className={`${className} ${tone} ${focusInk}`}
       >
         {item.name}
-        <span aria-hidden="true" className="ml-0.5 text-[var(--color-text-muted)]">
-          ↗
-        </span>
+        <ExternalArrow className="text-[var(--color-text-muted)]" />
         <span className="sr-only">（新窗口打开）</span>
       </a>
     );
@@ -183,7 +207,7 @@ export function Header({
           : "sticky top-0 z-50 border-b border-[var(--lt-rule)] bg-[var(--lt-paper)]"
       }
     >
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
+      <div className="page-wrap flex h-14 items-center justify-between">
         <Link
           href="/"
           aria-label={homeLabel}
@@ -193,7 +217,7 @@ export function Header({
           <BrandLockup />
         </Link>
 
-        <nav aria-label="主导航" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="主导航" className="hidden items-center gap-6 lg:flex">
           {nav.map((item) => (
             <NavLink
               key={item.href}
@@ -204,7 +228,7 @@ export function Header({
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-4 lg:flex">
           <CommandPaletteTrigger />
           <a
             href={LOGIN_URL}
@@ -221,7 +245,7 @@ export function Header({
         <button
           ref={menuButtonRef}
           type="button"
-          className={`p-2 text-sm text-[var(--color-text-secondary)] md:hidden ${focusInk}`}
+          className={`p-2 text-sm text-[var(--color-text-secondary)] lg:hidden ${focusInk}`}
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-nav"
@@ -234,9 +258,9 @@ export function Header({
         <nav
           id="mobile-nav"
           aria-label="主导航"
-          className="border-t border-[var(--lt-rule)] bg-[var(--lt-paper)] md:hidden"
+          className="border-t border-[var(--lt-rule)] bg-[var(--lt-paper)] lg:hidden"
         >
-          <ul className="mx-auto max-w-5xl px-6 py-2">
+          <ul className="page-wrap py-2">
             {nav.map((item) => (
               <li key={item.href} className="border-b border-[var(--lt-rule)] last:border-b-0">
                 <NavLink
@@ -248,7 +272,7 @@ export function Header({
               </li>
             ))}
           </ul>
-          <div className="mx-auto flex max-w-5xl items-center justify-between px-6 pb-4">
+          <div className="page-wrap flex items-center justify-between pb-4">
             <div className="flex items-center gap-4">
               <MobilePaletteButton onOpen={() => setOpen(false)} />
               <a

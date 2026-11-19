@@ -61,7 +61,7 @@ function footerLinks(
 }
 
 const linkClass =
-  "focus-ink text-[13px] text-[var(--lt-ink)]/70 hover:text-[var(--lt-ink)] hover:underline underline-offset-4";
+  "focus-ink inline-flex min-h-11 items-center text-[13px] text-[var(--lt-ink)]/70 hover:text-[var(--lt-ink)] hover:underline underline-offset-4";
 
 function FooterAnchor({ link }: { link: FooterLink }) {
   const external = link.href.startsWith("http");
@@ -89,8 +89,8 @@ export function Footer() {
   const year = new Date().getFullYear();
   const groups = footerLinks(site.contactEmail, site.id);
   return (
-    <footer className="px-6">
-      <div className="mx-auto max-w-5xl border-t border-[var(--lt-rule)] py-14">
+    <footer>
+      <div className="page-wrap border-t border-[var(--lt-rule)] py-14">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div className="col-span-2 md:col-span-1">
             <BrandLockup className="[&>span]:text-base" />
@@ -119,7 +119,7 @@ export function Footer() {
           <p>&copy; {year} LurusTech。保留所有权利。</p>
           {site.id === "personal" ? <p>Lurus Hub 基于开源 New API，AGPLv3。</p> : null}
 
-          {/* 只挂当前面孔已取得的备案号。公司号未下发时这一行不出现。 */}
+          {/* 当前面孔的备案链接。公司未设置 COMPANY_* 时仍用与个人站相同的两个号。 */}
           {site.beian.length > 0 ? (
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               {site.beian.map((item, i) => (

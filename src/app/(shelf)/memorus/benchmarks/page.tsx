@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Disclosure, Eyebrow, Lead, Section } from "@/components/site";
 import { BrandMark } from "@/components/brand-mark";
+import { OutcomeMark, RuleMark } from "@/components/site/icon-mark";
 import { NewWindowNote } from "@/components/site/new-window-note";
 import {
   BarChart,
@@ -104,15 +105,12 @@ function H3({ children, first = false }: { children: React.ReactNode; first?: bo
 function Item({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span aria-hidden="true" className="text-[var(--color-text-muted)]">
-        —
-      </span>
+      <RuleMark />
       <span>{children}</span>
     </li>
   );
 }
 
-/** 正文列表：与产品页一致的破折号列表。 */
 function List({ children }: { children: React.ReactNode }) {
   return (
     <ul className="mt-6 max-w-[64ch] space-y-3 text-base leading-[1.8] text-[var(--color-text-secondary)]">
@@ -184,8 +182,7 @@ export default function BenchmarksPage() {
   return (
     <>
       {/* 1 标题区：页面唯一 h1 + 三个主数 */}
-      <div className="px-6">
-        <div className="mx-auto max-w-5xl pb-14 pt-20 md:pb-20 md:pt-28">
+      <div className="page-wrap pb-14 pt-20 md:pb-20 md:pt-28">
           <div className="max-w-[44rem]">
             <Eyebrow>Memorus · 公开基准报告</Eyebrow>
             <div className="mt-4 flex items-center gap-4">
@@ -244,7 +241,6 @@ export default function BenchmarksPage() {
               ))}
             </ul>
           </nav>
-        </div>
       </div>
 
       {/* 2 一次真实检索：B 提供的 3D 场景 */}
@@ -652,9 +648,7 @@ export default function BenchmarksPage() {
               p.actual,
               <span key="r">
                 <span className="font-medium text-[var(--lt-ink)]">
-                  <span aria-hidden="true" className={p.hit ? "text-[var(--lt-ok)]" : "text-[var(--lt-err)]"}>
-                    {p.hit ? "✓" : "✗"}
-                  </span>{" "}
+                  <OutcomeMark hit={p.hit} />{" "}
                   {p.hit ? "命中" : "落空"}
                 </span>
                 {"note" in p && p.note ? (

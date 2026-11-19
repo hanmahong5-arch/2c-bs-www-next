@@ -1,5 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+/**
+ * kind: software. 卖的是可核对的恢复与证据，买的人是已经有系统在跑的人。
+ * brand: 暖纸 #F5F2E8 / 墨 #14130F / 强调 #FF5D1F，走 @lurus/design，不换一套字体。
+ * hero: 个人站用客户自己的山脊（photo）；公司站同一张山脊旁放月报三行（split + ui）。
+ * motion: 首屏进场一次，无倾斜，无滚动淡入，山脊不循环。
+ * voice: technical-dry。房子里的词：恢复、证据、成熟度、未采样。不新编客户和数字。
+ */
 import {
   Disclosure,
   EvidenceLine,
@@ -19,7 +26,7 @@ import { changelogAnchor } from "@/lib/changelog-rss";
 import { siteProfile } from "@/lib/site-profile";
 
 // 首页结构共用。文案按 SITE_PROFILE 分个人站 / 公司站。
-// 三件事 → 三层手段 → 一行证据 → 近况 → 边界。
+// 三件事 三层手段 一行证据 近况 边界。
 // 近况只取更新日志真源的前三条。不写价格、客户名、编造数字。
 // 证据带下只链已核对的公开入口，不把示例行改成实测，也不在首页重述价目数字。
 
@@ -152,13 +159,27 @@ function SectionTitle({ id, eyebrow, children }: { id: string; eyebrow: string; 
   );
 }
 
+/** Keep the three layer names on one line so a narrow column does not open on "/RUS". */
+function LayerNames({ text }: { text: string }) {
+  const token = "LURUS / URUS / RUS";
+  const at = text.indexOf(token);
+  if (at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="whitespace-nowrap">{token}</span>
+      {text.slice(at + token.length)}
+    </>
+  );
+}
+
 /** Typographic peel: the faint letters are a graphic. The active syllable is the name. */
 function LayerWord({ code }: { code: Layer["code"] }) {
   const full = "LURUS";
   const start = code === "LURUS" ? 0 : full.indexOf(code);
   const end = start + code.length;
   return (
-    <span className="font-display text-[2rem] font-semibold tracking-[0.12em] md:text-[2.75rem]">
+    <span className="font-display text-[1.75rem] font-semibold tracking-[0.1em] md:text-[2.25rem]">
       <span className="sr-only">{code}</span>
       <span aria-hidden="true">
         <span className="text-[var(--lt-ink)]/25">{full.slice(0, start)}</span>
@@ -172,11 +193,50 @@ function LayerWord({ code }: { code: Layer["code"] }) {
 function Dash({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span aria-hidden="true" className="text-[var(--color-text-muted)]">
-        —
-      </span>
+      <svg
+        viewBox="0 0 12 12"
+        width="12"
+        height="12"
+        aria-hidden="true"
+        className="mt-[0.55em] shrink-0 text-[var(--color-text-muted)]"
+      >
+        <path d="M1 6h10" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      </svg>
       <span>{children}</span>
     </li>
+  );
+}
+
+/** 公司站首屏右侧：月报长什么样。标题栏里写明示例，不装成客户数据。 */
+function HeroSample() {
+  return (
+    <div className="border border-[var(--color-text-muted)] bg-[var(--lt-paper)]">
+      <div className="flex items-center justify-between border-b border-[var(--lt-rule)] px-4 py-2 font-mono text-[11px] tracking-[0.14em] text-[var(--color-text-muted)]">
+        <span>月报三行</span>
+        <span>示例</span>
+      </div>
+      <div className="space-y-3 px-4 py-4">
+        <EvidenceLine
+          name="platform-core"
+          version="v1.4.2"
+          status="ok"
+          source="版本来自服务自报 · 健康来自自省实证"
+          age="12 秒前"
+        />
+        <EvidenceLine
+          name="客户自建 supabase"
+          version="?"
+          status="warn"
+          label="正常（推断）"
+          source="版本未知 · 健康为黑盒推断（仅可达性）"
+        />
+        <EvidenceLine
+          name="nginx vhost"
+          status="stale"
+          source="采集器 3 小时未上报 —— 这不是「正常」，是「不知道」"
+        />
+      </div>
+    </div>
   );
 }
 
@@ -193,10 +253,11 @@ export default function Home() {
       {/* 首页满幅用抽象山脊，不是商标。个人站让脊线露出来；公司站罩纸，版式不动。 */}
       <section
         aria-labelledby="home-offer"
+        data-enter=""
         className={
           site.id === "personal"
-            ? "personal-hero relative isolate -mt-14 overflow-hidden border-b border-[var(--lt-rule)]"
-            : "relative isolate overflow-hidden border-b border-[var(--lt-rule)]"
+            ? "personal-hero relative isolate -mt-14 overflow-hidden"
+            : "relative isolate min-h-[calc(100svh-3.5rem)] overflow-hidden border-b border-[var(--lt-rule)]"
         }
       >
         <Image
@@ -221,11 +282,7 @@ export default function Home() {
           <>
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[var(--lt-paper)] from-0% via-[var(--lt-paper)]/80 via-42% to-transparent to-90%"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[var(--lt-paper)] from-0% via-[var(--lt-paper)]/25 via-32% to-transparent to-58%"
+              className="absolute inset-0 bg-gradient-to-r from-[var(--lt-paper)] from-0% via-[var(--lt-paper)]/82 via-40% to-[var(--lt-paper)]/15"
             />
           </>
         )}
@@ -233,11 +290,11 @@ export default function Home() {
         <div
           className={
             site.id === "personal"
-              ? "relative mx-auto flex min-h-[100svh] max-w-5xl flex-col px-6 pb-28 pt-28 md:pb-36 md:pt-40"
-              : "relative mx-auto flex max-w-5xl flex-col justify-end px-6 pb-12 pt-14 md:min-h-[min(92vh,52rem)] md:pb-24 md:pt-28"
+              ? "page-wrap relative flex h-[calc(100svh-2px)] flex-col pb-16 pt-24 md:pb-20 md:pt-28"
+              : "page-wrap relative grid min-h-[calc(100svh-3.5rem)] content-start items-start gap-12 pb-16 pt-16 md:grid-cols-2 md:gap-16 md:pt-24"
           }
         >
-          <div className="max-w-[38rem]">
+          <div className={site.id === "personal" ? "max-w-[26rem]" : "max-w-[38rem]"}>
             <p className="hero-enter-up flex items-center gap-3">
               <BrandMark
                 line="crystal"
@@ -272,6 +329,11 @@ export default function Home() {
             >
               {site.homeLead}
             </p>
+            {site.id === "personal" ? (
+              <p className="hero-enter-up mt-4 text-[15px] text-[var(--lt-ink)]">
+                Switch 的 Windows 版可以下载。
+              </p>
+            ) : null}
             <div
               className="hero-enter-up mt-8 flex flex-wrap items-center gap-3"
               style={{ animationDelay: "280ms" }}
@@ -297,11 +359,16 @@ export default function Home() {
               )}
             </div>
           </div>
+          {site.id === "company" ? (
+            <div className="hidden md:block md:pt-8">
+              <HeroSample />
+            </div>
+          ) : null}
         </div>
       </section>
 
       {/* ── 做事时的三件判据 ── */}
-      <Section id="how" labelledBy="how-title">
+      <Section id="how" width={site.id === "personal" ? "wide" : "prose"} labelledBy="how-title">
         <SectionTitle id="how-title" eyebrow="做事时的三件判据">
           看清状态，执行留痕，用恢复证明备份。
         </SectionTitle>
@@ -310,6 +377,40 @@ export default function Home() {
             ? "验收时对这三行：状态说得清来历，改动可以回放，备份用一次真恢复来证明。"
             : "我用这三行判断稳不稳：状态说得清来历，改动可以回放，备份用一次真恢复来证明。"}
         </Lead>
+        {site.id === "personal" ? (
+          <ol className="mt-12 grid border-t border-[var(--lt-rule)] md:grid-cols-3">
+            <li className="border-b border-[var(--lt-rule)] py-8 md:border-b-0 md:border-r md:pr-8">
+              <p className="font-display text-[1.625rem] font-semibold leading-[1.2] text-[var(--lt-ink)]">观测</p>
+              <p className="mt-3 text-[15px] leading-[1.7] text-[var(--lt-ink)]">月报里的「正常」，要说清凭什么。</p>
+              <p className="mt-4 text-[15px] leading-[1.75] text-[var(--color-text-secondary)]">
+                在你的环境里放只读采集器，另从一台不在被测机器上的主机做外部探测。采样缺了就记为「未采样」，不写成正常。试点目前只运行在我们自己的环境里。
+              </p>
+              <p className="mt-6">
+                <QuietLink href="/witness">见证</QuietLink>
+              </p>
+            </li>
+            <li className="border-b border-[var(--lt-rule)] py-8 md:border-b-0 md:border-r md:px-8">
+              <p className="font-display text-[1.625rem] font-semibold leading-[1.2] text-[var(--lt-ink)]">执行</p>
+              <p className="mt-3 text-[15px] leading-[1.7] text-[var(--lt-ink)]">先审批，再动手，过程可回放。</p>
+              <p className="mt-4 text-[15px] leading-[1.75] text-[var(--color-text-secondary)]">
+                需要在你的环境里动手时，先审批，再执行；执行过程逐步写入日志，进程崩溃后从日志恢复，事后可以逐步回放。计划由 Kova <MaturityChip level="早期试点" /> 承担；今天这些动作仍由独立脚本完成。
+              </p>
+              <p className="mt-6">
+                <QuietLink href="/kova">Kova</QuietLink>
+              </p>
+            </li>
+            <li className="py-8 md:pl-8">
+              <p className="font-display text-[1.625rem] font-semibold leading-[1.2] text-[var(--lt-ink)]">回放</p>
+              <p className="mt-3 text-[15px] leading-[1.7] text-[var(--lt-ink)]">每月真恢复一次，再写进月报。</p>
+              <p className="mt-4 text-[15px] leading-[1.75] text-[var(--color-text-secondary)]">
+                备份文件在，只说明有备份。判据只有一个：真的恢复一次，再逐表核对行数。每月做一次，并出一份月报，每个数字写明怎么测。
+              </p>
+              <p className="mt-6">
+                <QuietLink href="/approach">方法</QuietLink>
+              </p>
+            </li>
+          </ol>
+        ) : (
         <div className="mt-10">
           <Disclosure summary={<span className="text-[1.0625rem]">观测：月报里的「正常」，要说清凭什么。</span>}>
             <p>
@@ -317,7 +418,7 @@ export default function Home() {
               采样缺了就记为「未采样」，不写成正常。试点目前只运行在我们自己的环境里。
             </p>
             <p className="mt-2">
-              <QuietLink href="/witness">见证 →</QuietLink>
+              <QuietLink href="/witness">见证</QuietLink>
             </p>
           </Disclosure>
           <Disclosure summary={<span className="text-[1.0625rem]">执行：先审批，再动手，过程可回放。</span>}>
@@ -327,7 +428,7 @@ export default function Home() {
               <MaturityChip level="早期试点" /> 承担；今天这些动作仍由独立脚本完成。
             </p>
             <p className="mt-2">
-              <QuietLink href="/kova">Kova →</QuietLink>
+              <QuietLink href="/kova">Kova</QuietLink>
             </p>
           </Disclosure>
           <Disclosure summary={<span className="text-[1.0625rem]">回放：每月真恢复一次，再写进月报。</span>}>
@@ -336,10 +437,11 @@ export default function Home() {
               每月做一次，并出一份月报，每个数字写明怎么测。
             </p>
             <p className="mt-2">
-              <QuietLink href="/approach">方法 →</QuietLink>
+              <QuietLink href="/approach">方法</QuietLink>
             </p>
           </Disclosure>
         </div>
+        )}
       </Section>
 
       {site.id === "company" ? (
@@ -362,95 +464,71 @@ export default function Home() {
 
       {/* ── Layers: full roster on both faces. Company hero above stays the offer. ── */}
       <Section id="layers" width="wide" labelledBy="layers-title">
-        <div className="grid items-start gap-12 md:grid-cols-[minmax(0,20rem)_1fr]">
-          <div>
-            <SectionTitle id="layers-title" eyebrow={site.id === "company" ? "构件" : "项目地图"}>
-              {site.id === "company" ? "每一样和合同的关系。" : "剥开 LURUS，看清在做的东西。"}
-            </SectionTitle>
-            <Lead className="mt-6">{site.layersLead}</Lead>
-            <figure className="mt-10 flex max-w-[16rem] flex-col items-start">
-              {/* 商标框的边用已经量过的灰色。发丝线贴在区块底上只有 1.19:1。标记仍是墨色。 */}
-              <div className="flex h-40 w-40 items-center justify-center bg-[var(--lt-bg)] ring-1 ring-[var(--color-text-muted)]">
-                <BrandMark line="crystal" label="主标：核" className="h-24 w-24" />
+        {site.id === "personal" ? (
+          <>
+            <div className="md:grid md:grid-cols-[minmax(0,36rem)_auto] md:items-start md:gap-x-16">
+              <div>
+                <SectionTitle id="layers-title" eyebrow="项目地图">
+                  <span className="md:hidden">
+                    剥开 LURUS，
+                    <br />
+                    看清在做的东西。
+                  </span>
+                  <span className="hidden md:inline">剥开 LURUS，看清在做的东西。</span>
+                </SectionTitle>
+                <Lead className="mt-6 text-balance">
+                  <LayerNames text={site.layersLead} />
+                </Lead>
               </div>
-              <figcaption className="mt-3 font-mono text-[11px] leading-relaxed text-[var(--color-text-muted)]">
-                主标 · 核
-              </figcaption>
-            </figure>
-          </div>
-
-          <div>
-            {site.id === "company" ? (
-              <ol className="border-t border-[var(--lt-rule)]">
-                {COMPANY_GROUPS.map((group) => (
-                  <li key={group.id} className="border-b border-[var(--lt-rule)] py-8">
-                    <div className="flex items-center gap-3">
-                      <BrandMark line={group.mark} className="h-8 w-8" />
-                      <p className="font-medium text-[var(--lt-ink)]">{group.title}</p>
-                    </div>
-                    <p className="mt-2 max-w-[40rem] text-[15px] leading-[1.8] text-[var(--color-text-secondary)]">
-                      {group.line}
-                    </p>
-                    <ul className="mt-5 space-y-4">
-                      {itemsIn(group.hrefs).map((item) => (
-                        <li key={item.href} className="max-w-[36rem]">
-                          <span className="inline-flex items-center gap-2">
-                            <BrandMark line={catalogMark(item.href)} className="h-6 w-6" />
-                            <QuietLink href={item.href}>{item.name}</QuietLink>
-                            {item.maturity ? <MaturityChip level={item.maturity} /> : null}
-                          </span>
-                          <span className="mt-1 block text-[15px] leading-[1.7] text-[var(--color-text-secondary)]">
-                            {item.relation}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-            <ol className="border-t border-[var(--lt-rule)]">
+              <div className="mt-8 flex flex-col items-start md:mt-0">
+                {/* 商标框的边用已经量过的灰色。发丝线贴在区块底上只有 1.19:1。标记仍是墨色。 */}
+                <div className="flex h-24 w-24 items-center justify-center bg-[var(--lt-bg)] ring-1 ring-[var(--color-text-muted)]">
+                  <BrandMark line="crystal" label="主标：核" className="h-14 w-14" />
+                </div>
+              </div>
+            </div>
+            <ol className="mt-12 grid border-t border-[var(--lt-rule)] md:grid-cols-3">
               {LAYERS.map((layer, i) => (
                 <li
                   key={layer.code}
-                  className="home-layer-row border-b border-[var(--lt-rule)] py-8"
-                  style={{ animationDelay: `${i * 80}ms` }}
+                  className={
+                    i === 0
+                      ? "border-b border-[var(--lt-rule)] py-8 md:border-b-0 md:border-r md:pr-8"
+                      : i === 1
+                        ? "border-b border-[var(--lt-rule)] py-8 md:border-b-0 md:border-r md:px-8"
+                        : "py-8 md:pl-8"
+                  }
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-                    <span className="inline-flex items-center gap-3">
-                      {layer.mark ? <BrandMark line={layer.mark} className="h-8 w-8" /> : null}
-                      <LayerWord code={layer.code} />
-                    </span>
+                  <div className="flex h-5 items-center gap-2">
+                    {layer.mark ? <BrandMark line={layer.mark} className="h-5 w-5" /> : null}
                     <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--lt-ink)]">
                       {layer.audience}
                     </span>
                   </div>
-                  <p className="mt-2 font-medium text-[var(--lt-ink)]">{layer.title}</p>
-                  <p className="mt-2 max-w-[40rem] text-[15px] leading-[1.8] text-[var(--color-text-secondary)]">
-                    {layer.line}
-                  </p>
-                  <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+                  <div className="mt-3">
+                    <LayerWord code={layer.code} />
+                  </div>
+                  <p className="mt-3 font-medium text-[var(--lt-ink)]">{layer.title}</p>
+                  <p className="mt-2 text-[15px] leading-[1.75] text-[var(--color-text-secondary)]">{layer.line}</p>
+                  <ul className="mt-6 space-y-3">
                     {layer.products.map((p) => {
                       const mark = MARK_BY_HREF[p.href];
                       return (
-                      <li key={p.href} className="flex items-center gap-2">
-                        {mark ? <BrandMark line={mark} className="h-6 w-6" /> : null}
-                        <QuietLink href={p.href}>{p.name}</QuietLink>
-                        {p.maturity ? <MaturityChip level={p.maturity} /> : null}
-                      </li>
+                        <li key={p.href} className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                          {mark ? <BrandMark line={mark} className="h-5 w-5" /> : null}
+                          <QuietLink href={p.href}>{p.name}</QuietLink>
+                          {p.maturity ? <MaturityChip level={p.maturity} /> : null}
+                        </li>
                       );
                     })}
                   </ul>
                 </li>
               ))}
             </ol>
-            )}
-
-            {site.id === "personal" ? (
-            <p className="mt-8 max-w-[40rem] text-[13px] leading-[1.7] text-[var(--color-text-muted)]">
+            <p className="mt-10 max-w-[48rem] text-[13px] leading-[1.7] text-[var(--color-text-muted)]">
               <span className="font-mono tracking-[0.12em] text-[var(--color-text-muted)]">LUR</span>
               <span className="font-mono tracking-[0.12em] text-[var(--lt-ink)]">US</span>
-              <span className="ml-3">
+              <span className="ml-3 text-[var(--color-text-secondary)]">
                 内部全站全线 · 设计 / 开发 / 经营用，不对外售卖。见{" "}
                 <QuietLink href="/about">关于</QuietLink>
                 。另有 <QuietLink href="/founder">Founder</QuietLink>（仅内部）、
@@ -459,9 +537,50 @@ export default function Home() {
                 ，日志见 <QuietLink href="/blog">更新日志</QuietLink>。
               </span>
             </p>
-            ) : null}
+          </>
+        ) : (
+          <div className="grid items-start gap-12 md:grid-cols-[minmax(0,20rem)_1fr]">
+            <div>
+              <SectionTitle id="layers-title" eyebrow="构件">
+                每一样和合同的关系。
+              </SectionTitle>
+              <Lead className="mt-6">{site.layersLead}</Lead>
+              <div className="mt-10 flex max-w-[16rem] flex-col items-start">
+                {/* 商标框的边用已经量过的灰色。发丝线贴在区块底上只有 1.19:1。标记仍是墨色。 */}
+                <div className="flex h-40 w-40 items-center justify-center bg-[var(--lt-bg)] ring-1 ring-[var(--color-text-muted)]">
+                  <BrandMark line="crystal" label="主标：核" className="h-24 w-24" />
+                </div>
+              </div>
+            </div>
+            <ol className="border-t border-[var(--lt-rule)]">
+              {COMPANY_GROUPS.map((group) => (
+                <li key={group.id} className="border-b border-[var(--lt-rule)] py-8">
+                  <div className="flex items-center gap-3">
+                    <BrandMark line={group.mark} className="h-8 w-8" />
+                    <p className="font-medium text-[var(--lt-ink)]">{group.title}</p>
+                  </div>
+                  <p className="mt-2 max-w-[40rem] text-[15px] leading-[1.8] text-[var(--color-text-secondary)]">
+                    {group.line}
+                  </p>
+                  <ul className="mt-5 space-y-4">
+                    {itemsIn(group.hrefs).map((item) => (
+                      <li key={item.href} className="max-w-[36rem]">
+                        <span className="inline-flex items-center gap-2">
+                          <BrandMark line={catalogMark(item.href)} className="h-6 w-6" />
+                          <QuietLink href={item.href}>{item.name}</QuietLink>
+                          {item.maturity ? <MaturityChip level={item.maturity} /> : null}
+                        </span>
+                        <span className="mt-1 block text-[15px] leading-[1.7] text-[var(--color-text-secondary)]">
+                          {item.relation}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
           </div>
-        </div>
+        )}
       </Section>
 
       {/* ── Evidence ── */}
@@ -470,7 +589,7 @@ export default function Home() {
           <SectionTitle id="evidence-title" eyebrow="一行证据">
             月报里的每一条，都写明怎么测。
           </SectionTitle>
-          <Lead className="mt-6">
+          <Lead className="mt-6 text-balance">
             下面三行是示例，不是客户数据。每一条都写明从哪里来、有多新、是实测还是推断。
           </Lead>
         </div>
@@ -551,7 +670,7 @@ export default function Home() {
           ))}
         </ul>
         <p className="mt-6">
-          <QuietLink href="/blog">全部更新 →</QuietLink>
+          <QuietLink href="/blog">全部更新</QuietLink>
         </p>
       </Section>
 
@@ -587,6 +706,17 @@ export default function Home() {
             {site.contactEmail}
           </a>
           。
+        </p>
+        <p className="mt-8">
+          {site.homeActions[0]?.href.startsWith("mailto:") ? (
+            <a href={site.homeActions[0].href} className="btn-primary">
+              {site.homeActions[0].label}
+            </a>
+          ) : (
+            <Link href={site.homeActions[0]?.href ?? "/download"} className="btn-primary">
+              {site.homeActions[0]?.label ?? "下载与上手"}
+            </Link>
+          )}
         </p>
         <NextStep>{site.inviteNext}</NextStep>
         <p className="mt-4">

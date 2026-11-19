@@ -10,6 +10,7 @@ import {
   ProductHeader,
   Section,
 } from "@/components/site";
+import { RuleMark } from "@/components/site/icon-mark";
 import { NewWindowNote } from "@/components/site/new-window-note";
 import { publicContact } from "@/lib/site-profile";
 
@@ -48,9 +49,7 @@ function Mono({ children }: { children: ReactNode }) {
 function Dash({ children }: { children: ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span aria-hidden="true" className="text-[var(--color-text-muted)]">
-        —
-      </span>
+      <RuleMark />
       <span>{children}</span>
     </li>
   );

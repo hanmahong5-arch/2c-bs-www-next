@@ -4,6 +4,7 @@
 // SceneProjection 作为它的 children 兜底，SSR 时就在 HTML 里，无 JS / 无 WebGL 时即最终呈现。
 
 import { Disclosure, Eyebrow } from "@/components/site";
+import { OutcomeMark } from "@/components/site/icon-mark";
 import data from "./scene-data.json";
 import { SceneCanvas } from "./scene-canvas";
 import { SCENE_PALETTE, SceneProjection, sceneStats, starPoints } from "./scene-projection";
@@ -63,9 +64,7 @@ export function RetrievalScene() {
             判分
           </dt>
           <dd className="text-[var(--lt-ink)]">
-            <span aria-hidden="true" className={judged ? "text-[var(--lt-ok)]" : "text-[var(--lt-err)]"}>
-              {judged ? "✓" : "✗"}
-            </span>{" "}
+            <OutcomeMark hit={judged} />{" "}
             {judged ? "判对" : "判错"}
           </dd>
         </dl>
@@ -165,7 +164,17 @@ export function RetrievalScene() {
                 h.evidence ? "font-medium text-[var(--lt-ink)]" : "text-[var(--color-text-muted)]"
               }`}
             >
-              {h.evidence ? "● 证据会话" : "○ 非证据会话"}
+              <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" className="mr-1 inline-block align-[-1px]">
+                <circle
+                  cx="6"
+                  cy="6"
+                  r="2.6"
+                  fill={h.evidence ? "currentColor" : "none"}
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                />
+              </svg>
+              {h.evidence ? "证据会话" : "非证据会话"}
             </span>
             <span
               lang="en"

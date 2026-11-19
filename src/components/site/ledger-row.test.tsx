@@ -17,7 +17,8 @@ test("LedgerRow is a gray-edged link with label, meta, and arrow", () => {
   );
   expect(html).toContain("写第一封邮件");
   expect(html).toContain("不报价，不收集密码");
-  expect(html).toContain("↗");
+  expect(html).toContain("<svg");
+  expect(html).not.toContain("↗");
   expect(html).toContain("border-y");
   expect(html).toContain("border-[var(--color-text-muted)]");
   expect(html).toContain("hover:border-[var(--lt-ink)]");

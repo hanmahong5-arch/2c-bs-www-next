@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Eyebrow, Lead, LedgerRow, NextStep, ScopeSplit, Section } from "@/components/site";
 import { BrandMark } from "@/components/brand-mark";
 import { NewWindowNote } from "@/components/site/new-window-note";
+import { RuleMark } from "@/components/site/icon-mark";
 import { HubPriceTable, HubPriceTableSkeleton } from "./price-table";
 import { publicContact } from "@/lib/site-profile";
 
@@ -44,9 +45,7 @@ function SectionTitle({ id, eyebrow, children }: { id: string; eyebrow: string; 
 function Dash({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span aria-hidden="true" className="text-[var(--color-text-muted)]">
-        —
-      </span>
+      <RuleMark />
       <span>{children}</span>
     </li>
   );
@@ -56,8 +55,8 @@ export default function HubPricingPage() {
   const contact = publicContact();
   return (
     <>
-      <section aria-labelledby="pricing-title" className="px-6">
-        <div className="mx-auto max-w-5xl pb-16 pt-24 md:pt-32">
+      <section aria-labelledby="pricing-title">
+        <div className="page-wrap pb-16 pt-24 md:pt-32">
           <div className="max-w-[44rem]">
             <Eyebrow>价格</Eyebrow>
             <div className="mt-5 flex items-center gap-4">

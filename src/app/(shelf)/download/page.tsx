@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 export default function DownloadPage() {
   return (
     <>
-      <section aria-labelledby="download-title" className="px-6">
-        <div className="mx-auto max-w-5xl pb-16 pt-24 md:pt-32">
+      <section aria-labelledby="download-title">
+        <div className="page-wrap pb-16 pt-24 md:pt-32">
           <div className="max-w-[44rem]">
             <Eyebrow>下载</Eyebrow>
             <h1

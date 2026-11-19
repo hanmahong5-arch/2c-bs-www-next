@@ -19,6 +19,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { updates } from "@/app/blog/updates-data";
 import { changelogAnchor } from "@/lib/changelog-rss";
+import { ExternalArrow } from "@/components/site/icon-mark";
 import { NewWindowNote } from "@/components/site/new-window-note";
 
 type Item = {
@@ -377,7 +378,7 @@ export function CommandPalette() {
               className="max-h-[50vh] overflow-y-auto py-2"
             >
               {filteredFlat.length === 0 ? (
-                <div className="px-5 py-12 text-center">
+                <div className="px-5 py-12 text-left">
                   <p className="text-sm text-[var(--color-text-muted)]">没有匹配项</p>
                   <p className="mt-1 text-xs text-[var(--color-text-muted)]">试试输入产品名或页面名</p>
                 </div>
@@ -410,11 +411,7 @@ export function CommandPalette() {
                             {item.hint && (
                               <span className="text-[10px] font-mono text-[var(--color-text-muted)] truncate">{item.hint}</span>
                             )}
-                            {item.external && (
-                              <span aria-hidden="true" className="text-[10px] font-mono text-[var(--color-text-muted)]">
-                                ↗
-                              </span>
-                            )}
+                            {item.external && <ExternalArrow className="text-[var(--color-text-muted)]" />}
                             {item.external ? <NewWindowNote /> : null}
                           </>
                         );
@@ -461,12 +458,12 @@ export function CommandPalette() {
             {/* Footer */}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--lt-rule)] px-5 py-3 font-mono text-[10px] text-[var(--color-text-muted)]">
               <span className="flex items-center gap-1.5">
-                <kbd className="border border-[var(--color-text-muted)] bg-[var(--lt-paper)] px-1.5 py-0.5">↑</kbd>
-                <kbd className="border border-[var(--color-text-muted)] bg-[var(--lt-paper)] px-1.5 py-0.5">↓</kbd>
+                <kbd className="border border-[var(--color-text-muted)] bg-[var(--lt-paper)] px-1.5 py-0.5"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" className="inline-block"><path d="M6 9.2V2.8M3.4 5.2 6 2.8l2.6 2.4" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg><span className="sr-only">上</span></kbd>
+                <kbd className="border border-[var(--color-text-muted)] bg-[var(--lt-paper)] px-1.5 py-0.5"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" className="inline-block"><path d="M6 2.8v6.4M3.4 6.8 6 9.2l2.6-2.4" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg><span className="sr-only">下</span></kbd>
                 选择
               </span>
               <span className="flex items-center gap-1.5">
-                <kbd className="border border-[var(--color-text-muted)] bg-[var(--lt-paper)] px-1.5 py-0.5">↵</kbd>
+                <kbd className="border border-[var(--color-text-muted)] bg-[var(--lt-paper)] px-1.5 py-0.5"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" className="inline-block"><path d="M8.4 2.6v4.2H3.2M5.2 5 3.2 6.8 5.2 8.6" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg><span className="sr-only">回车</span></kbd>
                 打开
               </span>
               <span className="ml-auto">Lurus {shortcut}</span>

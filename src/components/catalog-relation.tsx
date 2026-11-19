@@ -14,8 +14,8 @@ export async function CatalogRelation() {
   if (!item) return null;
   const group = COMPANY_GROUPS.find((entry) => entry.hrefs.includes(item.href));
   return (
-    <div className="border-b border-[var(--lt-rule)] px-6">
-      <div className="mx-auto max-w-5xl py-6">
+    <div className="border-b border-[var(--lt-rule)]">
+      <div className="page-wrap py-6">
         <p className="flex flex-wrap items-baseline gap-x-3 text-sm leading-[1.7] text-[var(--color-text-secondary)]">
           <Link
             href="/#layers"

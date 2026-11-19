@@ -11,6 +11,7 @@ import {
   ProductHeader,
   Section,
 } from "@/components/site";
+import { RuleMark } from "@/components/site/icon-mark";
 import { publicContact } from "@/lib/site-profile";
 
 // Lurus Hub 产品页：ProductHeader → 核心主张 → 三个展开（接入与路由 / 租户与计量 / 日志与留痕）
@@ -52,9 +53,7 @@ function Summary({ children }: { children: React.ReactNode }) {
 function Dash({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span aria-hidden="true" className="text-[var(--color-text-muted)]">
-        —
-      </span>
+      <RuleMark />
       <span>{children}</span>
     </li>
   );

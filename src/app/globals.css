@@ -139,6 +139,20 @@ body {
   color: var(--foreground);
 }
 
+/* 一条内容边。桌面左右留白落在 112px（1440 宽），手机 16px。 */
+.page-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 1024px) {
+  .page-wrap {
+    padding-inline: 0;
+  }
+}
+
 /* ── Editorial Typography ── */
 
 /* Tightened display type — editorial restraint. Apply to H1/H2 ≥ 48px. */
@@ -222,7 +236,7 @@ body {
   background: transparent;
   font-size: 0.875rem;
   font-weight: 600;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 .btn-primary {
   border: 1px solid var(--lt-ink);
@@ -232,6 +246,7 @@ body {
   background: var(--lt-ink);
   border-color: var(--lt-ink);
   color: var(--lt-paper);
+  transform: translateY(-2px);
 }
 .btn-secondary {
   border: 1px solid var(--color-text-muted);
@@ -239,6 +254,11 @@ body {
 }
 .btn-secondary:hover {
   border-color: var(--lt-ink);
+  transform: translateY(-2px);
+}
+.btn-primary:active,
+.btn-secondary:active {
+  transform: translateY(1px);
 }
 .btn-ghost {
   border: 0;
@@ -285,7 +305,7 @@ body {
   padding-right: 1rem;
 }
 
-.code-block .keyword { color: #E0A9E8; }     /* soft warm violet */
+.code-block .keyword { color: #C4844A; }     /* warm clay — not violet */
 .code-block .string { color: #A6CE8A; }      /* warm sage */
 .code-block .comment { color: #7C7565; font-style: italic; }
 .code-block .function { color: #82B9E6; }    /* soft blue */
@@ -293,72 +313,56 @@ body {
 .code-block .punctuation { color: #B9B1A1; }
 .code-block .number { color: #ED9F62; }      /* warm orange */
 
-/* Fade in up for sections */
-@keyframes fade-in-up {
+/* Hero 入场只位移一次。字从第一帧就在，不从透明里出来，也不倾斜。 */
+@keyframes hero-enter-up {
   from {
-    opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(12px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
-
-/* Hero 入场 — CSS 驱动(paint 时即动，不等 JS 水合)。原为 framer initial:opacity:0，
-   水合迟到使 hero(LCP 元素)文本在慢网/真用户口径 ~3.9s 才可见；改 CSS 后首屏
-   即开始绘制,CDP 4x/慢4G 实测 LCP 3892→2124ms。Lighthouse 模拟节流不建模水合
-   门控,lab 分数不动——此改动为 field CWV(CrUX/真用户)而做。 */
 .hero-enter-up {
-  animation: fade-in-up 0.7s var(--ease-out-expo) both;
+  animation: hero-enter-up 0.7s var(--ease-out-expo) both;
 }
 
-/* Hero 右列（代码窗 + 响应演示）的进场。原为 framer-motion 的 initial:opacity:0，
-   SSR 出的 inline opacity:0 要等水合才解除 —— 右列是首屏最重要的视觉证据，却在
-   慢网下长时间空白，而左列早已改成 CSS 驱动。此处补齐同一处理：CSS 动画在首次
-   绘制时即开始，不等 JS。语言切换的 AnimatePresence 仍走 framer-motion，两者不冲突。 */
-@keyframes fade-in-right {
+@keyframes hero-enter-right {
   from {
-    opacity: 0;
-    transform: translateX(30px) rotateY(-5deg);
+    transform: translateX(16px);
   }
   to {
-    opacity: 1;
-    transform: translateX(0) rotateY(0deg);
+    transform: translateX(0);
   }
 }
 .hero-enter-right {
-  animation: fade-in-right 0.8s var(--ease-out-expo) both;
+  animation: hero-enter-right 0.8s var(--ease-out-expo) both;
 }
 
-/* Home hero: quiet ken-burns on the Urus ridge (presence, not noise) */
-@keyframes home-hero-drift {
+/* 山脊只在进场时落定一次，然后停住。超过 5 秒的循环没有暂停键，所以不循环。 */
+@keyframes home-hero-settle {
   from {
-    transform: scale(1.04) translate3d(0, 0, 0);
+    transform: scale(1.04);
   }
   to {
-    transform: scale(1.1) translate3d(-1.2%, -0.6%, 0);
+    transform: scale(1);
   }
 }
 .home-hero-bg {
-  animation: home-hero-drift 28s var(--ease-out-expo) both alternate infinite;
-  will-change: transform;
+  animation: home-hero-settle 1.2s var(--ease-out-expo) both;
 }
 
 /* 个人站首屏：字在左上的天空里，脊线和那一道橙留在画面里。罩层只用纸色。 */
-@keyframes personal-hero-drift {
+@keyframes personal-hero-settle {
   from {
-    transform: scale(1.72);
+    transform: scale(1.82);
   }
   to {
-    transform: scale(1.8) translate3d(-0.8%, -0.4%, 0);
+    transform: scale(1.75);
   }
 }
 .personal-hero-plate {
-  transform: scale(1.75);
-  transform-origin: 58% 84%;
-  animation: personal-hero-drift 40s var(--ease-out-expo) both alternate infinite;
-  will-change: transform;
+  transform: none;
+  animation: none;
 }
 .personal-hero-scrim,
 .personal-hero-ground,
@@ -371,16 +375,15 @@ body {
   background:
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--lt-paper) 62%, transparent) 0%,
-      transparent 20%
+      color-mix(in srgb, var(--lt-paper) 70%, transparent) 0%,
+      transparent 16%
     ),
     linear-gradient(
       90deg,
       var(--lt-paper) 0%,
-      color-mix(in srgb, var(--lt-paper) 94%, transparent) 32%,
-      color-mix(in srgb, var(--lt-paper) 72%, transparent) 48%,
-      color-mix(in srgb, var(--lt-paper) 22%, transparent) 66%,
-      transparent 80%
+      var(--lt-paper) 36%,
+      color-mix(in srgb, var(--lt-paper) 92%, transparent) 44%,
+      transparent 54%
     );
 }
 .personal-hero-ground {
@@ -401,19 +404,18 @@ body {
   opacity: 0.09;
   mix-blend-mode: overlay;
 }
-@keyframes personal-hero-drift-narrow {
+@keyframes personal-hero-settle-narrow {
   from {
-    transform: scale(1.32);
+    transform: scale(1.4);
   }
   to {
-    transform: scale(1.38) translate3d(-0.4%, -0.2%, 0);
+    transform: scale(1.35);
   }
 }
 @media (max-width: 767px) {
   .personal-hero-plate {
-    transform: scale(1.35);
-    transform-origin: 72% 76%;
-    animation-name: personal-hero-drift-narrow;
+    transform: none;
+    animation: none;
   }
   .personal-hero-scrim {
     background:
@@ -443,19 +445,7 @@ body[data-profile="personal"]::before {
   mix-blend-mode: overlay;
 }
 
-@keyframes home-layer-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.home-layer-row {
-  animation: home-layer-in 0.7s var(--ease-out-expo) both;
-}
+/* 区块不再在加载时淡入。进场只留给首屏。 */
 
 /* ── View Transitions ── */
 
@@ -541,8 +531,8 @@ a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
 .focus-ink:focus-visible {
-  outline: 1px solid var(--lt-ink);
-  outline-offset: 4px;
+  outline: 2px solid var(--lt-ink);
+  outline-offset: 3px;
 }
 .focus-ink-inset:focus-visible {
   outline: 1px solid var(--lt-ink);
@@ -558,8 +548,13 @@ summary:focus-visible,
   .hero-enter-up,
   .hero-enter-right,
   .home-hero-bg,
-  .personal-hero-plate,
-  .home-layer-row {
+  .personal-hero-plate {
     animation: none;
+  }
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: none;
   }
 }

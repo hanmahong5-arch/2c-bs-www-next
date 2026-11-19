@@ -34,8 +34,8 @@ export default function NotFound() {
   const site = siteProfile();
   const suggestions = site.id === "company" ? companySuggestions : personalSuggestions;
   return (
-    <div className="px-6">
-      <div className="mx-auto flex min-h-[70vh] max-w-5xl flex-col justify-center py-24">
+    <div className="page-wrap">
+      <div className="flex min-h-[70vh] flex-col justify-center py-24">
         <div className="max-w-[36rem]">
           <Eyebrow>404</Eyebrow>
           <h1 className="mt-5 font-display text-[2.125rem] font-semibold leading-[1.2] tracking-[-0.025em] text-[var(--lt-ink)] md:text-[2.75rem]">

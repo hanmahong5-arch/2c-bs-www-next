@@ -17,6 +17,7 @@ import { DELIVERY_EXCLUDED, DELIVERY_INCLUDED, DELIVERY_NOTE } from "@/lib/engag
 import { intakeMailto } from "@/lib/engagement-intake";
 import { RESTORE_RECEIPT_INTRO } from "@/lib/restore-receipt";
 import { siteProfile } from "@/lib/site-profile";
+import { RuleMark } from "@/components/site/icon-mark";
 
 // 方法页：怎么验收。公司站写到能放进合同的程度，不报价。
 // 不写客户名、行业名单、金额、案例数量。全部服务端渲染，无 JS 动效。
@@ -116,9 +117,7 @@ function Point({ children }: { children: React.ReactNode }) {
 function Dash({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span aria-hidden="true" className="text-[var(--color-text-muted)]">
-        —
-      </span>
+      <RuleMark />
       <span>{children}</span>
     </li>
   );
@@ -130,8 +129,8 @@ export default function ApproachPage() {
   return (
     <>
       {/* 首屏 */}
-      <section aria-labelledby="approach-title" className="px-6">
-        <div className="mx-auto max-w-5xl pb-20 pt-24 md:pb-24 md:pt-32">
+      <section aria-labelledby="approach-title">
+        <div className="page-wrap pb-20 pt-24 md:pb-24 md:pt-32">
           <div className="max-w-[44rem]">
             <Eyebrow>方法</Eyebrow>
             <h1

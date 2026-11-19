@@ -70,6 +70,10 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
     },
+    other: {
+      "page-type": "software",
+      "site-kind": "software",
+    },
   };
 }
 
@@ -138,6 +142,8 @@ export default function RootLayout({
   return (
     <html
       lang="zh-CN"
+      data-type="software"
+      data-radius="sharp"
       suppressHydrationWarning
       className={`${fraunces.variable} ${interTight.variable} ${jetbrainsMono.variable} antialiased`}
     >

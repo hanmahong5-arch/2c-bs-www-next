@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { ExternalArrow } from "@/components/site/icon-mark";
 import { frameCompanyAccess } from "@/lib/company-access";
 import { siteProfile } from "@/lib/site-profile";
 
@@ -34,7 +35,7 @@ function ActionLink({ action }: { action: AccessAction }) {
         {action.label}
         {action.external && !action.href.startsWith("mailto:") ? (
           <>
-            <span aria-hidden="true">↗</span>
+            <ExternalArrow />
             <span className="sr-only">（新窗口打开）</span>
           </>
         ) : null}

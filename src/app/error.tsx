@@ -31,10 +31,10 @@ export default function Error({
     : `mailto:${CONTACT}`;
 
   return (
-    <div className="px-6">
+    <div className="page-wrap">
       {/* 客户端边界不能导出 metadata。用 title 把标签页改成这一页自己的名字。 */}
       <title>{ERROR_TITLE}</title>
-      <div className="mx-auto flex min-h-[70vh] max-w-5xl flex-col justify-center py-24">
+      <div className="flex min-h-[70vh] flex-col justify-center py-24">
         <div className="max-w-[36rem]">
           <BrandMark line="bolt" className="mb-6 h-16 w-16" />
           <Eyebrow>出错</Eyebrow>

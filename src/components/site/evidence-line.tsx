@@ -17,12 +17,41 @@ export interface EvidenceLineProps {
   className?: string;
 }
 
-const DOT: Record<EvidenceStatus, { glyph: string; color: string; text: string }> = {
-  ok: { glyph: "●", color: "text-[var(--lt-ok)]", text: "正常" },
-  warn: { glyph: "●", color: "text-[var(--lt-warn)]", text: "注意" },
-  stale: { glyph: "◐", color: "text-[var(--lt-warn)]", text: "陈旧" },
-  unknown: { glyph: "○", color: "text-[var(--color-text-muted)]", text: "未知" },
+const STATUS_TEXT: Record<EvidenceStatus, string> = {
+  ok: "正常",
+  warn: "注意",
+  stale: "陈旧",
+  unknown: "未知",
 };
+
+function StatusDot({ status }: { status: EvidenceStatus }) {
+  const color =
+    status === "ok"
+      ? "text-[var(--lt-ok)]"
+      : status === "unknown"
+        ? "text-[var(--color-text-muted)]"
+        : "text-[var(--lt-warn)]";
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      width="10"
+      height="10"
+      aria-hidden="true"
+      className={`inline-block ${color}`}
+    >
+      {status === "unknown" ? (
+        <circle cx="6" cy="6" r="3.25" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      ) : status === "stale" ? (
+        <>
+          <circle cx="6" cy="6" r="3.25" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <path d="M6 2.75a3.25 3.25 0 0 0 0 6.5Z" fill="currentColor" />
+        </>
+      ) : (
+        <circle cx="6" cy="6" r="3.25" fill="currentColor" />
+      )}
+    </svg>
+  );
+}
 
 /**
  * 一行等宽「证据行」：组件名 / 版本 / 状态点 / 证据来源 / 时效。
@@ -37,7 +66,6 @@ export function EvidenceLine({
   age,
   className = "",
 }: EvidenceLineProps) {
-  const dot = DOT[status];
   return (
     <p
       className={`flex flex-wrap items-baseline gap-x-3 gap-y-0.5 font-mono text-[12.5px] leading-6 text-[var(--lt-ink)] ${className}`}
@@ -47,10 +75,7 @@ export function EvidenceLine({
         <span className="ml-3 text-[var(--color-text-muted)]">{version ?? "—"}</span>
       </span>
       <span className="whitespace-nowrap">
-        <span aria-hidden="true" className={dot.color}>
-          {dot.glyph}
-        </span>{" "}
-        {label ?? dot.text}
+        <StatusDot status={status} /> {label ?? STATUS_TEXT[status]}
       </span>
       <span className="text-[var(--color-text-secondary)]">
         <span aria-hidden="true" className="hidden text-[var(--color-text-muted)] sm:inline">

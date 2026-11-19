@@ -5,6 +5,7 @@ import {
   restoreReceiptFieldRows,
   type RestoreReceiptInput,
 } from "@/lib/restore-receipt";
+import { SampleMark } from "./icon-mark";
 import { ScopeSplit } from "./scope-split";
 
 export interface RestoreReceiptProps {
@@ -43,10 +44,7 @@ export function RestoreReceipt({ input, className = "" }: RestoreReceiptProps) {
         </div>
       </div>
       <p className="mt-2 font-mono text-[11px] leading-[1.6] text-[var(--color-text-muted)]">
-        <span aria-hidden="true" className="text-[var(--lt-accent)]">
-          ●
-        </span>{" "}
-        示例 · 栏位留空，不是某一次演练
+        <SampleMark /> 示例 · 栏位留空，不是某一次演练
       </p>
       <ScopeSplit className="mt-10" included={RESTORE_RECEIPT_RECORDS} excluded={RESTORE_RECEIPT_NON_CLAIMS} />
     </div>
