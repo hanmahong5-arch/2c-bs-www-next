@@ -7,8 +7,11 @@
 | 版本 | 首页 SHA-256 |
 | --- | --- |
 | 发布前 | `c64603c5b06a59397a2dd503d003946571501630c7d6b11c08cf1ebbdb494ba9` |
-| 发布后 | `52cbfcb8c3fcdf2f2ce1940d69ea652afd31f2759c166f0afb9c8dde347cda17` |
+| 首次发布 | `52cbfcb8c3fcdf2f2ce1940d69ea652afd31f2759c166f0afb9c8dde347cda17` |
+| 验收清单版 | `64f22ce23eebf54956f980f14c6a00c8782913fe95b294ab237c84b26ee97155` |
 
-旧首页在站点目录外的 `/var/www/ailurus-release-52cbfcb8/previous.html`。回滚前核对当前首页仍是本次发布版本，并检查备份摘要。将备份复制为同一文件系统上的临时文件，设置权限 0644，再原子替换站点的 `index.html`。保留已发布的版本化图片供浏览器缓存使用。
+验收清单版的上一个版本位于 `/var/www/ailurus-release-64f22ce2/previous.html`，对应摘要前缀 `52cbfcb8`。首次发布前的首页在 `/var/www/ailurus-release-52cbfcb8/previous.html`。回滚前核对当前首页仍是本次发布版本，并检查备份摘要。将备份复制为同一文件系统上的临时文件，设置权限 0644，再原子替换站点的 `index.html`。保留已发布的版本化图片供浏览器缓存使用。
+
+使用安装了 Playwright 与 Chrome 的 Python 环境运行 `python deploy/check-company.py`，核对静态文件中的 12 种场景组合、清单状态、CSV 和咨询草稿。核对进度仅在当前页面内存中保存，不写入邮件。
 
 后续发布先检查两域名的实际内容、证书及站点目录。若现场与记录不一致，先确认最新来源。上传新图片时使用新文件名，最后切换首页。验证首页、图片、窄屏布局、示例切换、验收问答、咨询草稿、邮箱和备案链接。

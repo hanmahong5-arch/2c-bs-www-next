@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>硅知睿智能科技｜企业 AI 应用管理与运维</title>
-<meta name="description" content="硅知睿智能科技（烟台）有限公司为企业提供 AI 模型与应用统一接入、权限管理、私有化部署和运维服务。">
+<meta name="description" content="硅知睿为企业提供 AI 应用接入、权限管理、部署与运维服务。按知识库、客服助手或多模型接入场景，生成并下载可编辑的验收清单。">
 <link rel="icon" href="house-01.png">
 <style>
 *{box-sizing:border-box}
@@ -92,20 +92,88 @@ footer .wrap{padding-block:38px;gap:20px;font-size:13px}
  label{font-size:14px}summary{gap:12px}details p{padding-left:28px;padding-right:0;font-size:15px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn{transition:background .18s,color .18s}}
+.grid>*{min-width:0}
+.links a:last-child{border-bottom:1px solid}
+#plan{background:#efede4}
+#plan .grid{grid-template-columns:1fr 1.45fr;gap:clamp(36px,5vw,84px)}
+.choices{margin-top:32px;display:grid;gap:22px}
+.choices label{display:block;text-align:left;font-weight:600}
+select{display:block;margin-top:8px;width:100%;border:1px solid #89897e;border-radius:0;background:var(--paper);color:var(--ink);padding:12px;font:inherit;font-weight:400;cursor:pointer}
+select:focus-visible,.task input:focus-visible{outline:2px solid #98411d;outline-offset:4px}
+.sheet{background:var(--paper);border-top:2px solid;padding:clamp(20px,3vw,44px)}
+.sheet .head{margin-bottom:12px;gap:14px;flex-wrap:wrap}
+.sheet .head span{font:14px monospace;letter-spacing:0}
+progress{width:100%;height:4px;display:block;border:none;appearance:none;background:var(--line);color:#ab4119}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:#ab4119}
+progress::-moz-progress-bar{background:#ab4119}
+#goal{margin:24px 0 18px;font-size:16px}
+.task{display:grid;grid-template-columns:22px 1fr;gap:14px;align-items:start;border-top:1px solid var(--line);padding:17px 0;text-align:left}
+.task input{position:static;width:19px;height:19px;margin:4px 0 0;opacity:1;accent-color:#315842;cursor:pointer}
+.task:hover{background:#eeece3}
+.task small{display:block;color:var(--muted);font-size:14px;line-height:1.75;margin-top:4px}
+.task:has(:checked) b{color:#315842}
+.sheet .actions{margin:20px 0}
+.sheet .btn{font-size:14px;padding:10px 17px}
+.print-only{display:none}
+#jump{display:inline-block;margin-top:20px}
+#files{scroll-margin-top:16px}
+.textnote{margin-top:24px;color:var(--muted);font-size:15px;line-height:1.9}
+.guide{background:#22241f;color:var(--paper)}
+.guide h2{margin-bottom:48px}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+.phases>div{border-top:1px solid #75766c;padding-top:24px}
+.phases h3{font-size:22px}
+.phases p{color:#deded2;font-size:15px;line-height:1.95}
+.phases strong{display:block;font-size:14px;margin-top:24px}
+.guide .textnote{color:#cbccbf;margin-top:48px;max-width:60em}
+@media(max-width:900px){
+ #plan .grid,.phases{grid-template-columns:1fr;gap:32px}
+ .links{gap:20px}
+ .phases strong{margin-top:14px}
+}
+@media(max-width:650px){
+ .links a:not([href="#plan"]):not([href="#contact"]){display:none}
+ .links{gap:14px}
+ .links a[href="#plan"]{display:block}
+ .sheet{padding:20px 16px}
+ .sheet .btn{padding:10px 12px}
+ .task{gap:10px}
+ .sheet .head strong{font-size:16px}
+ .sheet .head{gap:6px}
+}
+@media print{
+ header,footer,main>section:not(#plan),.sheet .actions,.screen-only,#plan select{display:none}
+ #plan,.sheet{background:white;padding:0;border:none}
+ #plan .grid{display:block;width:100%}
+ #plan .screen-only,#plan #jump,#plan #export-status,#plan .kicker,#plan h2{display:none}
+ .print-only{display:block}
+ .print-only strong{font-size:22px}
+ .print-only p{font-size:14px;margin:12px 0}
+ #plan .textnote{font-size:14px;margin:12px 0}
+ .sheet .head strong:before{display:none}
+ .sheet .head{margin-top:18px}
+ #goal{margin:10px 0}
+ .choices{display:none}
+ .task{break-inside:avoid;padding:10px 0}
+ .task input{appearance:none}
+ .task input:before{content:"□"}
+ .task input:checked:before{content:"✓"}
+}
 </style>
 </head>
 <body id="top">
 <header><nav class="wrap" aria-label="主导航">
   <a class="brand" href="#top"><img src="house-01.png" alt="">硅知睿智能科技</a>
-  <div class="links"><a href="#demo">管理示例</a><a href="#review">服务验收</a><a href="#contact">联系咨询</a></div>
+  <div class="links"><a href="#plan">验收清单</a><a href="#service">服务范围</a><a href="#review">常见问题</a><a href="#contact">联系咨询</a></div>
 </nav></header>
 <main>
 <section class="hero" aria-labelledby="intro"><div class="wrap grid">
   <div>
     <div class="kicker">企业 AI 应用管理</div>
     <h1 id="intro"><span>统一接入 AI，</span><span>让管理有据可查。</span></h1>
-    <p class="lead">集中管理模型与应用，按团队分配权限，按记录追溯操作。支持私有化与云端部署。</p>
-    <div class="actions"><a class="btn primary" href="#contact">咨询部署方案 <span aria-hidden="true">→</span></a><a class="btn" href="#review">查看验收方法</a></div>
+    <p class="lead">从模型接入、团队授权到上线后的日常运维，帮您看清谁在使用 AI、能做什么，以及如何验证运行效果。</p>
+    <div class="actions"><a class="btn primary" href="#plan">生成验收清单 <span aria-hidden="true">↓</span></a><a class="btn" href="#contact">咨询部署方案</a></div>
   </div>
   <div class="panel" id="demo">
     <div class="head"><strong>企业知识库</strong><span>场景示例</span></div>
@@ -131,19 +199,85 @@ footer .wrap{padding-block:38px;gap:20px;font-size:13px}
         <div><dt>核验方法</dt><dd>对照原始记录，逐项复核</dd></div>
       </dl></article>
     </div>
-    <a class="textlink" href="#review">了解服务如何验收 <span aria-hidden="true">↓</span></a>
+    <a class="textlink" href="#plan">为自己的项目制定验收标准 <span aria-hidden="true">↓</span></a>
   </div>
+</div></section>
+<section id="plan" class="block" aria-labelledby="plan-title"><div class="grid wrap">
+  <div>
+    <div class="kicker">项目工具</div>
+    <div class="print-only"><strong>企业 AI 应用验收清单</strong><p>项目名称 _____________________　复核人 ______________　日期 ______________</p></div>
+    <h2 id="plan-title">上线前，<br>先对齐验收标准。</h2>
+    <p class="lead screen-only">选择应用和部署环境，获得一份可以交给业务、技术与运维团队共同核对的清单。</p>
+    <div class="choices">
+      <label>应用场景
+        <select id="usecase">
+          <option value="knowledge">企业知识库</option>
+          <option value="support">客服助手</option>
+          <option value="models">多模型统一接入</option>
+        </select>
+      </label>
+      <label>部署环境
+        <select id="environment">
+          <option value="undecided">尚在选型</option>
+          <option value="private">自有机房或内网</option>
+          <option value="cloud">云端部署</option>
+          <option value="hybrid">混合部署</option>
+        </select>
+      </label>
+    </div>
+    <p class="textnote" id="advice"></p>
+    <a class="textlink screen-only" id="jump" href="#files">直接下载或打印 ↓</a>
+    <p class="textnote screen-only">勾选表示您已核对该项。进度仅保留在当前页面，刷新前请导出。此工具不会自动检测您的系统。</p>
+    <noscript>请启用 JavaScript 生成清单，或直接参阅下方服务范围与验收方法。</noscript>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <div class="head"><strong id="plan-name"></strong><span id="count" role="status"></span></div>
+    <progress id="progress" aria-label="已核对项目"></progress>
+    <p id="goal"></p>
+    <div id="tasks"></div>
+    <div class="actions" id="files">
+      <button class="btn primary" id="export">下载表格 CSV</button>
+      <button class="btn" id="print">打印 / PDF</button>
+    </div>
+    <p class="muted screen-only">表格含核对状态、负责人、验收结论与证据位置，便于团队分工。</p>
+    <p class="muted" id="export-status" role="status"></p>
+    <a class="textlink screen-only" id="discuss" href="#contact">将选型带入咨询邮件 ↓</a>
+    <div class="print-only"><p>待复测事项 __________________________________________________________________</p>
+      <small>硅知睿智能科技 · www.ailurus.top　勾选仅表示已核对，验收结论由项目团队确认。</small>
+    </div>
+  </div>
+</div></section>
+<section id="service" class="block guide" aria-labelledby="service-title"><div class="wrap">
+  <div class="kicker">服务范围</div>
+  <h2 id="service-title">从一次验证，到持续运维。</h2>
+  <div class="phases">
+    <div><h3>接入与授权</h3>
+      <p>梳理现有模型、应用和使用团队。选取一条真实业务流程，先验证正常使用与越权拒绝两种结果，再决定开放范围。</p>
+      <strong>验收参考 · 应用清单、角色权限表</strong>
+    </div>
+    <div><h3>上线与恢复</h3>
+      <p>在约定环境中核对部署依赖、备份范围和恢复路径。用独立实例演练恢复，逐项记录数据差异与待复测问题。</p>
+      <strong>验收参考 · 部署记录、演练回执</strong>
+    </div>
+    <div><h3>按月运维</h3>
+      <p>按约定开展巡检、告警处理与已授权的变更。月报列出测量方法、未采样时段、恢复结果和未关闭的问题。</p>
+      <strong>验收参考 · 运维月报、问题跟踪表</strong>
+    </div>
+  </div>
+  <p class="textnote">适用于已有可运行应用的团队。系统保留在您的环境中，服务不含从零开发新应用、机房或算力转售。交付内容与响应时限由双方在合同中约定。</p>
 </div></section>
 <section id="review" class="block"><div class="grid wrap">
   <div><div class="kicker">服务验收</div>
     <h2>从接入到恢复，<br>每一步都可核验。</h2>
-    <p class="lead">先确定业务需要，再约定验收标准。以下以企业知识库为例，说明如何验证服务效果。</p>
+    <p class="lead">以企业知识库为例，了解业务团队和技术团队如何共同验证结果。</p>
   </div>
   <div>
     <details name="check" open><summary data-n="01">应用接入后，如何确认可用？</summary><p>由业务团队选取常用问题和参考答案，在实际使用入口完成检索。将结果与原始资料对照，记录未命中或引用有误的条目。</p></details>
     <details name="check"><summary data-n="02">如何验证不同角色的权限？</summary><p>依据双方确认的权限清单，分别以查阅者和维护者的身份操作。核对哪些操作获准、哪些被拒绝，并检查相应日志能否追溯到操作人。</p></details>
     <details name="check"><summary data-n="03">监测报告能说明什么？</summary><p>外部请求得到响应，说明当时入口可访问。要确认检索任务是否正常，还需结合任务记录和返回结果。缺少采样的时段应单独标明。</p></details>
     <details name="check"><summary data-n="04">如何判断备份能否恢复？</summary><p>在临时实例还原备份，核对文档清单与数据表行数，再复测约定的检索问题。演练回执记录恢复范围、核对结果与尚待处理的差异。</p></details>
+    <details name="check"><summary data-n="05">试点结束后，怎样决定是否推广？</summary><p>试点前约定一组典型问题、可接受的结果和必须解决的例外。结束后由业务负责人复核实际表现，技术负责人确认权限与恢复记录。将未通过的项目列明负责人和复测日期，再决定开放范围。</p></details>
+    <details name="check"><summary data-n="06">首次沟通需要准备哪些资料？</summary><p>说明正在使用的应用、部署环境、使用人数范围和希望解决的首要问题即可。请使用脱敏示例，保留密码、访问密钥和客户原始资料。服务范围确认后，再约定必要的接入方式。</p></details>
   </div>
 </div></section>
 <section class="block" id="contact"><div class="wrap grid">
@@ -157,6 +291,7 @@ footer .wrap{padding-block:38px;gap:20px;font-size:13px}
       <label><input type="radio" name="topic"><span>权限管理</span></label>
       <label><input type="radio" name="topic"><span>部署运维</span></label>
     </fieldset>
+    <button type="button" id="remove-plan" class="btn" hidden>移除选型信息</button>
     <p class="draft" id="draft" aria-live="polite">您好，我想咨询企业 AI 应用接入方案。</p>
     <div class="actions"><a id="write" class="btn primary" href="mailto:tengpengyou@sina.com">打开邮箱 ↗</a><button class="btn" id="copy" hidden>复制正文</button></div>
     <p class="muted" role="status" id="feedback"></p>
@@ -174,10 +309,13 @@ const prompts = ['计划接入的模型或应用','涉及的部门与权限需�
 const draft = document.querySelector('#draft');
 const feedback = document.querySelector('#feedback');
 const copy = document.querySelector('#copy');
+const removePlan = document.querySelector('#remove-plan');
+let selection = '';
 function preview() {
   const index = topics.findIndex(item => item.checked);
   const topic = topics[index].nextElementSibling.textContent;
-  draft.textContent = ['您好，我想咨询企业 AI ' + topic + '方案。','','业务场景：',prompts[index] + '：','期望时间：'].join('\n');
+  draft.textContent = ['您好，我想咨询企业 AI ' + topic + '方案。','','业务场景：' + selection,prompts[index] + '：','期望时间：'].join('\n');
+  removePlan.hidden = !selection;
   document.querySelector('#write').href = document.querySelector('#email').href +
     '?subject=' + encodeURIComponent(topic + '咨询') + '&body=' + encodeURIComponent(draft.textContent);
   feedback.textContent = '';
@@ -199,6 +337,124 @@ copy.onclick = async () => {
     feedback.textContent = '请手动复制上方已选中的正文。';
   }
 };
+
+const scenarios = {
+  knowledge: {
+    goal: '目标 · 让团队查到有出处的资料，并能识别过期内容。',
+    checks: [
+      ['业务','验证答案出处','用常见问题检索，核对引用段落、文档版本与参考答案。'],
+      ['内容','验证更新与下架','修订一份测试手册，确认新内容可查，旧版本不再被当作现行依据。'],
+      ['业务','验证资料缺失时的表现','提出资料未覆盖的问题，记录是否明确提示缺少依据。'],
+    ],
+    recovery: '比对文档清单，复测约定问题及其引用来源。'
+  },
+  support: {
+    goal: '目标 · 让客服回答有据可依，超出范围时能顺利转交人工。',
+    checks: [
+      ['客服','复核标准答复','选取脱敏咨询样本，将答复与当前生效的服务条款逐项比对。'],
+      ['客服','演练转交人工','使用需要人工判断的例外，确认接手人员收到问题摘要和待办事项。'],
+      ['运营','检查重复提交','重复提交同一测试请求，核对工单数量与最终状态。'],
+    ],
+    recovery: '在测试环境核对会话与工单关联，确认未完成事项仍可交接。'
+  },
+  models: {
+    goal: '目标 · 让各团队清楚调用了哪个模型、用了多少，以及异常时如何处理。',
+    checks: [
+      ['研发','确认实际调用的模型','通过统一入口提交样例，核对目标模型、版本与调用记录。'],
+      ['运营','核对用量归属','按团队对照样例调用量与汇总记录，单独检查失败和重试请求。'],
+      ['研发','验证异常处理','在测试环境模拟模型不可用，核对错误提示与约定的备用方案。'],
+    ],
+    recovery: '核对模型映射、团队授权与配额配置，再执行一次样例调用。'
+  }
+};
+const environments = {
+  undecided: ['先明确哪些数据可以离开现有环境，谁负责日常维护。用同一组样例比较候选方案。','明确部署约束','记录数据存放范围、可用资源、日常维护人及待确认的依赖。'],
+  private: ['适合已有内网环境且希望自行掌握运行资源的团队。优先核对外部依赖与更新路径。','验证内网运行条件','在约定网络范围内验证启动、模型访问和资料更新，列出仍需外部连接的步骤。'],
+  cloud: ['先明确云资源归属、数据所在区域和预算责任人，再比较部署与持续运行成本。','核对云端资源归属','逐项核对资源所属账号、区域、费用归属与备份位置。'],
+  hybrid: ['先画出内网与云端之间的数据流，明确哪些内容可以跨环境传递，以及连接中断时如何处理。','验证跨环境流程','用脱敏样例核对流转范围，演练连接中断后的提示、重试与恢复。']
+};
+const byId = id => document.getElementById(id);
+const useCase = byId('usecase');
+const environment = byId('environment');
+const states = new Map();
+let rows, checked;
+const planName = () => [useCase,environment].map(el => el.selectedOptions[0].textContent).join(' · ');
+
+function refreshCount() {
+  byId('count').textContent = '已核对 ' + checked.size + ' / ' + rows.length;
+  byId('progress').max = rows.length;
+  byId('progress').value = checked.size;
+  byId('export-status').textContent = '';
+}
+
+function renderPlan() {
+  const name = planName();
+  const scenario = scenarios[useCase.value];
+  const [advice, title, evidence] = environments[environment.value];
+  rows = [
+    ...scenario.checks,
+    ['技术',title,evidence],
+    ['管理','复核角色权限','使用不同角色验证允许和拒绝的操作，核对审批与操作记录。'],
+    ['运维','检查运行记录','区分入口响应与业务结果，标出未采样时段及异常处理人。'],
+    ['运维','验证恢复结果',scenario.recovery],
+    ['项目','确认开放范围','为未通过项指定负责人及复测日期，记录是否扩大使用范围。']
+  ];
+  if (!states.has(name)) states.set(name, new Set());
+  checked = states.get(name);
+  byId('plan-name').textContent = name;
+  byId('advice').textContent = advice;
+  byId('goal').textContent = scenario.goal;
+  byId('tasks').replaceChildren(...rows.map(([owner, title, evidence], i) => {
+    const label = document.createElement('label');
+    label.className = 'task';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = checked.has(i);
+    box.onchange = () => {
+      if (box.checked) checked.add(i);
+      else checked.delete(i);
+      refreshCount();
+    };
+    const text = document.createElement('div');
+    const heading = document.createElement('b');
+    heading.textContent = title;
+    const detail = document.createElement('small');
+    detail.textContent = owner + ' · ' + evidence;
+    text.append(heading, detail);
+    label.append(box, text);
+    return label;
+  }));
+  if (selection && selection !== name) removePlan.click();
+  refreshCount();
+  byId('sheet').hidden = false;
+}
+
+byId('export').onclick = () => {
+  const table = [
+    ['场景与环境','建议分工','核对项目','核验方法','核对状态','负责人','验收结论','证据位置','复测日期'],
+    ...rows.map((row,i) => [planName(), ...row, checked.has(i) ? '已核对' : '待核对','','','',''])
+  ];
+  const csv = table.map(row => row.map(value => '"' + value.replaceAll('"','""') + '"').join(',')).join('\r\n');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+  link.download = planName() + '验收清单.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  byId('export-status').textContent = '已生成表格，请在浏览器下载记录中查看。';
+};
+byId('print').onclick = () => window.print();
+byId('discuss').onclick = () => {
+  selection = planName();
+  topics[2].checked = true;
+  preview();
+};
+removePlan.onclick = () => {
+  selection = '';
+  preview();
+};
+useCase.onchange = environment.onchange = renderPlan;
+window.addEventListener('pageshow', renderPlan);
+renderPlan();
 </script>
 </body>
 </html>
