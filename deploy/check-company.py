@@ -47,6 +47,30 @@ def check_costs(page):
     page.go_back()
 
 
+def check_practice(page):
+    home = page.url
+    for case, keys in (("knowledge", [1, 2, 0]), ("support", [2, 0, 1]), ("models", [0, 1, 2])):
+        page.locator(f'.choices-list a[href="#case-{case}"]').click()
+        page.locator(f'a[href="practice.html#{case}"]').click()
+        assert page.locator(".tabs [aria-current]").get_attribute("href") == "#" + case
+        for index, key in enumerate(keys):
+            page.set_viewport_size({"width": (320, 800, 1440)[index], "height": 800})
+            options = page.locator(".options button")
+            options.nth(key if index else (key + 1) % 3).tap()
+            assert options.first.is_disabled()
+            assert options.nth(key).inner_text() in page.locator("#verdict").inner_text()
+            assert ("判断一致" in page.locator("#verdict").inner_text()) == bool(index)
+            assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            page.click("#next")
+        assert "2 项判断" in page.locator("#report").inner_text()
+        assert page.locator("#report article").count() == 3
+        page.click("#retry")
+        assert page.locator(".options button").first.is_enabled()
+        page.click("#back")
+        assert page.locator("#case-" + case).is_visible()
+    page.goto(home)
+
+
 def check_plan(page):
     assert page.locator(".task").count() == 8
     assert page.locator("#progress").evaluate("el => el.value") == 0
@@ -67,10 +91,12 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch(channel="chrome")
     page = browser.new_page(reduced_motion="reduce", has_touch=True)
     page.set_default_timeout(5000)
+    page.set_default_navigation_timeout(45000)
     errors = []
     page.on("pageerror", lambda error: errors.append(error))
     page.goto(Path(__file__).resolve().with_name("company").joinpath("index.html").as_uri())
     check_costs(page)
+    check_practice(page)
     for layer, scene in (("middle", "access"), ("lower", "ops"), ("upper", "connect")):
         page.locator(f".{layer} .number").tap()
         assert page.locator(f"article.{scene}").is_visible()

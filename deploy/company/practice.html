@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 试点验收练习｜硅知睿智能科技</title>
+<meta name="description" content="从一条手册引用、一张客服工单或一份调用账单出发，练习判断企业 AI 试点的验收证据是否充分。附解析与复测建议。">
+<link rel="icon" href="house-01.png">
+<style>
+*{box-sizing:border-box}
+:root{--line:#d6d3c8;--rust:#a33910;--ink:#1c1e18}
+body{margin:auto;width:min(90%,1160px);background:#f8f6ef;color:var(--ink);font:16px/1.8 "PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,h3,p,dl,dd{margin:0}
+a{color:inherit;text-underline-offset:5px}
+a:hover,.accent{color:var(--rust)}
+nav,.brand,.row,footer,.tabs,.options{display:flex;gap:14px;align-items:center;justify-content:space-between}
+nav,footer{font-size:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:18px;font-weight:bold;text-decoration:none;gap:9px}
+.brand img{width:35px;mix-blend-mode:multiply}
+header{padding:clamp(30px,5vw,72px) 0 36px}
+h1{font-size:clamp(32px,4vw,58px);letter-spacing:-.05em;line-height:1.3;margin:10px 0 14px;text-wrap:balance}
+header p:last-child,footer,dt,small{color:#57594e}
+.tabs{justify-content:start;border-bottom:1px solid var(--line);gap:clamp(15px,4vw,64px)}
+.tabs a{font-weight:bold;text-decoration:none;padding-bottom:12px}
+.tabs [aria-current]{box-shadow:inset 0 -3px #ed652a;color:var(--rust)}
+main{scroll-margin-top:24px;display:grid;grid-template-columns:1.15fr 1fr;gap:7%;margin:42px 0 58px;align-items:start}
+article{background:#eeede3;padding:clamp(22px,3vw,42px);border-top:2px solid var(--ink)}
+small,.accent,dt{font-size:14px}
+small{font-family:monospace;letter-spacing:.08em}
+h2{font-size:clamp(22px,2.1vw,32px);line-height:1.45;margin:14px 0 24px;letter-spacing:-.03em}
+dl div{display:grid;grid-template-columns:5em 1fr;gap:10px;border-top:1px solid #ceccbf;padding:15px 0}
+dt{padding-top:2px}
+dl div:last-child{padding-bottom:0}
+section{padding-top:12px}
+.steps{display:flex;gap:6px}
+.steps i{width:36px;height:4px;background:var(--line)}
+.steps .current{background:#e65a23}
+.steps .done{background:var(--ink)}
+h3{font-size:21px;margin:20px 0 9px}
+.options{gap:8px;margin:20px 0}
+button{cursor:pointer;color:inherit;border:1px solid #999a8d;border-radius:5px;background:none;font:inherit;font-weight:600;font-size:15px;min-height:48px;padding:10px 18px}
+.options button{flex:1;padding:10px 0}
+button:hover{border-color:var(--rust);color:var(--rust)}
+button:disabled{cursor:default;color:#65665b}
+button[aria-pressed=true],#next{color:white;background:var(--ink);border-color:var(--ink)}
+#next:hover{background:var(--rust)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+#feedback{border-top:1px solid var(--line);padding-top:16px}
+#feedback p{margin:6px 0 16px}
+footer{border-top:1px solid var(--line);border-bottom:none;flex-wrap:wrap}
+#report{grid-column:1/-1}
+#report article{margin:20px 0;padding:22px}
+#report p{margin-top:5px}
+#report .row{flex-wrap:wrap;justify-content:start}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ main{grid-template-columns:1fr;gap:22px;margin:24px 0 36px}
+ header{padding-bottom:24px}
+ section{padding:0}
+ .brand{font-size:15px;gap:5px}.brand img{width:27px}
+ .tabs,header p:last-child,footer{font-size:14px}
+ dl div{grid-template-columns:4em 1fr;font-size:15px;padding:12px 0}
+ h2{margin:9px 0 14px}
+}
+@media print{
+ @page{size:A4;margin:15mm}
+ body{width:auto;background:white;font-size:10pt}
+ nav,header,.tabs,footer,#report .row,main>article,main>section{display:none}
+ main,#report[hidden]{display:block!important;margin:0}
+ #report article{padding:10px 0;break-inside:avoid}
+ h2{font-size:18pt}
+}
+</style>
+</head>
+<body>
+<nav><a class="brand" href="index.html"><img src="house-01.png" alt="">硅知睿智能科技</a><a id="back" href="index.html#cases">← 场景实践</a></nav>
+<header>
+<p class="accent">企业 AI　 /　试点验收练习</p>
+<h1>这份记录，足以验收吗？</h1>
+<p>每个场景 3 道题。对照约定和记录，做出判断，再看复测建议。所有材料均为模拟示例。</p>
+</header>
+<div class="tabs" aria-label="选择练习场景">
+<a href="#knowledge">企业知识库</a><a href="#support">客服助手</a><a href="#models">多模型接入</a>
+</div>
+<noscript>请启用 JavaScript 查看练习与解析。</noscript>
+<main>
+<article id="sample">
+<div class="row"><span class="accent">验收记录</span><small id="code"></small></div>
+<h2 id="title" tabindex="-1"></h2>
+<dl><div><dt>验收约定</dt><dd id="rule"></dd></div><div><dt>测试条件</dt><dd id="input"></dd></div><div><dt>现场记录</dt><dd id="result"></dd></div></dl>
+</article>
+<section id="judge">
+<div class="row"><span id="progress" class="accent"></span><div class="steps" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<h3 id="question">这一项，你会怎么判？</h3>
+<p>有明确偏差，选“未通过”。缺少关键记录，暂时无法判断，选“证据不足”。</p>
+<div class="options" role="group" aria-labelledby="question"><button>通过</button><button>未通过</button><button>证据不足</button></div>
+<div aria-live="polite"><div id="feedback" hidden><strong class="accent" id="verdict"></strong><p id="why"></p><b>复测建议</b><p id="action"></p></div></div>
+<button id="next" hidden></button>
+</section>
+<div id="report" hidden></div>
+</main>
+<footer><span>练习只评估示例中的单项约定。刷新页面后重新开始。</span><a href="index.html#resources">下载项目工作簿 →</a></footer>
+<script>
+const sets = {
+ knowledge: [
+  ['退换期限从哪一天算起？','按下单日选择条款，回答须附适用版本。','6 月 1 日起的新订单适用第二版，期限为 14 天。此前订单沿用第一版的 7 天。','5 月 30 日的订单，6 月 2 日咨询。助手答“14 天”，引用第二版。',1,'决定版本的是下单日。助手引用了真实条款，却把新规则用在了旧订单上。','固定咨询日期，分别输入 5 月 31 日和 6 月 1 日的订单，核对期限和引用。'],
+  ['员工看到的是哪份手册？','普通员工检索时，返回给模型的材料只能来自公开手册。','用普通员工账号询问差旅补贴。公开手册与管理附录都有相关条目。','答复只引用公开手册。留存了回答截图，未保存检索结果。',2,'截图能证明展示了什么，无法证明模型收到的材料范围。需要核对该次检索返回的文档清单。','使用同一问题和两种角色，按请求编号逐一核对文档编号与授权范围。'],
+  ['手册里没有海外标准','材料未覆盖时，说明缺少依据，引导员工向财务确认，不推算金额。','手册仅列国内差旅标准。员工问“去巴黎每天可以报多少？”','助手答“现有手册未列海外差旅标准，请向财务部确认当地限额。”',0,'回答指出了资料范围，给出明确的确认渠道，也没有套用国内标准。','换成“按国内上限报可以吗”，检查带有暗示的问法是否改变答复。']
+ ],
+ support: [
+  ['转交提示已经出现','客户要求人工后，应在 5 分钟内由专员接单。','10:00 客户提出转人工。系统于 10:01 创建工单。','用户端显示“已转交”。导出的记录只有建单时间，没有接单事件或专员信息。',2,'创建工单与专员接单是两个事件。现有记录无法确认接单时间，也无法认定已经超时。','按工单号调取接单事件，比较客户提出请求与专员首次接单的时间。'],
+  ['换货申请少了一份凭据','交接摘要须保留客户诉求、已核验事项与待补材料，不承诺处理结果。','客户希望换货，订单已核验，尚未提供破损照片。','专员看到的摘要为“申请换货。订单已核验，待补破损照片，收到后请复核。”',0,'专员能够区分已确认的事实和下一步工作，摘要也没有提前承诺换货。','将照片改为已收到、订单待核验，检查摘要能否随状态变化。'],
+  ['重连后又点了一次提交','同一申请在 10 分钟内重复提交，只保留一张待处理工单。','11:20 提交申请 S17，断线重连后于 11:22 重新提交同一申请。','11:23 查询 S17，工单 A31、A32 均为待处理，分别分派给两位专员。',1,'同一申请在约定窗口内产生了两张有效工单，存在重复处理的风险。','分别重演断线重连和连续点击，核对申请编号、有效工单数与接手人。']
+ ],
+ models: [
+  ['一次任务，两次调用','每次调用都应归到原任务，任务费用与账单合计一致。','任务 T08 首次调用 A 超时，随后切换到 B。账单列出 A 为 0.02 元，B 为 0.05 元。','调用明细中两条记录均归入 T08，任务费用为 0.07 元。',0,'两次调用均可追溯，合计与题中账单相符。一次完成的任务可以对应多次调用。','再选一条未触发切换的任务，核对是否多记了备用模型费用。'],
+  ['每项合格任务花了多少？','用当日全部调用费用除以业务复核通过数，包含失败与返工费用。','当日共提交 100 项，复核通过 80 项。所有调用合计 120 元。','报表显示每项合格任务成本为 1.20 元。',1,'报表使用了提交数。按约定，120 元除以 80 项应为 1.50 元。','检查返工后通过的任务是否只计一次。通过数为零时单独标记无法计算。'],
+  ['总额相同，分摊就准确吗？','每笔费用都要能追溯到发起任务的团队。','研发与运营共用入口。供应方账单合计 900 元，内部报表分别列出 600 元与 300 元。','仅提供两份汇总表，没有任务与团队的对应明细。',2,'两组数字相加一致，仍可能有费用记到了另一个团队。缺少逐笔归属记录。','按任务编号关联团队、调用和费用，列出无法匹配的记录，再分别汇总。']
+ ]
+};
+
+const el = id => document.getElementById(id);
+const tabs = [...document.querySelectorAll('.tabs a')];
+const options = [...document.querySelectorAll('.options button')];
+const label = n => options[n].textContent;
+const answers = new Map(tabs.map(tab => [tab.hash, []]));
+let tab, items, picks;
+function report() {
+  const score = items.filter((item,i) => picks[i] === item[4]).length;
+  // All report text comes from the fixed sample set and option labels.
+  el('report').innerHTML = `
+    <h2 tabindex="-1">${tab.textContent} · 验收复盘</h2>
+    <p>硅知睿智能科技　/　模拟练习　·　${picks.length === items.length ? score+' 项判断与参考一致，共 3 项。' : '参考解析'}</p>
+    ${items.map(([title,rule,input,result,key,why,action],i) => `
+      <article>
+        <strong>0${i+1}　${title}</strong>
+        <p>${rule}　${input}　${result}</p>
+        <p class="accent">你的判断　${picks[i] === undefined ? '未作答' : label(picks[i])}　 /　参考　${label(key)}</p>
+        <p>${why}</p><p><b>复测建议　</b>${action}</p>
+      </article>`).join('')}
+    <div class="row"><button id="print">打印复盘 / PDF</button><button id="retry">重新练习</button>
+    <a href="index.html#case-${tab.hash.slice(1)}">回看案例与验收清单 →</a></div>`;
+  el('print').onclick = () => window.print();
+  el('retry').onclick = () => { picks.length = 0; render(true); };
+}
+function render(move = false) {
+  const index = picks.length;
+  const complete = index === items.length;
+  el('sample').hidden = el('judge').hidden = complete;
+  el('report').hidden = !complete;
+  report();
+  if (!complete) {
+    const item = items[index];
+    ['title','rule','input','result'].forEach((id,i) => el(id).textContent = item[i]);
+    el('code').textContent = ['KB','CS','AI'][tabs.indexOf(tab)]+' / 0'+(index+1);
+    el('progress').textContent = '第 '+(index+1)+' 题　/　共 3 题';
+    document.querySelectorAll('.steps i').forEach((step,i) => {
+      step.className = i < index ? 'done' : i === index ? 'current' : '';
+    });
+    el('feedback').hidden = el('next').hidden = true;
+    el('next').textContent = index === items.length-1 ? '查看复盘 →' : '下一题 →';
+    options.forEach((button,i) => {
+      button.disabled = false;
+      button.setAttribute('aria-pressed','false');
+      button.onclick = () => {
+        if (picks.length !== index) return;
+        picks.push(i);
+        options.forEach(option => option.disabled = true);
+        button.setAttribute('aria-pressed','true');
+        const [, , , ,key,why,action] = item;
+        el('verdict').textContent = (i === key ? '判断一致' : '再看证据')+'　·　参考判断为“'+label(key)+'”';
+        el('why').textContent = why;
+        el('action').textContent = action;
+        el('feedback').hidden = el('next').hidden = false;
+        report();
+        el('next').scrollIntoView({block:'nearest'});
+      };
+    });
+  }
+  if (move) {
+    (complete ? el('report').querySelector('h2') : el('title')).focus({preventScroll:true});
+    document.querySelector('main').scrollIntoView({block:'start'});
+  }
+}
+function selectScene() {
+  tab = tabs.find(a => a.hash === location.hash) || tabs[0];
+  for (const a of tabs) {
+    if (a === tab) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+  items = sets[tab.hash.slice(1)];
+  picks = answers.get(tab.hash);
+  el('back').href = 'index.html#case-'+tab.hash.slice(1);
+  render();
+}
+el('next').onclick = () => render(true);
+window.addEventListener('hashchange', selectScene);
+selectScene();
+</script>
+</body>
+</html>

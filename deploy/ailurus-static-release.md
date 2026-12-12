@@ -12,6 +12,9 @@
 | 交互分层图版 | `a4c104327f3e937cf9dc4c7777104b2104ce46a24f5002edf88c924a14825359` |
 | 场景实践与工作簿版 | `f48d7890b65987897b3e31eabfa05fc8b6e112b7e18a2f11373f150cf0c0c98e` |
 | 部署费用测算版 | `4f5972675d11dc5cee5b951124cd210fc9de6d71eeacd596aa73b91dcea92d7e` |
+| 试点验收练习版 | `fc3ce03b629f1edd593169388e8d56164a8d41e6d6099503e4f86e2805d64d64` |
+
+练习版的上一版首页位于 `/var/www/ailurus-release-fc3ce03b/previous.html`。独立练习页 `practice.html` 的 SHA-256 为 `084d7a1524850f6d9c4876200c8f16ba0836f8fca35573df3cb04339c6132c12`。回滚首页时保留练习页供已打开的链接使用。替换练习页前单独备份。三组模拟题的作答记录仅保存在页面内存中。
 
 费用测算版的上一版首页位于 `/var/www/ailurus-release-4f597267/previous.html`。独立测算页 `cost.html` 的 SHA-256 为 `95bf111fd1b8a2be6fa4e7d3f5dd0f1a6d660f4ec85e7db7792f861a1a62bee8`。回滚首页后，直接访问测算页的链接仍可使用。后续替换测算页前需单独备份。回归测试覆盖四个周期的总额、单项成本、缺项、输入校验、撤销与 CSV 导出。
 

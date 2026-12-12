@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>硅知睿智能科技｜企业 AI 应用管理与运维</title>
-<meta name="description" content="硅知睿为企业提供 AI 应用接入、权限管理与运维服务。查阅知识库、客服助手与多模型接入案例，比较部署方案，生成验收清单，下载项目工作簿。">
+<meta name="description" content="硅知睿为企业提供 AI 应用接入、权限管理与运维服务。查阅知识库、客服助手与多模型接入案例，练习判断验收结果，比较部署方案，生成验收清单，下载项目工作簿。">
 <link rel="icon" href="house-01.png">
 <style>
 *{box-sizing:border-box}
@@ -210,7 +210,8 @@ progress::-moz-progress-bar{background:#ab4119}
 .story li:before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:0;top:21px;font:13px monospace;color:#9d390f}
 .story b{display:block;margin-bottom:3px}
 .decision{border-left:2px solid var(--orange);padding-left:16px;font-size:15px;line-height:1.9}
-.story .textlink,.resources .btn{margin-top:28px;display:inline-flex}
+.story .actions{gap:20px}
+.resources .btn{margin-top:28px;display:inline-flex}
 .comparison{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);margin:44px 0 28px}
 .comparison>div{border-top:2px solid;padding-top:24px}
 .comparison h3{font-size:22px}
@@ -369,7 +370,7 @@ progress::-moz-progress-bar{background:#ab4119}
         <li><b>覆盖历史订单与例外</b>分别提问当前政策、历史订单和手册未覆盖的情况。针对同一个意图，再用客户常用的说法复测。</li>
       </ol>
       <p class="decision"><b>建议验收条件</b>答案引用适用版本，历史规则注明日期，材料不足时明确提示。仍引用失效条款的场景交由人工复核。</p>
-      <a class="textlink" href="#plan" data-case="knowledge">生成企业知识库验收清单 ↓</a>
+      <div class="actions"><a class="btn primary" href="practice.html#knowledge">试做 3 道验收题 →</a><a class="textlink" href="#plan" data-case="knowledge">生成企业知识库验收清单 ↓</a></div>
     </div>
     <div class="story" id="case-support">
       <div class="kicker">演示案例 · 客户服务</div>
@@ -381,7 +382,7 @@ progress::-moz-progress-bar{background:#ab4119}
         <li><b>重演断线与重复提交</b>让测试会话在转交时中断，再次进入后核对工单编号、负责人和回复状态，检查是否出现重复处理。</li>
       </ol>
       <p class="decision"><b>建议验收条件</b>例外请求有明确接手人，关键信息可追溯，重复提交能关联原工单。转交失败时，客户能看到替代联系方式。</p>
-      <a class="textlink" href="#plan" data-case="support">生成客服助手验收清单 ↓</a>
+      <div class="actions"><a class="btn primary" href="practice.html#support">试做 3 道验收题 →</a><a class="textlink" href="#plan" data-case="support">生成客服助手验收清单 ↓</a></div>
     </div>
     <div class="story" id="case-models">
       <div class="kicker">演示案例 · 研发与运营</div>
@@ -393,7 +394,7 @@ progress::-moz-progress-bar{background:#ab4119}
         <li><b>按完成的任务比较</b>记录通过业务复核的任务数。用同口径总费用除以通过数，并列出失败与返工情况。通过数为零时保留空值。</li>
       </ol>
       <p class="decision"><b>建议验收条件</b>样本的模型、团队与费用可以对应。未能解释的差额单独列示，待核对后再决定是否扩大切换范围。</p>
-      <a class="textlink" href="#plan" data-case="models">生成多模型接入验收清单 ↓</a>
+      <div class="actions"><a class="btn primary" href="practice.html#models">试做 3 道验收题 →</a><a class="textlink" href="#plan" data-case="models">生成多模型接入验收清单 ↓</a></div>
     </div>
   </div>
 </div></section>
