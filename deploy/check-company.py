@@ -26,11 +26,20 @@ def check_plan(page):
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(channel="chrome")
     page = browser.new_page(reduced_motion="reduce", has_touch=True)
+    page.set_default_timeout(5000)
     errors = []
     page.on("pageerror", lambda error: errors.append(error))
     page.goto(Path(__file__).resolve().with_name("company").joinpath("index.html").as_uri())
-    for width in (1440, 1024, 901, 768, 650, 390, 320):
+    for layer, scene in (("middle", "access"), ("lower", "ops"), ("upper", "connect")):
+        page.locator(f".{layer} .number").tap()
+        assert page.locator(f"article.{scene}").is_visible()
+        assert page.locator(f"#{scene}").is_checked()
+    page.locator("#connect").press("ArrowRight")
+    assert page.locator("article.access").is_visible()
+    for width in (1440, 1280, 1101, 1024, 901, 768, 650, 390, 320):
         page.set_viewport_size({"width": width, "height": 940})
+        lines = page.locator("h1").evaluate("el => el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight)")
+        assert round(lines) == 2, width
         page.locator('a[href="#plan"]').first.click()
         assert page.evaluate("document.documentElement.scrollWidth") == width
     names = set()
@@ -40,6 +49,14 @@ with sync_playwright() as playwright:
             page.select_option("#environment", index=environment)
             names.add(check_plan(page))
     assert len(names) == 12
+    page.reload()
+    assert page.locator("#usecase").input_value() == "models"
+    assert page.locator("#environment").input_value() == "hybrid"
+    assert page.locator(".task input").first.is_checked()
+    page.click("#reset")
+    assert not page.locator(".task input").first.is_checked()
+    page.click("#undo")
+    assert page.locator(".task input").first.is_checked()
     page.select_option("#usecase", index=0)
     page.select_option("#environment", index=0)
     assert page.locator(".task input").first.is_checked()
@@ -51,5 +68,9 @@ with sync_playwright() as playwright:
     assert name in body and "已核对" not in body
     page.click("#remove-plan")
     assert name not in page.locator("#draft").text_content()
+    page.add_init_script("Object.defineProperty(window, 'sessionStorage', {get(){throw Error('unavailable')}})")
+    page.reload()
+    assert "无法保存" in page.locator("#storage-note").inner_text()
+    check_plan(page)
     assert not errors, errors
     browser.close()

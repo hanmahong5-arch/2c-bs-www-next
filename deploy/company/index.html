@@ -25,9 +25,9 @@ nav{height:74px;font-size:14px}
 .links{gap:40px}
 .links a{padding:10px 0}
 .links a:hover,.textlink:hover,footer a:hover{color:#a83b0c}
-.hero{background:linear-gradient(90deg,rgba(248,246,239,.96),rgba(248,246,239,.65) 47%,rgba(248,246,239,.05)),url(ridge-01.jpg) 60% 60%/cover}
+.hero{background:linear-gradient(180deg,#f8f6efb5,#f8f6ef33 60%,#f8f6efb5),linear-gradient(90deg,#f8f6efe8,#f8f6ef66 72%),url(ridge-01.jpg) 60% 60%/cover}
 .grid{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(50px,7vw,112px)}
-.hero .grid{align-items:center;padding-block:clamp(80px,11vh,148px);min-height:min(800px,85svh)}
+.hero .grid{align-items:center;padding-block:clamp(48px,7vh,100px);min-height:min(860px,89svh)}
 .kicker,.head{font-size:13px;font-weight:600;letter-spacing:.08em}
 .kicker:before,.head strong:before{content:"";display:inline-block;width:8px;height:8px;background:var(--orange);margin-right:12px;vertical-align:2px}
 h1{font-size:clamp(44px,5vw,72px);letter-spacing:-.045em;line-height:1.22;margin:28px 0}
@@ -38,7 +38,7 @@ h2{font-size:clamp(30px,3vw,46px);line-height:1.35;letter-spacing:-.035em;margin
 .btn{font-weight:600;font-size:15px;padding:12px 22px;border:1px solid var(--ink);display:inline-flex;justify-content:center;align-items:center;gap:20px;background:transparent;cursor:pointer;color:inherit}
 .primary,.btn:hover{background:var(--ink);color:var(--paper)}
 .primary:hover{background:#39382e}
-.panel{min-width:0;background:var(--paper);border-top:2px solid;padding:32px 36px 26px;box-shadow:0 22px 60px #40342512}
+.panel{min-width:0}
 .head{margin-bottom:26px}
 .head strong{font-size:18px;letter-spacing:0}
 .muted,.head span,dt,footer{color:var(--muted);font-size:14px}
@@ -49,13 +49,35 @@ label:hover span{background:#efede5}
 label input{position:absolute;opacity:0;width:1px;height:1px}
 input:checked+span{box-shadow:inset 0 -2px var(--orange);font-weight:700}
 input:focus-visible+span{outline:2px solid #98411d}
-article{display:none;padding-block:26px 18px}
+article{display:none;padding-block:18px 0}
 article:first-of-type,.panel:has(#access:checked) .access,.panel:has(#ops:checked) .ops{display:block}
 .panel:has(input:not(#connect):checked) .connect{display:none}
 h3{font-size:19px;line-height:1.55;margin-bottom:18px}
 dl div{display:grid;grid-template-columns:6em auto;align-items:baseline;gap:8px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
 .textlink{font-weight:600;border-bottom:1px solid;padding-bottom:4px;font-size:15px}
-.panel .textlink{display:flex;justify-content:space-between;border-bottom:0;border-top:1px solid;padding:20px 0 0}
+.panel h3{margin-bottom:6px;font-size:17px}
+.panel p{font-size:15px;color:#43433d;line-height:1.85;text-wrap:pretty}
+.panel fieldset{border-top:1px solid #575748}
+.panel label span{border-color:#a29f93}
+.panel label:hover span{background:#ffffff60}
+.panel label input:checked+span{box-shadow:inset 0 -3px var(--orange)}
+.panel label span:before{content:attr(data-no);margin-right:8px;font:12px monospace;color:#59594e}
+.panel .caption{min-height:110px}
+.illustration{display:block;width:100%;max-height:410px;overflow:visible;color:#30322b}
+.layer{--face:#fcfaf2;--side:#d5d4c7;--edge:#66695e;--detail:#6c7065;--pin:#f8f6ef;cursor:pointer}
+.layer:hover{--edge:#a03b17}
+.panel:has(#connect:checked) .upper,.panel:has(#access:checked) .middle,.panel:has(#ops:checked) .lower{
+ --face:#ffead7;--side:#f68a52;--edge:#b84415;--detail:#a53a10;--pin:#a93b0b
+}
+.panel:has(#connect:checked) .upper .number,.panel:has(#access:checked) .middle .number,.panel:has(#ops:checked) .lower .number{fill:white}
+.panel .number{font:14px monospace}
+.hero .note{margin-top:18px;font-size:13px;color:#56564d}
+@media(prefers-reduced-motion:no-preference){
+ .layer{transition:transform .35s ease-out}
+ .panel:has(#connect:checked) .upper,.panel:has(#access:checked) .middle,.panel:has(#ops:checked) .lower{transform:translateY(-7px)}
+ article{animation:reveal .24s ease-out}
+ @keyframes reveal{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
 .block{padding-block:clamp(72px,8vw,124px);border-top:1px solid var(--line)}
 .block .grid{grid-template-columns:1fr 1.2fr}
 details{border-bottom:1px solid var(--line)}
@@ -72,7 +94,7 @@ details p{padding:0 1em 28px 36px;color:var(--muted);line-height:1.95;text-wrap:
 .draft{white-space:pre-line;font-size:15px;line-height:1.9;user-select:all}
 #contact .actions{margin:24px 0 14px}
 footer .wrap{padding-block:38px;gap:20px;font-size:13px}
-@media(min-width:901px) and (max-width:1100px){.panel{padding:26px 22px}.grid{gap:4vw}.wrap{width:92%}h1{font-size:4.9vw}}
+@media(min-width:901px) and (max-width:1100px){.grid{gap:4vw}.wrap{width:92%}h1{font-size:4.9vw}}
 @media(max-width:900px){
  .grid,.block .grid{grid-template-columns:1fr;gap:48px}
  .wrap{width:min(640px,90%)}
@@ -85,7 +107,10 @@ footer .wrap{padding-block:38px;gap:20px;font-size:13px}
 @media(max-width:580px){
  nav{height:62px;font-size:13px}.brand{font-size:16px;gap:5px}.brand img{width:30px;height:30px}
  .links{gap:18px}.links a:first-child{display:none}
- .panel{padding:24px 18px}.head{margin-bottom:16px}
+ .head{margin-bottom:16px}
+ .hero .grid{gap:24px}
+ .panel label span:before{display:none}
+ .illustration{max-height:280px}
  .hero .grid{padding-block:52px}.hero{background-image:linear-gradient(var(--paper),#f8f6ef99 58%,#f8f6ef20),url(ridge-01.jpg)}
  .lead{font-size:16px}.btn{font-size:14px;padding:11px 14px;gap:10px}.actions{gap:10px;margin-top:28px}
  h1{margin:22px 0}h3,summary{font-size:16px}dl div{grid-template-columns:4.8em 1fr;font-size:14px}
@@ -118,6 +143,15 @@ progress::-moz-progress-bar{background:#ab4119}
 .print-only{display:none}
 #jump{display:inline-block;margin-top:20px}
 #files{scroll-margin-top:16px}
+.tools{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.tools button{color:var(--muted);font-size:14px;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:10px 0}
+.tools button:disabled{display:none}
+.tools button:hover{color:#9b3b12}
+.tools #jump{margin-top:0}
+.tools{margin-top:16px}
+@media screen and (min-width:901px) and (min-height:820px){
+ #plan .grid>div:first-child{position:sticky;top:104px;align-self:start}
+}
 .textnote{margin-top:24px;color:var(--muted);font-size:15px;line-height:1.9}
 .guide{background:#22241f;color:var(--paper)}
 .guide h2{margin-bottom:48px}
@@ -171,35 +205,87 @@ progress::-moz-progress-bar{background:#ab4119}
 <section class="hero" aria-labelledby="intro"><div class="wrap grid">
   <div>
     <div class="kicker">企业 AI 应用管理</div>
-    <h1 id="intro"><span>统一接入 AI，</span><span>让管理有据可查。</span></h1>
-    <p class="lead">从模型接入、团队授权到上线后的日常运维，帮您看清谁在使用 AI、能做什么，以及如何验证运行效果。</p>
+    <h1 id="intro"><span>企业 AI 上线，</span><span>每一步都可验证。</span></h1>
+    <p class="lead">统一接入模型与应用，按团队分配权限。从第一条检索结果到每一次恢复演练，都有清晰的验收依据。</p>
     <div class="actions"><a class="btn primary" href="#plan">生成验收清单 <span aria-hidden="true">↓</span></a><a class="btn" href="#contact">咨询部署方案</a></div>
+    <p class="note">无需注册，可导出表格或打印为 PDF。</p>
   </div>
   <div class="panel" id="demo">
-    <div class="head"><strong>企业知识库</strong><span>场景示例</span></div>
+    <svg class="illustration" viewBox="0 0 520 415" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="mesh" width="36" height="18" patternUnits="userSpaceOnUse">
+          <path d="M0 0 36 18M0 18 36 0" stroke="#424437" stroke-width=".55" opacity=".36"/>
+        </pattern>
+        <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+          <path d="M0 0V4" stroke="#24251f" stroke-width=".9" opacity=".4"/>
+        </pattern>
+        <g id="plate" stroke="var(--edge)" stroke-linejoin="round">
+          <path d="M-162 0 0 81 162 0V11L0 92 -162 11Z" fill="var(--side)"/>
+          <path d="M0 81 162 0V11L0 92Z" fill="url(#hatch)"/>
+          <path d="M-162 0 0 -81 162 0 0 81Z" fill="var(--face)"/>
+          <path d="M-146 0 0 -73 146 0 0 73Z" fill="url(#mesh)" stroke-width=".55"/>
+          <path d="M-150 11l18 9m4 2 6 3m4 2 6 3" stroke-width="2"/>
+        </g>
+        <g id="book" stroke="var(--detail)" stroke-linejoin="round">
+          <path d="M-32 0 6 -19 32 -6V1L-6 20 -32 7Z" fill="var(--side)"/>
+          <path d="M-32 0 6 -19 32 -6 -6 13Z" fill="var(--face)"/>
+          <path d="M-6 13v7m-16 -20 22 -11m-16 14 22 -11m-16 14 12 -6" fill="none"/>
+        </g>
+        <g id="pin">
+          <path d="M162 0h26l28 -14h18" stroke="var(--edge)" fill="none"/>
+          <circle cx="248" cy="-14" r="24" fill="transparent"/>
+          <circle cx="248" cy="-14" r="15" fill="var(--pin)" stroke="var(--edge)"/>
+        </g>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width=".7" opacity=".38">
+        <ellipse cx="222" cy="300" rx="210" ry="101" stroke-dasharray="3 5"/>
+        <path d="M10 300h424M222 14v398M14 197 431 405M14 405 431 197" stroke-dasharray="2 6"/>
+        <path d="M60 102V300M384 102V300M222 21V219" stroke-dasharray="4 4"/>
+      </g>
+      <g transform="translate(222 300)">
+        <g class="layer lower" data-target="ops">
+          <use href="#plate"/><use href="#pin"/><text class="number" x="248" y="-9" text-anchor="middle">03</text>
+          <g transform="translate(0 30)" stroke="var(--detail)">
+            <path d="M-45 -26V4a45 19 0 0 0 90 0v-30" fill="var(--side)"/>
+            <path d="M-45 -16a45 19 0 0 0 90 0M-45 -6a45 19 0 0 0 90 0" fill="none"/>
+            <ellipse cy="-26" rx="45" ry="19" fill="var(--face)"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(222 201)">
+        <g class="layer middle" data-target="access">
+          <use href="#plate"/><use href="#pin"/><text class="number" x="248" y="-9" text-anchor="middle">02</text>
+          <g stroke="var(--detail)" fill="var(--face)">
+            <path d="M-86 16 0 59 86 16M-58 30 18 -8M58 30 -18 -8" fill="none" stroke-width="2"/>
+            <ellipse cx="-86" cy="16" rx="11" ry="5"/><ellipse cx="86" cy="16" rx="11" ry="5"/>
+            <ellipse cy="59" rx="11" ry="5"/>
+            <path d="M-29 13 0 -2 29 13 0 28Z" fill="var(--side)"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(222 102)">
+        <g class="layer upper" data-target="connect">
+          <use href="#plate"/><use href="#pin"/><text class="number" x="248" y="-9" text-anchor="middle">01</text>
+          <use href="#book" x="-68"/><use href="#book" x="68"/><use href="#book" y="-34"/>
+          <use href="#book" y="34"/><use href="#book" y="25"/><use href="#book" y="16"/>
+          <path d="M-32 16 6 -3 32 10 -6 29Z" fill="#e8551e"/>
+          <path d="M-20 16 1 6m-15 13 21 -10m-15 13 10 -5" stroke="white"/>
+        </g>
+      </g>
+    </svg>
     <fieldset aria-label="选择管理环节">
-      <label><input type="radio" name="scene" id="connect" checked><span>统一接入</span></label>
-      <label><input type="radio" name="scene" id="access"><span>权限管理</span></label>
-      <label><input type="radio" name="scene" id="ops"><span>运行维护</span></label>
+      <label><input type="radio" name="scene" id="connect" checked><span data-no="01">统一接入</span></label>
+      <label><input type="radio" name="scene" id="access"><span data-no="02">权限管理</span></label>
+      <label><input type="radio" name="scene" id="ops"><span data-no="03">备份恢复</span></label>
     </fieldset>
-    <div aria-live="polite">
-      <article class="connect"><h3>团队如何使用同一套知识库？</h3><dl>
-        <div><dt>使用场景</dt><dd>查询产品资料与服务手册</dd></div>
-        <div><dt>接入方式</dt><dd>从企业应用入口访问</dd></div>
-        <div><dt>核验方法</dt><dd>用已知问题核对检索结果</dd></div>
-      </dl></article>
-      <article class="access"><h3>谁可以查阅，谁可以更新？</h3><dl>
-        <div><dt>客服团队</dt><dd>查阅已发布的服务手册</dd></div>
-        <div><dt>内容负责人</dt><dd>维护与发布手册</dd></div>
-        <div><dt>核验方法</dt><dd>切换角色，核对可用操作</dd></div>
-      </dl></article>
-      <article class="ops"><h3>备份能否还原知识库？</h3><dl>
-        <div><dt>演练环境</dt><dd>独立的临时实例</dd></div>
-        <div><dt>核对范围</dt><dd>文档清单与检索结果</dd></div>
-        <div><dt>核验方法</dt><dd>对照原始记录，逐项复核</dd></div>
-      </dl></article>
+    <div class="caption" aria-live="polite">
+      <article class="connect"><h3>知识库里的答案，来自哪份资料？</h3>
+        <p>以客服团队为例。从统一入口查询退换货规则，再对照引用的服务手册，确认条款和版本都正确。</p></article>
+      <article class="access"><h3>谁能查阅手册，谁能发布新版本？</h3>
+        <p>分别用客服和内容负责人的身份尝试发布。确认客服只能查阅，负责人可以更新，变更记录可追溯。</p></article>
+      <article class="ops"><h3>知识库恢复后，还能查到正确答案吗？</h3>
+        <p>在独立实例还原备份，先核对文档清单，再用同一条退换货问题复测，检查答案与引用。</p></article>
     </div>
-    <a class="textlink" href="#plan">为自己的项目制定验收标准 <span aria-hidden="true">↓</span></a>
   </div>
 </div></section>
 <section id="plan" class="block" aria-labelledby="plan-title"><div class="grid wrap">
@@ -226,8 +312,12 @@ progress::-moz-progress-bar{background:#ab4119}
       </label>
     </div>
     <p class="textnote" id="advice"></p>
-    <a class="textlink screen-only" id="jump" href="#files">直接下载或打印 ↓</a>
-    <p class="textnote screen-only">勾选表示您已核对该项。进度仅保留在当前页面，刷新前请导出。此工具不会自动检测您的系统。</p>
+    <div class="tools screen-only">
+      <a class="textlink" id="jump" href="#files">下载或打印 ↓</a>
+      <button type="button" id="reset" disabled>重置本清单</button>
+      <button type="button" id="undo" hidden>撤销重置</button>
+    </div>
+    <p class="textnote screen-only">勾选仅表示您已核对，工具不会自动检测系统。<span id="storage-note">关闭页面前请导出。</span></p>
     <noscript>请启用 JavaScript 生成清单，或直接参阅下方服务范围与验收方法。</noscript>
   </div>
   <div class="sheet" id="sheet" hidden>
@@ -374,9 +464,27 @@ const environments = {
   hybrid: ['先画出内网与云端之间的数据流，明确哪些内容可以跨环境传递，以及连接中断时如何处理。','验证跨环境流程','用脱敏样例核对流转范围，演练连接中断后的提示、重试与恢复。']
 };
 const byId = id => document.getElementById(id);
+document.querySelectorAll('.layer').forEach(layer => {
+  layer.addEventListener('click', () => byId(layer.dataset.target).click());
+});
 const useCase = byId('usecase');
 const environment = byId('environment');
 const states = new Map();
+const cleared = new Map();
+const storageKey = 'ailurus:acceptance:v1';
+try {
+  const saved = JSON.parse(sessionStorage.getItem(storageKey));
+  if (saved && Object.hasOwn(scenarios, saved.scenario) && Object.hasOwn(environments, saved.environment)) {
+    useCase.value = saved.scenario;
+    environment.value = saved.environment;
+    for (const [name, items] of saved.plans) {
+      states.set(name, new Set(items.filter(i => Number.isInteger(i) && i >= 0 && i < 8)));
+    }
+  }
+} catch {
+  // Private browsing and embedded browsers can disable storage.
+  states.clear();
+}
 let rows, checked;
 const planName = () => [useCase,environment].map(el => el.selectedOptions[0].textContent).join(' · ');
 
@@ -385,6 +493,18 @@ function refreshCount() {
   byId('progress').max = rows.length;
   byId('progress').value = checked.size;
   byId('export-status').textContent = '';
+  byId('reset').disabled = checked.size === 0;
+  byId('undo').hidden = !cleared.has(planName());
+  try {
+    sessionStorage.setItem(storageKey, JSON.stringify({
+      scenario: useCase.value,
+      environment: environment.value,
+      plans: Array.from(states, ([name, items]) => [name, [...items]])
+    }));
+    byId('storage-note').textContent = '本标签页刷新后可继续核对，关闭前请导出。';
+  } catch {
+    byId('storage-note').textContent = '浏览器无法保存进度，刷新或离开前请导出。';
+  }
 }
 
 function renderPlan() {
@@ -411,6 +531,7 @@ function renderPlan() {
     box.type = 'checkbox';
     box.checked = checked.has(i);
     box.onchange = () => {
+      cleared.delete(name);
       if (box.checked) checked.add(i);
       else checked.delete(i);
       refreshCount();
@@ -429,6 +550,18 @@ function renderPlan() {
   byId('sheet').hidden = false;
 }
 
+byId('reset').onclick = () => {
+  cleared.set(planName(), new Set(checked));
+  checked.clear();
+  renderPlan();
+  byId('undo').focus({preventScroll:true});
+};
+byId('undo').onclick = () => {
+  states.set(planName(), cleared.get(planName()));
+  cleared.delete(planName());
+  renderPlan();
+  byId('reset').focus({preventScroll:true});
+};
 byId('export').onclick = () => {
   const table = [
     ['场景与环境','建议分工','核对项目','核验方法','核对状态','负责人','验收结论','证据位置','复测日期'],

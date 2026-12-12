@@ -9,9 +9,12 @@
 | 发布前 | `c64603c5b06a59397a2dd503d003946571501630c7d6b11c08cf1ebbdb494ba9` |
 | 首次发布 | `52cbfcb8c3fcdf2f2ce1940d69ea652afd31f2759c166f0afb9c8dde347cda17` |
 | 验收清单版 | `64f22ce23eebf54956f980f14c6a00c8782913fe95b294ab237c84b26ee97155` |
+| 交互分层图版 | `a4c104327f3e937cf9dc4c7777104b2104ce46a24f5002edf88c924a14825359` |
+
+交互分层图版的回滚文件为 `/var/www/ailurus-release-a4c10432/previous.html`，对应验收清单版。
 
 验收清单版的上一个版本位于 `/var/www/ailurus-release-64f22ce2/previous.html`，对应摘要前缀 `52cbfcb8`。首次发布前的首页在 `/var/www/ailurus-release-52cbfcb8/previous.html`。回滚前核对当前首页仍是本次发布版本，并检查备份摘要。将备份复制为同一文件系统上的临时文件，设置权限 0644，再原子替换站点的 `index.html`。保留已发布的版本化图片供浏览器缓存使用。
 
-使用安装了 Playwright 与 Chrome 的 Python 环境运行 `python deploy/check-company.py`，核对静态文件中的 12 种场景组合、清单状态、CSV 和咨询草稿。核对进度仅在当前页面内存中保存，不写入邮件。
+使用安装了 Playwright 与 Chrome 的 Python 环境运行 `python deploy/check-company.py`，核对首屏分层图、键盘切换、12 种场景组合、清单状态、CSV 和咨询草稿。场景、环境和已勾选序号写入当前标签页的 sessionStorage。浏览器禁用存储时仅保留在内存中。核对进度不写入邮件。
 
 后续发布先检查两域名的实际内容、证书及站点目录。若现场与记录不一致，先确认最新来源。上传新图片时使用新文件名，最后切换首页。验证首页、图片、窄屏布局、示例切换、验收问答、咨询草稿、邮箱和备案链接。
