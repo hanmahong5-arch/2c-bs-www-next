@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>硅知睿智能科技｜企业 AI 应用管理与运维</title>
+<meta name="description" content="硅知睿智能科技（烟台）有限公司为企业提供 AI 模型与应用统一接入、权限管理、私有化部署和运维服务。">
+<link rel="icon" href="house-01.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#191914;--muted:#55554c;--paper:#f8f6ef;--line:#d6d3c8;--orange:#e5541e;scroll-padding-top:76px}
+body,h1,h2,h3,p,dl,dd,fieldset{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.8 "PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+[hidden]{display:none!important}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #98411d;outline-offset:5px}
+.wrap{width:min(1216px,88%);margin:auto}
+header{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:3}
+nav,.brand,.links,.actions,.head,footer .wrap{display:flex;align-items:center}
+nav,.head,footer .wrap{justify-content:space-between}
+nav{height:74px;font-size:14px}
+.brand{font-weight:700;font-size:19px;gap:12px}
+.brand img{width:40px;height:40px;mix-blend-mode:multiply}
+.links{gap:40px}
+.links a{padding:10px 0}
+.links a:hover,.textlink:hover,footer a:hover{color:#a83b0c}
+.hero{background:linear-gradient(90deg,rgba(248,246,239,.96),rgba(248,246,239,.65) 47%,rgba(248,246,239,.05)),url(ridge-01.jpg) 60% 60%/cover}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(50px,7vw,112px)}
+.hero .grid{align-items:center;padding-block:clamp(80px,11vh,148px);min-height:min(800px,85svh)}
+.kicker,.head{font-size:13px;font-weight:600;letter-spacing:.08em}
+.kicker:before,.head strong:before{content:"";display:inline-block;width:8px;height:8px;background:var(--orange);margin-right:12px;vertical-align:2px}
+h1{font-size:clamp(44px,5vw,72px);letter-spacing:-.045em;line-height:1.22;margin:28px 0}
+h1 span{display:block}
+h2{font-size:clamp(30px,3vw,46px);line-height:1.35;letter-spacing:-.035em;margin:19px 0 24px;text-wrap:balance}
+.lead{max-width:26em;color:#46463e;font-size:17px;line-height:2;text-wrap:balance}
+.actions{margin-top:36px;gap:14px;flex-wrap:wrap}
+.btn{font-weight:600;font-size:15px;padding:12px 22px;border:1px solid var(--ink);display:inline-flex;justify-content:center;align-items:center;gap:20px;background:transparent;cursor:pointer;color:inherit}
+.primary,.btn:hover{background:var(--ink);color:var(--paper)}
+.primary:hover{background:#39382e}
+.panel{min-width:0;background:var(--paper);border-top:2px solid;padding:32px 36px 26px;box-shadow:0 22px 60px #40342512}
+.head{margin-bottom:26px}
+.head strong{font-size:18px;letter-spacing:0}
+.muted,.head span,dt,footer{color:var(--muted);font-size:14px}
+fieldset{padding:0;border:0;min-width:0;display:flex}
+label{position:relative;flex:1;cursor:pointer;text-align:center;font-size:15px}
+label span{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+label:hover span{background:#efede5}
+label input{position:absolute;opacity:0;width:1px;height:1px}
+input:checked+span{box-shadow:inset 0 -2px var(--orange);font-weight:700}
+input:focus-visible+span{outline:2px solid #98411d}
+article{display:none;padding-block:26px 18px}
+article:first-of-type,.panel:has(#access:checked) .access,.panel:has(#ops:checked) .ops{display:block}
+.panel:has(input:not(#connect):checked) .connect{display:none}
+h3{font-size:19px;line-height:1.55;margin-bottom:18px}
+dl div{display:grid;grid-template-columns:6em auto;align-items:baseline;gap:8px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.textlink{font-weight:600;border-bottom:1px solid;padding-bottom:4px;font-size:15px}
+.panel .textlink{display:flex;justify-content:space-between;border-bottom:0;border-top:1px solid;padding:20px 0 0}
+.block{padding-block:clamp(72px,8vw,124px);border-top:1px solid var(--line)}
+.block .grid{grid-template-columns:1fr 1.2fr}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid}
+summary{display:flex;align-items:center;gap:20px;list-style:none;cursor:pointer;font-weight:600;padding:24px 0;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:attr(data-n);color:var(--muted);font:13px monospace}
+summary:after{content:"+";margin-left:auto;font-weight:400;font-size:22px}
+details[open] summary:after{content:"−";color:#ab4119}
+details p{padding:0 1em 28px 36px;color:var(--muted);line-height:1.95;text-wrap:pretty}
+#contact{background:#f0eee5}
+#contact .lead{margin-bottom:28px}
+#contact fieldset{margin-bottom:24px}
+.draft{white-space:pre-line;font-size:15px;line-height:1.9;user-select:all}
+#contact .actions{margin:24px 0 14px}
+footer .wrap{padding-block:38px;gap:20px;font-size:13px}
+@media(min-width:901px) and (max-width:1100px){.panel{padding:26px 22px}.grid{gap:4vw}.wrap{width:92%}h1{font-size:4.9vw}}
+@media(max-width:900px){
+ .grid,.block .grid{grid-template-columns:1fr;gap:48px}
+ .wrap{width:min(640px,90%)}
+ .hero .grid{padding-block:64px}
+ .hero{background-position:65% bottom}
+ h1{font-size:clamp(32px,8.8vw,60px)}
+ footer .wrap{display:block}
+ footer a{display:inline-block;margin-top:14px}
+}
+@media(max-width:580px){
+ nav{height:62px;font-size:13px}.brand{font-size:16px;gap:5px}.brand img{width:30px;height:30px}
+ .links{gap:18px}.links a:first-child{display:none}
+ .panel{padding:24px 18px}.head{margin-bottom:16px}
+ .hero .grid{padding-block:52px}.hero{background-image:linear-gradient(var(--paper),#f8f6ef99 58%,#f8f6ef20),url(ridge-01.jpg)}
+ .lead{font-size:16px}.btn{font-size:14px;padding:11px 14px;gap:10px}.actions{gap:10px;margin-top:28px}
+ h1{margin:22px 0}h3,summary{font-size:16px}dl div{grid-template-columns:4.8em 1fr;font-size:14px}
+ label{font-size:14px}summary{gap:12px}details p{padding-left:28px;padding-right:0;font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn{transition:background .18s,color .18s}}
+</style>
+</head>
+<body id="top">
+<header><nav class="wrap" aria-label="主导航">
+  <a class="brand" href="#top"><img src="house-01.png" alt="">硅知睿智能科技</a>
+  <div class="links"><a href="#demo">管理示例</a><a href="#review">服务验收</a><a href="#contact">联系咨询</a></div>
+</nav></header>
+<main>
+<section class="hero" aria-labelledby="intro"><div class="wrap grid">
+  <div>
+    <div class="kicker">企业 AI 应用管理</div>
+    <h1 id="intro"><span>统一接入 AI，</span><span>让管理有据可查。</span></h1>
+    <p class="lead">集中管理模型与应用，按团队分配权限，按记录追溯操作。支持私有化与云端部署。</p>
+    <div class="actions"><a class="btn primary" href="#contact">咨询部署方案 <span aria-hidden="true">→</span></a><a class="btn" href="#review">查看验收方法</a></div>
+  </div>
+  <div class="panel" id="demo">
+    <div class="head"><strong>企业知识库</strong><span>场景示例</span></div>
+    <fieldset aria-label="选择管理环节">
+      <label><input type="radio" name="scene" id="connect" checked><span>统一接入</span></label>
+      <label><input type="radio" name="scene" id="access"><span>权限管理</span></label>
+      <label><input type="radio" name="scene" id="ops"><span>运行维护</span></label>
+    </fieldset>
+    <div aria-live="polite">
+      <article class="connect"><h3>团队如何使用同一套知识库？</h3><dl>
+        <div><dt>使用场景</dt><dd>查询产品资料与服务手册</dd></div>
+        <div><dt>接入方式</dt><dd>从企业应用入口访问</dd></div>
+        <div><dt>核验方法</dt><dd>用已知问题核对检索结果</dd></div>
+      </dl></article>
+      <article class="access"><h3>谁可以查阅，谁可以更新？</h3><dl>
+        <div><dt>客服团队</dt><dd>查阅已发布的服务手册</dd></div>
+        <div><dt>内容负责人</dt><dd>维护与发布手册</dd></div>
+        <div><dt>核验方法</dt><dd>切换角色，核对可用操作</dd></div>
+      </dl></article>
+      <article class="ops"><h3>备份能否还原知识库？</h3><dl>
+        <div><dt>演练环境</dt><dd>独立的临时实例</dd></div>
+        <div><dt>核对范围</dt><dd>文档清单与检索结果</dd></div>
+        <div><dt>核验方法</dt><dd>对照原始记录，逐项复核</dd></div>
+      </dl></article>
+    </div>
+    <a class="textlink" href="#review">了解服务如何验收 <span aria-hidden="true">↓</span></a>
+  </div>
+</div></section>
+<section id="review" class="block"><div class="grid wrap">
+  <div><div class="kicker">服务验收</div>
+    <h2>从接入到恢复，<br>每一步都可核验。</h2>
+    <p class="lead">先确定业务需要，再约定验收标准。以下以企业知识库为例，说明如何验证服务效果。</p>
+  </div>
+  <div>
+    <details name="check" open><summary data-n="01">应用接入后，如何确认可用？</summary><p>由业务团队选取常用问题和参考答案，在实际使用入口完成检索。将结果与原始资料对照，记录未命中或引用有误的条目。</p></details>
+    <details name="check"><summary data-n="02">如何验证不同角色的权限？</summary><p>依据双方确认的权限清单，分别以查阅者和维护者的身份操作。核对哪些操作获准、哪些被拒绝，并检查相应日志能否追溯到操作人。</p></details>
+    <details name="check"><summary data-n="03">监测报告能说明什么？</summary><p>外部请求得到响应，说明当时入口可访问。要确认检索任务是否正常，还需结合任务记录和返回结果。缺少采样的时段应单独标明。</p></details>
+    <details name="check"><summary data-n="04">如何判断备份能否恢复？</summary><p>在临时实例还原备份，核对文档清单与数据表行数，再复测约定的检索问题。演练回执记录恢复范围、核对结果与尚待处理的差异。</p></details>
+  </div>
+</div></section>
+<section class="block" id="contact"><div class="wrap grid">
+  <div><div class="kicker">服务咨询</div><h2>从您的业务场景开始。</h2>
+    <p class="lead">选择关注的主题，预览咨询邮件。您可以在邮箱中补充需求，确认后再发送。</p>
+    <a class="textlink" id="email" href="mailto:tengpengyou@sina.com">tengpengyou@sina.com</a>
+  </div>
+  <div>
+    <fieldset aria-label="咨询主题">
+      <label><input type="radio" name="topic" checked><span>应用接入</span></label>
+      <label><input type="radio" name="topic"><span>权限管理</span></label>
+      <label><input type="radio" name="topic"><span>部署运维</span></label>
+    </fieldset>
+    <p class="draft" id="draft" aria-live="polite">您好，我想咨询企业 AI 应用接入方案。</p>
+    <div class="actions"><a id="write" class="btn primary" href="mailto:tengpengyou@sina.com">打开邮箱 ↗</a><button class="btn" id="copy" hidden>复制正文</button></div>
+    <p class="muted" role="status" id="feedback"></p>
+    <p class="muted">请勿附上密码、密钥或客户数据。</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 硅知睿智能科技（烟台）有限公司<br>山东省烟台市高新区马山街道创大东路6号烟台华东电子科技楼10层1003室</div>
+  <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">鲁ICP备2026068827号-1</a>
+</div></footer>
+<script>
+const topics = [...document.querySelectorAll('input[name=topic]')];
+const prompts = ['计划接入的模型或应用','涉及的部门与权限需求','部署环境与恢复需求'];
+const draft = document.querySelector('#draft');
+const feedback = document.querySelector('#feedback');
+const copy = document.querySelector('#copy');
+function preview() {
+  const index = topics.findIndex(item => item.checked);
+  const topic = topics[index].nextElementSibling.textContent;
+  draft.textContent = ['您好，我想咨询企业 AI ' + topic + '方案。','','业务场景：',prompts[index] + '：','期望时间：'].join('\n');
+  document.querySelector('#write').href = document.querySelector('#email').href +
+    '?subject=' + encodeURIComponent(topic + '咨询') + '&body=' + encodeURIComponent(draft.textContent);
+  feedback.textContent = '';
+}
+topics.forEach(item => item.addEventListener('change', preview));
+window.addEventListener('pageshow', preview);
+preview();
+copy.hidden = false;
+copy.onclick = async () => {
+  try {
+    if (navigator.clipboard) await navigator.clipboard.writeText(draft.textContent);
+    else {
+      window.getSelection().selectAllChildren(draft);
+      if (!document.execCommand('copy')) throw new Error();
+    }
+    feedback.textContent = '正文已复制，可粘贴至邮箱。';
+  } catch {
+    window.getSelection().selectAllChildren(draft);
+    feedback.textContent = '请手动复制上方已选中的正文。';
+  }
+};
+</script>
+</body>
+</html>
