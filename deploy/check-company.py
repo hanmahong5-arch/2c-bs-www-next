@@ -7,6 +7,46 @@ from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright
 
 
+def check_costs(page):
+    page.locator('.hero a[href="cost.html"]').click()
+    page.wait_for_url("**/cost.html")
+    for width in (1440, 961, 768, 390, 320):
+        page.set_viewport_size({"width": width, "height": 940})
+        assert page.evaluate("document.documentElement.scrollWidth") == width
+    for months in (3, 12, 24, 36):
+        page.locator(f'input[value="{months}"] + span').click()
+        with page.expect_download() as export:
+            page.click("#download")
+        with export.value.path().open(encoding="utf-8-sig", newline="") as source:
+            rows = list(csv.reader(source))
+        assert len(rows) == 4
+        for row, initial, monthly in zip(rows[1:], (36000, 3000, 15000), (3000, 5500, 4250)):
+            assert row[0] == "含演示数据"
+            assert int(row[2]) == months
+            total = initial + monthly * months
+            assert float(row[8]) == total
+            assert abs(float(row[10]) - total / (months * 1000)) < 1e-8
+            assert f"{total:,.2f}" in page.locator("#chart").inner_text()
+    page.fill("#tasks", "0")
+    assert page.locator("#chart").inner_text().count("暂无单项成本") == 3
+    first = page.locator("#costs input").first
+    first.fill("")
+    assert "待补充" in page.locator("#chart").inner_text()
+    assert "仅比较已填齐的方案" in page.locator("#summary").inner_text()
+    for bad in ("-5", "1e5", "2.309", "=1+2"):
+        first.fill(bad)
+        assert page.locator("#download").is_disabled()
+    first.fill("0.01")
+    assert page.locator("#download").is_enabled()
+    page.click("#clear")
+    assert page.locator("#download").is_disabled()
+    page.click("#undo")
+    assert first.input_value() == "0.01"
+    page.click("#sample")
+    assert first.input_value() == "36000"
+    page.go_back()
+
+
 def check_plan(page):
     assert page.locator(".task").count() == 8
     assert page.locator("#progress").evaluate("el => el.value") == 0
@@ -30,6 +70,7 @@ with sync_playwright() as playwright:
     errors = []
     page.on("pageerror", lambda error: errors.append(error))
     page.goto(Path(__file__).resolve().with_name("company").joinpath("index.html").as_uri())
+    check_costs(page)
     for layer, scene in (("middle", "access"), ("lower", "ops"), ("upper", "connect")):
         page.locator(f".{layer} .number").tap()
         assert page.locator(f"article.{scene}").is_visible()

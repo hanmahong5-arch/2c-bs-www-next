@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业 AI 部署费用测算｜硅知睿智能科技</title>
+<meta name="description" content="在同一周期内比较内网、云端和混合部署的首次投入、持续费用和每项任务成本，导出可复核的测算明细。">
+<link rel="icon" href="house-01.png">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--paper:#f8f6ef;--ink:#1c1e18;--line:#d4d1c6;--quiet:#55564d;--accent:#a03a11;--warm:#ed652a}
+body,h1,h2,h3,p,figure,fieldset{margin:0}
+body{font:16px/1.8 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+.wrap{width:min(1192px,90%);margin:auto}
+nav,.row,.actions,.legend,.tabs{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{padding-block:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:bold;text-decoration:none}
+.brand img{width:36px;height:36px;mix-blend-mode:multiply}
+a{color:inherit;text-underline-offset:5px;font-size:14px}
+a:hover{color:var(--accent)}
+header{background:linear-gradient(90deg,#f8f6effc,#f8f6ef70),url(ridge-01.jpg) center 60%/cover;border-bottom:1px solid var(--line)}
+.intro{padding:clamp(40px,5vw,76px) 0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.07em}
+.eyebrow:before{content:"";display:inline-block;width:8px;height:8px;background:var(--warm);margin-right:10px}
+h1{font-size:clamp(32px,4vw,56px);letter-spacing:-.045em;line-height:1.2;margin:16px 0}
+.intro p{color:#43453d;max-width:38em;text-wrap:balance}
+h2{font-size:23px;line-height:1.5;letter-spacing:-.03em}
+small,.quiet,footer{color:var(--quiet);font-size:14px}
+main{padding-block:50px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:22px 44px;padding-bottom:32px}
+.tabs{gap:0}
+fieldset{padding:0;border:0;min-width:0}
+legend,.field>span{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+button,input{font:inherit;color:inherit;min-width:0}
+button,.tabs span{border:1px solid var(--ink);display:inline-block;cursor:pointer;background:none;padding:10px 18px;font-weight:600;font-size:14px;line-height:24px}
+.tabs label{position:relative}
+.tabs label+label{margin-left:-1px}
+.tabs input{position:absolute;opacity:0}
+.tabs input:checked+span,button.primary,button:hover{background:var(--ink);color:var(--paper)}
+.tabs input:not(:checked)+span:hover{background:#ece8de}
+:focus-visible,.tabs input:focus-visible+span{outline:3px solid #ab491d;outline-offset:3px}
+.field input,td input{border:1px solid #aaa99e;background:#fffdf7;padding:9px 10px;border-radius:0;font-variant-numeric:tabular-nums;text-align:right}
+.field input{width:154px;line-height:26px}
+[aria-invalid=true]{border-color:#a22b12!important;background:#fff0e7}
+.workspace{display:grid;grid-template-columns:1.08fr 1fr;align-items:start;gap:clamp(28px,4vw,60px)}
+.workspace>*{min-width:0;border-top:2px solid}
+.edit{padding:26px 0}
+.edit p{margin-top:12px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:22px 0 12px}
+th,td{text-align:right;font-size:15px;border-bottom:1px solid var(--line);padding:12px 0 12px 9px}
+th:first-child{width:24%;text-align:left;padding-left:0}
+td input{width:100%;font-size:16px;line-height:24px}
+tfoot td{font-weight:600;overflow-wrap:anywhere}
+.actions{justify-content:flex-start;gap:10px;margin-top:22px}
+figure{padding:clamp(22px,2.5vw,36px);background:#efece2}
+.legend{justify-content:flex-start;gap:18px;font-size:13px;margin:15px 0 28px}
+.legend span:before{display:inline-block;content:"";width:10px;height:10px;background:var(--ink);margin-right:7px}
+.legend span+span:before{background:var(--warm)}
+.bar{height:16px;margin:8px 0;display:flex;background:#dcd9ce}
+.bar i{background:var(--ink)}
+.bar i+i{background:var(--warm)}
+.chart-row{margin-bottom:25px;break-inside:avoid}
+.chart-row b{font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.chart-row strong{font-size:16px}
+#summary{border-top:1px solid #bfbbae;padding-top:18px;font-size:15px}
+#warning{color:#9a3013}
+button:disabled{opacity:.5;cursor:not-allowed}
+details{border-block:1px solid var(--line);margin-top:42px}
+summary{padding:20px 0;cursor:pointer;font-weight:bold}
+details p{margin:0 0 20px;max-width:54em;font-size:15px;color:var(--quiet)}
+footer{padding:0 0 48px}
+@media(max-width:960px){.workspace{grid-template-columns:1fr}.controls{gap:20px}.edit{padding-bottom:0}}
+@media(max-width:560px){
+ .brand{font-size:16px;gap:6px}.brand img{width:28px;height:28px}
+ .wrap{width:92%}main{padding-top:30px}nav{gap:6px}
+ .tabs span{padding:9px 13px}.field{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}.field>span{margin:0}
+ .field input{width:38%}
+ th,td{font-size:13px;padding:10px 0 10px 4px}
+ td input{font-size:16px;padding:9px 3px}
+ button{padding-inline:12px}h2{font-size:20px}figure{padding:20px 16px}
+}
+@media print{
+ nav,.actions,details,footer,.tabs label:not(:has(:checked)),.intro p,.edit p:not(#source){display:none}
+ .tabs input:checked+span{white-space:nowrap;background:none;color:var(--ink);border:0;padding:0}
+ .controls{align-items:baseline;gap:36px}
+ .field{display:flex;gap:14px;align-items:baseline}
+ .field input{width:110px;text-align:left;border:none}
+ fieldset{display:flex;align-items:baseline}
+ legend{float:left;margin-right:12px}
+ .intro .eyebrow{display:none}
+ .intro h1{margin:0}
+ .bar{height:10px;margin:4px 0}
+ .chart-row b{font-size:17px}
+ .legend{margin:6px 0 14px}
+ #summary{padding-top:8px}
+ .edit p{margin-top:4px}
+ .controls .field input{padding:0}
+ header,figure{background:white}.wrap{width:100%}
+ .intro,main,.edit,figure{padding-block:12px}
+ .workspace{display:block}
+ .chart-row{margin-bottom:8px}
+ .bar,.legend{print-color-adjust:exact}
+ h1{font-size:26px}h2{font-size:18px}
+ th,td{padding-block:3px}.controls{padding-bottom:12px}
+ td input{border:none;padding-block:3px}
+ table{margin-top:6px}figure{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap"><a class="brand" href="./"><img src="house-01.png" alt="">硅知睿智能科技</a><a href="./#compare">← 部署选型</a></nav>
+<div class="wrap intro">
+  <div class="eyebrow">项目工具　/　费用比较</div>
+  <h1>部署费用测算</h1>
+  <p>首次投入和长期支出，哪一项对项目影响更大？切换使用周期，比较三种部署方式在同一任务量下的成本。</p>
+</div>
+</header>
+<main class="wrap">
+<noscript>在线测算需要 JavaScript。您也可以<a href="ai-project-v1.xlsx" download>下载 Excel 工作簿</a>离线比较。</noscript>
+<div class="controls">
+  <fieldset><legend>评估周期</legend>
+    <div class="tabs">
+      <label><input type="radio" name="months" value="3"><span>3 个月</span></label>
+      <label><input type="radio" name="months" value="12" checked><span>12 个月</span></label>
+      <label><input type="radio" name="months" value="24"><span>24 个月</span></label>
+      <label><input type="radio" name="months" value="36"><span>36 个月</span></label>
+    </div>
+  </fieldset>
+  <label class="field"><span>每月复核通过的任务数</span><input id="tasks" type="text" inputmode="numeric" autocomplete="off" placeholder="可选"></label>
+</div>
+<div class="workspace">
+  <section class="edit" aria-labelledby="inputs">
+    <div class="row"><h2 id="inputs">费用明细</h2><small>人民币 · 元</small></div>
+    <p class="quiet" id="source">初始金额仅用于演示，不代表服务报价。</p>
+    <table aria-label="三种部署方案费用"><thead><tr><th scope="col">项目</th><th scope="col">内网</th><th scope="col">云端</th><th scope="col">混合</th></tr></thead>
+      <tbody id="costs"></tbody>
+      <tfoot><tr><th scope="row">每月合计</th><td></td><td></td><td></td></tr></tfoot>
+    </table>
+    <p class="quiet">没有该项费用请填 0，未知请留空。仅计算填齐的方案。</p>
+    <p role="alert" id="warning"></p>
+    <div class="actions">
+      <button id="clear">清空输入</button>
+      <button id="sample">载入示例</button>
+      <button id="undo" hidden>撤销</button>
+    </div>
+    <p class="quiet">数据只在当前页面计算，不上传、不保存。请使用估算值，离开前导出结果。</p>
+  </section>
+  <figure aria-labelledby="period">
+    <h2 id="period">周期总投入</h2>
+    <div class="legend"><span>首次投入</span><span>周期内持续费用</span></div>
+    <div id="chart"></div>
+    <figcaption aria-live="polite" id="summary"></figcaption>
+    <div class="actions"><button id="download" class="primary">导出明细 CSV</button><button id="print">打印 / PDF</button></div>
+  </figure>
+</div>
+<details><summary>如何填写费用，读懂比较结果？</summary>
+  <p><b>统一范围。</b> 用同一批任务和相同的验收标准。首次投入可填硬件购置、迁移与一次性实施费用。每月资源费包括计算、存储与网络，调用费包括模型使用及重试，维护费包括运维服务与人员投入。已在购置费中计入的设备不要再重复计入租金。</p>
+  <p><b>看周期总额。</b> 首次投入加上每月合计乘以月数。示例中，内网首次投入 36,000 元，月费 3,000 元，12 个月合计 72,000 元。切换周期可以看到初期投入和后续支出如何改变排序。</p>
+  <p><b>按任务比较。</b> 周期总额除以周期内复核通过的任务总数。月任务数为零或未填时不显示单项成本。若三种方案实际通过量不同，请在工作簿中按方案分别填写。</p>
+  <p><b>理解边界。</b> 这里假设月费与任务量保持不变，不计算价格变动、折旧、残值或资金时间价值。服务质量、数据处理范围和团队维护能力仍需单独评估。</p>
+  <a href="ai-project-v1.xlsx" download>下载项目工作簿，分别填写任务量 ↓</a>
+</details>
+</main>
+<footer class="wrap row"><span>硅知睿智能科技（烟台）有限公司</span><a href="./#plan">继续制定验收标准 →</a><a href="https://beian.miit.gov.cn/">鲁ICP备2026068827号-1</a></footer>
+<script>
+const get = id => document.getElementById(id);
+const names = ['内网','云端','混合'];
+const fields = ['首次投入','月资源费','月调用费','月维护费'];
+const sample = [36000,3000,15000, 1000,2800,1800, 500,2100,1350, 1500,600,1100, 1000];
+const cells = [];
+const chart = names.map(name => {
+  const row = document.createElement('div');
+  row.className = 'chart-row';
+  row.innerHTML = '<div class="row"><strong></strong><b></b></div><div class="bar" aria-hidden="true"><i></i><i></i></div><div class="quiet"></div>';
+  row.querySelector('strong').textContent = name;
+  get('chart').append(row);
+  return row;
+});
+fields.forEach(field => {
+  const row = get('costs').insertRow();
+  const heading = document.createElement('th');
+  heading.scope = 'row';
+  heading.textContent = field;
+  row.append(heading);
+  names.forEach(name => {
+    const input = document.createElement('input');
+    input.inputMode = 'decimal';
+    input.autocomplete = 'off';
+    input.placeholder = '—';
+    input.setAttribute('aria-label', name + field + '（元）');
+    row.insertCell().append(input);
+    cells.push(input);
+  });
+});
+const inputs = [...cells,get('tasks')];
+const money = cents => '¥' + (cents/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+let snapshot;
+let exportRows;
+function numeric(input) {
+  const raw = input.value.trim();
+  const task = input === get('tasks');
+  const valid = !raw || (task ? /^\d{1,9}$/ : /^\d{1,9}(?:\.\d{1,2})?$/).test(raw);
+  input.setAttribute('aria-invalid',String(!valid));
+  if (!valid || !raw) return null;
+  return task ? Number(raw) : Math.round(Number(raw)*100);
+}
+function calculate() {
+  const months = Number(document.querySelector('[name=months]:checked').value);
+  const values = inputs.map(numeric);
+  const tasks = values.at(-1);
+  const bad = inputs.some(input=>input.getAttribute('aria-invalid')==='true');
+  const examples = inputs.some((input,i)=>input.value.trim() && input.dataset.example==='yes');
+  const source = examples ? '含演示数据' : '自行填写';
+  get('source').textContent = examples ? '含演示数据，仅用于说明计算方法，不代表服务报价。' : '自行填写的预算估算，不代表服务报价。';
+  get('warning').textContent = bad ? '请检查标红项。金额最多 9 位整数、2 位小数，任务数为最多 9 位的非负整数。' : '';
+  get('period').textContent = months + ' 个月总投入';
+  const plans = names.map((name,col)=>{
+    const costs = fields.map((_,i)=>values[i*3+col]);
+    const initial = costs[0];
+    const monthly = costs.slice(1).includes(null) ? null : costs[1]+costs[2]+costs[3];
+    const ongoing = monthly===null ? null : monthly*months;
+    const total = initial===null || ongoing===null ? null : initial+ongoing;
+    const unit = total!==null && tasks ? total/(months*tasks) : null;
+    return {name,costs,initial,monthly,ongoing,total,unit};
+  });
+  const ready = plans.filter(p=>p.total!==null).sort((a,b)=>a.total-b.total);
+  const ceiling = Math.max(1,...ready.map(p=>p.total));
+  const totals = document.querySelectorAll('tfoot td');
+  exportRows = [['数据来源','方案','周期（月）',...fields,'每月合计','周期总投入','每月通过任务数','每项任务成本（元）','币种']];
+  const yuan = value => value===null ? '' : (value/100).toFixed(2);
+  plans.forEach((p,i)=>{
+    const row = chart[i];
+    totals[i].textContent = p.monthly===null ? '—' : money(p.monthly);
+    row.querySelector('b').textContent = p.total===null ? '待补充' : money(p.total);
+    row.querySelectorAll('i').forEach((bar,n)=>{
+      bar.style.width = (p.total===null ? 0 : (n ? p.ongoing : p.initial)*100/ceiling) + '%';
+    });
+    row.querySelector('.quiet').textContent = p.total===null
+      ? '请补充' + fields.filter((_,n)=>p.costs[n]===null).join('、')
+      : '持续费用 ' + money(p.ongoing) + (p.unit===null ? ' · 暂无单项成本' : ' · 每项 ' + (p.unit>0 && p.unit<1 ? '低于 ¥0.01' : money(p.unit)));
+    exportRows.push([source,p.name,months,...p.costs.map(yuan),yuan(p.monthly),yuan(p.total),tasks??'',p.unit===null?'':Number((p.unit/100).toPrecision(12)),'CNY']);
+  });
+  let summary = '填齐至少两种方案后，可查看投入差额。';
+  if (ready.length>=2) {
+    const low = ready[0], high = ready.at(-1);
+    const diff = high.total-low.total;
+    const initial = high.initial-low.initial;
+    const ongoing = high.ongoing-low.ongoing;
+    const part = value => value===0 ? '相同' : (value>0?'多 ':'少 ') + money(Math.abs(value));
+    summary = diff===0 ? '已填齐的方案在本周期内总投入相同。' :
+      high.name + '比' + low.name + '多投入 ' + money(diff) + '。首次投入' + part(initial) + '，持续费用' + part(ongoing) + '。';
+    if (ready.length<3) summary += '仅比较已填齐的方案。';
+  }
+  get('summary').textContent = summary;
+  get('download').disabled = bad || !ready.length;
+  get('print').disabled = bad || !ready.length;
+  get('undo').hidden = !snapshot;
+}
+function replace(values) {
+  snapshot = inputs.map(input=>[input.value,input.dataset.example]);
+  inputs.forEach((input,i)=>{
+    if (values) input.value = values[i];
+    else input.value = '';
+    input.dataset.example = values?'yes':'no';
+  });
+  calculate();
+}
+inputs.forEach(input=>input.oninput=()=>{
+  input.dataset.example='no';
+  snapshot=null;
+  calculate();
+});
+document.querySelectorAll('[name=months]').forEach(input=>input.onchange=calculate);
+get('sample').onclick=()=>replace(sample);
+get('clear').onclick=()=>replace(null);
+get('undo').onclick=()=>{
+  inputs.forEach((input,i)=>[input.value,input.dataset.example]=snapshot[i]);
+  snapshot=null;
+  calculate();
+};
+get('print').onclick=()=>window.print();
+get('download').onclick=()=>{
+  const csv=exportRows.map(row=>row.join(',')).join('\r\n');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+  link.download='企业AI部署费用测算.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+replace(sample);
+snapshot=null;
+calculate();
+</script>
+</body>
+</html>

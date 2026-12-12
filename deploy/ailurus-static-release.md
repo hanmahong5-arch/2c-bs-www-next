@@ -11,6 +11,9 @@
 | 验收清单版 | `64f22ce23eebf54956f980f14c6a00c8782913fe95b294ab237c84b26ee97155` |
 | 交互分层图版 | `a4c104327f3e937cf9dc4c7777104b2104ce46a24f5002edf88c924a14825359` |
 | 场景实践与工作簿版 | `f48d7890b65987897b3e31eabfa05fc8b6e112b7e18a2f11373f150cf0c0c98e` |
+| 部署费用测算版 | `4f5972675d11dc5cee5b951124cd210fc9de6d71eeacd596aa73b91dcea92d7e` |
+
+费用测算版的上一版首页位于 `/var/www/ailurus-release-4f597267/previous.html`。独立测算页 `cost.html` 的 SHA-256 为 `95bf111fd1b8a2be6fa4e7d3f5dd0f1a6d660f4ec85e7db7792f861a1a62bee8`。回滚首页后，直接访问测算页的链接仍可使用。后续替换测算页前需单独备份。回归测试覆盖四个周期的总额、单项成本、缺项、输入校验、撤销与 CSV 导出。
 
 场景实践与工作簿版的回滚文件为 `/var/www/ailurus-release-f48d7890/previous.html`，对应交互分层图版。本次下载文件 `ai-project-v1.xlsx` 的 SHA-256 为 `d92f0e997c6a62ab3e99d704b8c37c4b47e95bb6f721c8c1ca0bee424abc4bd3`。回滚首页时保留下载文件，供已打开的页面使用。
 
