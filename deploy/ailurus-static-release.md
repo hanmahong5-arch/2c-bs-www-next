@@ -10,6 +10,11 @@
 | 首次发布 | `52cbfcb8c3fcdf2f2ce1940d69ea652afd31f2759c166f0afb9c8dde347cda17` |
 | 验收清单版 | `64f22ce23eebf54956f980f14c6a00c8782913fe95b294ab237c84b26ee97155` |
 | 交互分层图版 | `a4c104327f3e937cf9dc4c7777104b2104ce46a24f5002edf88c924a14825359` |
+| 场景实践与工作簿版 | `f48d7890b65987897b3e31eabfa05fc8b6e112b7e18a2f11373f150cf0c0c98e` |
+
+场景实践与工作簿版的回滚文件为 `/var/www/ailurus-release-f48d7890/previous.html`，对应交互分层图版。本次下载文件 `ai-project-v1.xlsx` 的 SHA-256 为 `d92f0e997c6a62ab3e99d704b8c37c4b47e95bb6f721c8c1ca0bee424abc4bd3`。回滚首页时保留下载文件，供已打开的页面使用。
+
+工作簿生成器使用 openpyxl 3.1.5。修改模板时先递增生成器与首页中的文件版本，再运行 `python deploy/build-workbook.py`。生成文件含创建时间，重新生成后应记录新摘要。上传新工作簿并验证可下载后再切换首页。
 
 交互分层图版的回滚文件为 `/var/www/ailurus-release-a4c10432/previous.html`，对应验收清单版。
 

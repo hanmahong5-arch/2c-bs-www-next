@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>硅知睿智能科技｜企业 AI 应用管理与运维</title>
-<meta name="description" content="硅知睿为企业提供 AI 应用接入、权限管理、部署与运维服务。按知识库、客服助手或多模型接入场景，生成并下载可编辑的验收清单。">
+<meta name="description" content="硅知睿为企业提供 AI 应用接入、权限管理与运维服务。查阅知识库、客服助手与多模型接入案例，比较部署方案，生成验收清单，下载项目工作簿。">
 <link rel="icon" href="house-01.png">
 <style>
 *{box-sizing:border-box}
@@ -22,7 +22,7 @@ nav,.head,footer .wrap{justify-content:space-between}
 nav{height:74px;font-size:14px}
 .brand{font-weight:700;font-size:19px;gap:12px}
 .brand img{width:40px;height:40px;mix-blend-mode:multiply}
-.links{gap:40px}
+.links{gap:clamp(16px,2.2vw,36px)}
 .links a{padding:10px 0}
 .links a:hover,.textlink:hover,footer a:hover{color:#a83b0c}
 .hero{background:linear-gradient(180deg,#f8f6efb5,#f8f6ef33 60%,#f8f6efb5),linear-gradient(90deg,#f8f6efe8,#f8f6ef66 72%),url(ridge-01.jpg) 60% 60%/cover}
@@ -194,12 +194,71 @@ progress::-moz-progress-bar{background:#ab4119}
  .task input:before{content:"□"}
  .task input:checked:before{content:"✓"}
 }
+.reading{display:grid;grid-template-columns:1fr 1.55fr;gap:clamp(40px,6vw,88px)}
+.reading>*{min-width:0}
+.reading h2{font-size:clamp(30px,3vw,43px)}
+.choices-list{margin-top:40px}
+.choices-list a{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding:18px 0;font-size:17px;font-weight:600}
+.choices-list a:last-child{border-bottom:1px solid var(--line)}
+.choices-list a:before{content:attr(data-index);font:13px monospace;color:var(--muted)}
+.choices-list a[aria-current],.choices-list a:hover{color:#a1370e}
+.choices-list a[aria-current]:after{content:"→";margin-left:auto}
+.story{padding:clamp(24px,3.5vw,52px);background:#eeece2;border-top:2px solid}
+.story h3{font-size:clamp(22px,2vw,30px);letter-spacing:-.03em;margin:12px 0 16px;text-wrap:balance}
+.story ol{padding:0;list-style:none;counter-reset:step;margin:24px 0}
+.story li{padding:16px 0 16px 36px;border-top:1px solid #d1cec1;position:relative;font-size:15px;line-height:1.9}
+.story li:before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:0;top:21px;font:13px monospace;color:#9d390f}
+.story b{display:block;margin-bottom:3px}
+.decision{border-left:2px solid var(--orange);padding-left:16px;font-size:15px;line-height:1.9}
+.story .textlink,.resources .btn{margin-top:28px;display:inline-flex}
+.comparison{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);margin:44px 0 28px}
+.comparison>div{border-top:2px solid;padding-top:24px}
+.comparison h3{font-size:22px}
+.comparison dl div{grid-template-columns:4.5em 1fr;padding:16px 0}
+.comparison a{display:inline-block;margin-top:14px}
+.resources{background:#ecebe1}
+.resources .reading{grid-template-columns:1fr 1.2fr}
+.resources .muted{margin-top:14px}
+.record{background:var(--paper);padding:clamp(20px,3vw,40px);border-top:2px solid}
+.record dl div{padding:16px 0}
+.record h3{font-size:21px}
+.record dt{font-weight:600;color:var(--ink)}
+.record dd{color:var(--muted);text-wrap:balance}
+.mobile-index{display:none}
+@media(max-width:1000px){
+ .reading,.resources .reading{grid-template-columns:1fr;gap:28px}
+ .choices-list{display:flex;margin-top:28px}
+ .choices-list a{flex:1;justify-content:center;font-size:15px;border-bottom:1px solid var(--line);padding:14px 0}
+ .choices-list a[aria-current]{box-shadow:inset 0 -2px var(--orange)}
+ .choices-list a:before,.choices-list a[aria-current]:after{display:none}
+ .comparison{grid-template-columns:1fr;gap:40px}
+ .comparison dl div{grid-template-columns:5.5em 1fr}
+}
+@media(max-width:900px){
+ .links>a:not([href="#contact"]){display:none!important}
+ .mobile-index{display:block;border:0;position:relative}
+ .mobile-index summary{font-size:14px;padding:10px 0;gap:6px;font-weight:400}
+ .mobile-index summary:before{display:none}
+ .mobile-index summary:after{font-size:16px}
+ .mobile-index div{position:absolute;right:-64px;top:100%;background:var(--paper);box-shadow:0 14px 26px #29271c20;width:220px;padding:8px 20px 16px}
+ .links .mobile-index div a:not([href="#contact"]){display:block;border-bottom:1px solid var(--line);padding:12px 0}
+}
+@media(max-width:480px){
+ .story{padding:22px 18px}
+ .story li{padding-left:26px}
+ .choices-list a{font-size:14px}
+ .record dl div{grid-template-columns:4.5em 1fr}
+}
 </style>
 </head>
 <body id="top">
 <header><nav class="wrap" aria-label="主导航">
   <a class="brand" href="#top"><img src="house-01.png" alt="">硅知睿智能科技</a>
-  <div class="links"><a href="#plan">验收清单</a><a href="#service">服务范围</a><a href="#review">常见问题</a><a href="#contact">联系咨询</a></div>
+  <div class="links">
+    <a href="#cases">场景实践</a><a href="#compare">部署选型</a><a href="#plan">验收清单</a><a href="#service">服务范围</a><a href="#resources">资料下载</a><a href="#review">常见问题</a>
+    <details class="mobile-index"><summary>目录</summary><div><a href="#cases">场景实践</a><a href="#compare">部署选型</a><a href="#plan">验收清单</a><a href="#service">服务范围</a><a href="#resources">资料下载</a><a href="#review">常见问题</a></div></details>
+    <a href="#contact">联系咨询</a>
+  </div>
 </nav></header>
 <main>
 <section class="hero" aria-labelledby="intro"><div class="wrap grid">
@@ -208,7 +267,7 @@ progress::-moz-progress-bar{background:#ab4119}
     <h1 id="intro"><span>企业 AI 上线，</span><span>每一步都可验证。</span></h1>
     <p class="lead">统一接入模型与应用，按团队分配权限。从第一条检索结果到每一次恢复演练，都有清晰的验收依据。</p>
     <div class="actions"><a class="btn primary" href="#plan">生成验收清单 <span aria-hidden="true">↓</span></a><a class="btn" href="#contact">咨询部署方案</a></div>
-    <p class="note">无需注册，可导出表格或打印为 PDF。</p>
+    <p class="note">无需注册，可导出表格或打印为 PDF。<a href="#resources" style="text-decoration:underline;text-underline-offset:4px">下载项目工作簿</a></p>
   </div>
   <div class="panel" id="demo">
     <svg class="illustration" viewBox="0 0 520 415" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -288,6 +347,82 @@ progress::-moz-progress-bar{background:#ab4119}
     </div>
   </div>
 </div></section>
+<section id="cases" class="block" aria-labelledby="cases-title"><div class="wrap reading">
+  <div>
+    <div class="kicker">场景实践</div>
+    <h2 id="cases-title">一个业务问题，<br>如何变成验收标准？</h2>
+    <p class="lead">选择一项工作，看看业务负责人如何准备样本、与技术团队复测，并决定是否扩大使用范围。</p>
+    <div class="choices-list" aria-label="选择业务场景">
+      <a href="#case-knowledge" data-index="01">企业知识库</a>
+      <a href="#case-support" data-index="02">客服助手</a>
+      <a href="#case-models" data-index="03">多模型接入</a>
+    </div>
+  </div>
+  <div aria-live="polite">
+    <div class="story" id="case-knowledge">
+      <div class="kicker">演示案例 · 内容运营</div>
+      <h3>手册更新了，为什么还在引用旧条款？</h3>
+      <p>假设售后团队刚修订退换货规则。知识库给出的答复读起来很流畅，引用的却是上一版手册。</p>
+      <ol>
+        <li><b>选出能分辨版本的问题</b>挑选新旧版结论不同的条款。记录生效日期、原文位置、适用对象，以及客服应该怎样回答。</li>
+        <li><b>分别检查检索和回答</b>先看检索结果是否含新版原文，再看答案引用的版本。若检索正确而回答错误，单独记录生成环节的偏差。</li>
+        <li><b>覆盖历史订单与例外</b>分别提问当前政策、历史订单和手册未覆盖的情况。针对同一个意图，再用客户常用的说法复测。</li>
+      </ol>
+      <p class="decision"><b>建议验收条件</b>答案引用适用版本，历史规则注明日期，材料不足时明确提示。仍引用失效条款的场景交由人工复核。</p>
+      <a class="textlink" href="#plan" data-case="knowledge">生成企业知识库验收清单 ↓</a>
+    </div>
+    <div class="story" id="case-support">
+      <div class="kicker">演示案例 · 客户服务</div>
+      <h3>转给人工后，客户还要再说一遍吗？</h3>
+      <p>假设客户申请换货，却缺少标准流程要求的凭据。客服助手需要把例外转交专员，并保留已确认的事实。</p>
+      <ol>
+        <li><b>标出人工接手的节点</b>准备常规申请、资料缺失、客户主动要求人工三类脱敏对话。为每一类写明何时转交、由谁接手。</li>
+        <li><b>从接手人的界面复核</b>检查专员能否看到诉求、已核对事项、待补材料和下一步。对照原始对话，标出摘要遗漏或新增的事实。</li>
+        <li><b>重演断线与重复提交</b>让测试会话在转交时中断，再次进入后核对工单编号、负责人和回复状态，检查是否出现重复处理。</li>
+      </ol>
+      <p class="decision"><b>建议验收条件</b>例外请求有明确接手人，关键信息可追溯，重复提交能关联原工单。转交失败时，客户能看到替代联系方式。</p>
+      <a class="textlink" href="#plan" data-case="support">生成客服助手验收清单 ↓</a>
+    </div>
+    <div class="story" id="case-models">
+      <div class="kicker">演示案例 · 研发与运营</div>
+      <h3>切换模型后，怎样解释用量变化？</h3>
+      <p>假设研发和运营共用一个模型入口。月末用量上升，团队需要分清业务增长、模型切换与异常重试各自的影响。</p>
+      <ol>
+        <li><b>固定比较范围</b>选定相同时间窗口、应用和任务样本，区分用户发起的请求与实际模型调用，记录模型名称、版本和计量单位。</li>
+        <li><b>沿着一次请求核对</b>从应用记录追溯到实际调用，分列首次请求、失败重试和备用模型。逐项对照供应方账单的计量规则。</li>
+        <li><b>按完成的任务比较</b>记录通过业务复核的任务数。用同口径总费用除以通过数，并列出失败与返工情况。通过数为零时保留空值。</li>
+      </ol>
+      <p class="decision"><b>建议验收条件</b>样本的模型、团队与费用可以对应。未能解释的差额单独列示，待核对后再决定是否扩大切换范围。</p>
+      <a class="textlink" href="#plan" data-case="models">生成多模型接入验收清单 ↓</a>
+    </div>
+  </div>
+</div></section>
+<section id="compare" class="block" aria-labelledby="compare-title"><div class="wrap">
+  <div class="kicker">部署选型</div>
+  <h2 id="compare-title">数据留在哪里，日常由谁维护？</h2>
+  <p class="lead">先画出一次请求经过的系统，再比较资源、运维责任和中断时的处理方式。</p>
+  <div class="comparison">
+    <div><h3>自有机房或内网</h3><dl>
+      <div><dt>适用情形</dt><dd>已有内部算力和维护团队，核心资料需要在指定环境处理。</dd></div>
+      <div><dt>先核对</dt><dd>模型、解析、检索和更新各自依赖哪些服务？哪些仍需外部连接？</dd></div>
+      <div><dt>费用项目</dt><dd>硬件与扩容、存储备份、电力、更新维护和人员投入。</dd></div>
+      <div><dt>试点任务</dt><dd>按约定的网络条件，用一份新手册走完导入、查询和更新。</dd></div>
+    </dl><a href="#plan" class="textlink" data-env="private">按自有机房或内网核对 ↓</a></div>
+    <div><h3>云端部署</h3><dl>
+      <div><dt>适用情形</dt><dd>希望先验证业务价值，或使用量随业务周期明显变化。</dd></div>
+      <div><dt>先核对</dt><dd>谁持有资源账号？文档、日志和备份分别保存在哪个区域？</dd></div>
+      <div><dt>费用项目</dt><dd>模型调用、计算实例、存储、网络流量及闲置资源。</dd></div>
+      <div><dt>试点任务</dt><dd>用相同任务量对照调用明细和账单，单列重试与高峰时段。</dd></div>
+    </dl><a href="#plan" class="textlink" data-env="cloud">按云端部署核对 ↓</a></div>
+    <div><h3>混合部署</h3><dl>
+      <div><dt>适用情形</dt><dd>内部系统保留原始资料，部分任务需要调用外部模型。</dd></div>
+      <div><dt>先核对</dt><dd>哪些字段跨环境传递？连接中断时，由哪一侧接手未完成任务？</dd></div>
+      <div><dt>费用项目</dt><dd>本地资源、云端调用、跨环境网络、双端维护与联调。</dd></div>
+      <div><dt>试点任务</dt><dd>用脱敏样本对照两端记录，复核连接恢复后任务是否遗漏或重复。</dd></div>
+    </dl><a href="#plan" class="textlink" data-env="hybrid">按混合部署核对 ↓</a></div>
+  </div>
+  <p class="textnote">比较费用时，统一使用周期、币种和任务量。首次投入与持续费用分开记录。<a class="textlink" href="#resources">查看费用比较表</a></p>
+</div></section>
 <section id="plan" class="block" aria-labelledby="plan-title"><div class="grid wrap">
   <div>
     <div class="kicker">项目工具</div>
@@ -356,10 +491,31 @@ progress::-moz-progress-bar{background:#ab4119}
   </div>
   <p class="textnote">适用于已有可运行应用的团队。系统保留在您的环境中，服务不含从零开发新应用、机房或算力转售。交付内容与响应时限由双方在合同中约定。</p>
 </div></section>
+<section id="resources" class="block resources" aria-labelledby="resources-title"><div class="wrap reading">
+  <div>
+    <div class="kicker">资料下载</div>
+    <h2 id="resources-title">带到下一次项目会上。</h2>
+    <p class="lead">从试点立项到日常复核，一份工作簿串起业务、研发与运维的交接。</p>
+    <p class="textnote">包含试点设计、费用比较、权限矩阵、场景测试、运维月报、恢复回执和问题复测七张工作表。费用比较表可按评估周期计算总投入。</p>
+    <a class="btn primary" href="ai-project-v1.xlsx" download>下载项目工作簿 <span aria-hidden="true">↓</span></a>
+    <p class="muted">Excel · 无宏 · 无需注册，可离线填写</p>
+  </div>
+  <div class="record"><h3>运维月报 · 空白样表导读</h3>
+    <dl>
+      <div><dt>报告期</dt><dd>写明覆盖月份、系统范围和使用的时区。</dd></div>
+      <div><dt>实际检查</dt><dd>列出巡检、外部探测和恢复演练，注明各自执行时间。</dd></div>
+      <div><dt>核对依据</dt><dd>保留测量方式与记录位置。缺少样本的时段标为未采样。</dd></div>
+      <div><dt>未关闭项</dt><dd>关联问题编号、影响范围、处理人和复测日期。未核实的项目保留待确认状态。</dd></div>
+      <div><dt>复核签署</dt><dd>由执行人和业务复核人分别确认检查记录与业务结果。</dd></div>
+    </dl>
+    <p class="muted">以上为填写说明。每次恢复演练的具体结果另记于回执。</p>
+  </div>
+</div></section>
 <section id="review" class="block"><div class="grid wrap">
   <div><div class="kicker">服务验收</div>
-    <h2>从接入到恢复，<br>每一步都可核验。</h2>
-    <p class="lead">以企业知识库为例，了解业务团队和技术团队如何共同验证结果。</p>
+    <h2>常见问题</h2>
+    <p class="lead">从第一次沟通到试点交接，了解双方各自需要准备什么，以及如何确认服务结果。</p>
+    <p class="textnote"><a class="textlink" href="#contact">还有其他问题？联系团队 ↓</a></p>
   </div>
   <div>
     <details name="check" open><summary data-n="01">应用接入后，如何确认可用？</summary><p>由业务团队选取常用问题和参考答案，在实际使用入口完成检索。将结果与原始资料对照，记录未命中或引用有误的条目。</p></details>
@@ -367,7 +523,10 @@ progress::-moz-progress-bar{background:#ab4119}
     <details name="check"><summary data-n="03">监测报告能说明什么？</summary><p>外部请求得到响应，说明当时入口可访问。要确认检索任务是否正常，还需结合任务记录和返回结果。缺少采样的时段应单独标明。</p></details>
     <details name="check"><summary data-n="04">如何判断备份能否恢复？</summary><p>在临时实例还原备份，核对文档清单与数据表行数，再复测约定的检索问题。演练回执记录恢复范围、核对结果与尚待处理的差异。</p></details>
     <details name="check"><summary data-n="05">试点结束后，怎样决定是否推广？</summary><p>试点前约定一组典型问题、可接受的结果和必须解决的例外。结束后由业务负责人复核实际表现，技术负责人确认权限与恢复记录。将未通过的项目列明负责人和复测日期，再决定开放范围。</p></details>
-    <details name="check"><summary data-n="06">首次沟通需要准备哪些资料？</summary><p>说明正在使用的应用、部署环境、使用人数范围和希望解决的首要问题即可。请使用脱敏示例，保留密码、访问密钥和客户原始资料。服务范围确认后，再约定必要的接入方式。</p></details>
+    <details name="check"><summary data-n="06">首次沟通需要准备哪些资料？</summary><p>说明现有应用、部署环境、使用人数范围和最想解决的问题即可。请使用脱敏示例，切勿发送密码、访问密钥或客户原始资料。确认服务范围后，双方再约定必要的接入方式。</p></details>
+    <details name="check"><summary data-n="07">已经有应用，是否需要整体迁移？</summary><p>可以先选一个团队和一条流程，在原有环境中核对应用接口、身份来源与日志范围。若现有系统能满足试点要求，可从局部接入开始。涉及迁移的部分，先确认数据范围、切换窗口与回退办法。</p></details>
+    <details name="check"><summary data-n="08">一次性上线和按月运维怎样区分？</summary><p>上线阶段重点核对部署依赖、角色权限和恢复路径。按月运维侧重巡检、告警、授权变更与复测。报价前先列出系统数量、环境差异、支持时段和所需交付物，分别确认一次性费用与持续费用。</p></details>
+    <details name="check"><summary data-n="09">如果以后由内部团队接管呢？</summary><p>建议在启动前约定交接清单，列明应用与资源归属、运行手册、历史演练记录、待解决问题和访问权限回收安排。接管前由内部团队独立完成一次巡检和恢复复测，记录仍需协助的环节。</p></details>
   </div>
 </div></section>
 <section class="block" id="contact"><div class="wrap grid">
@@ -586,6 +745,47 @@ removePlan.onclick = () => {
   preview();
 };
 useCase.onchange = environment.onchange = renderPlan;
+const menu = document.querySelector('.mobile-index');
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
+const storyLinks = [...document.querySelectorAll('.choices-list a')];
+function showStory(link) {
+  for (const item of storyLinks) {
+    document.getElementById(item.hash.slice(1)).hidden = item !== link;
+    if (item === link) item.setAttribute('aria-current', 'true');
+    else item.removeAttribute('aria-current');
+  }
+}
+function storyFromHash() {
+  const active = storyLinks.find(link => link.hash === location.hash);
+  if (active) {
+    showStory(active);
+    byId('cases').scrollIntoView({behavior:'instant'});
+  }
+}
+storyLinks.forEach(link => link.onclick = event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  showStory(link);
+  history.replaceState(null, '', link.hash);
+});
+showStory(storyLinks[0]);
+storyFromHash();
+window.addEventListener('hashchange', storyFromHash);
+document.querySelectorAll('[data-case],[data-env]').forEach(link => {
+  link.onclick = () => {
+    if (link.dataset.case) useCase.value = link.dataset.case;
+    if (link.dataset.env) environment.value = link.dataset.env;
+    renderPlan();
+  };
+});
 window.addEventListener('pageshow', renderPlan);
 renderPlan();
 </script>

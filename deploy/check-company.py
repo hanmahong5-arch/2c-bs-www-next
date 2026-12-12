@@ -40,8 +40,24 @@ with sync_playwright() as playwright:
         page.set_viewport_size({"width": width, "height": 940})
         lines = page.locator("h1").evaluate("el => el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight)")
         assert round(lines) == 2, width
-        page.locator('a[href="#plan"]').first.click()
+        if width <= 900:
+            page.locator(".mobile-index summary").click()
+            page.locator('.mobile-index a[href="#plan"]').click()
+            assert not page.locator(".mobile-index").evaluate("node => node.open")
+        else:
+            page.locator('.links > a[href="#plan"]').click()
         assert page.evaluate("document.documentElement.scrollWidth") == width
+    for case in ("support", "models", "knowledge"):
+        page.locator(f'.choices-list a[href="#case-{case}"]').click()
+        assert page.locator(".story:visible").count() == 1
+        page.locator(f'[data-case="{case}"]').click()
+        assert page.locator("#usecase").input_value() == case
+    for environment in ("private", "hybrid", "cloud"):
+        page.locator(f'[data-env="{environment}"]').click()
+        assert page.locator("#environment").input_value() == environment
+    with page.expect_download() as workbook:
+        page.locator("#resources [download]").click()
+    assert workbook.value.path().read_bytes() == Path(__file__).resolve().with_name("company").joinpath("ai-project-v1.xlsx").read_bytes()
     names = set()
     for scenario in range(3):
         page.select_option("#usecase", index=scenario)
