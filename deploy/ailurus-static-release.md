@@ -14,6 +14,9 @@
 | 部署费用测算版 | `4f5972675d11dc5cee5b951124cd210fc9de6d71eeacd596aa73b91dcea92d7e` |
 | 试点验收练习版 | `fc3ce03b629f1edd593169388e8d56164a8d41e6d6099503e4f86e2805d64d64` |
 | 产品下载版 | `8a23f851860ef61a3dcdd17b9e22b796321580219de5479e2653fa1550e378f5` |
+| 试点选型版 | `1644577fcb4a247d4d6039ffd79f61dc550b8dd805888abd5aca534755e6711b` |
+
+试点选型版的上一版首页位于 `/var/www/ailurus-release-1644577f/previous.html`。两步选择仅在页面内处理，点生成后才更新清单。Chrome 回归覆盖 12 种组合、返回与退出、保留清单进度。两个域名全部七个文件均已比对。
 
 产品下载版的上一版首页位于 `/var/www/ailurus-release-8a23f851/previous.html`。下载页 `downloads.html` 的 SHA-256 为 `0b53c4ba62090e10aadcf5248f391f00b96464a578e7d9e71f0d31c4a3395ce7`。回滚首页时保留下载页，后续更新前单独备份。两个域名全部七个文件均已比对。
 

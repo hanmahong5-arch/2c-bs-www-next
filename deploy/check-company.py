@@ -7,6 +7,43 @@ from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright
 
 
+def check_pilot(page):
+    home = page.url
+    dialog = page.locator("#pilot")
+    page.set_viewport_size({"width": 320, "height": 568})
+    page.locator("#pilot-open").press("Enter")
+    page.click("[data-goal=models]")
+    page.click("[data-boundary=private]")
+    page.click("#pilot-back")
+    assert page.locator("#pilot-limits").is_visible()
+    page.click("#pilot-back")
+    page.keyboard.press("Escape")
+    assert not dialog.is_visible()
+    assert page.evaluate("document.activeElement.id") == "pilot-open"
+    assert page.input_value("#usecase") == "knowledge"
+    page.click("#pilot-open")
+    page.click("#pilot-skip")
+    assert not dialog.is_visible() and page.url.endswith("#plan")
+    page.locator(".task input").first.check()
+    for index, goal in enumerate(("support", "models", "knowledge")):
+        page.set_viewport_size({"width": (320, 390, 1440)[index], "height": 660})
+        for boundary in ("private", "hybrid", "cloud", "undecided"):
+            page.click("#pilot-open")
+            page.click(f"[data-goal={goal}]")
+            page.click(f"[data-boundary={boundary}]")
+            assert dialog.evaluate("d => d.scrollWidth === d.clientWidth")
+            assert page.get_attribute("#pilot-practice", "href") == "practice.html#" + goal
+            assert page.inner_text("#pilot-evidence")
+            page.click("#pilot-apply")
+            assert not dialog.is_visible()
+            assert page.input_value("#usecase") == goal
+            assert page.input_value("#environment") == boundary
+            assert page.locator(".task input").count() == 8
+    assert page.locator(".task input").first.is_checked()
+    page.locator(".task input").first.uncheck()
+    page.goto(home)
+
+
 def check_downloads(page):
     home = page.url
     for width in (1440, 901, 768, 390, 320):
@@ -121,6 +158,7 @@ with sync_playwright() as playwright:
     errors = []
     page.on("pageerror", lambda error: errors.append(error))
     page.goto(Path(__file__).resolve().with_name("company").joinpath("index.html").as_uri())
+    check_pilot(page)
     check_downloads(page)
     check_costs(page)
     check_practice(page)

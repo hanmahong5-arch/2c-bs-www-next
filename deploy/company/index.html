@@ -252,6 +252,34 @@ progress::-moz-progress-bar{background:#ab4119}
  .choices-list a{font-size:14px}
  .record dl div{grid-template-columns:4.5em 1fr}
 }
+/* Guided pilot selection */
+html:has(#pilot[open]){overflow:hidden}
+#pilot{width:min(620px,94vw);max-width:94vw;max-height:90vh;max-height:92dvh;padding:0;border:0;border-radius:18px;background:var(--paper);color:var(--ink);overscroll-behavior:contain;box-shadow:0 24px 100px #19191440}
+#pilot::backdrop{background:#1e2018a8}
+.pilot-body{padding:clamp(20px,5vw,44px)}
+.pilot-bar,.pilot-choice{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pilot-bar{position:sticky;top:0;background:var(--paper);padding:8px clamp(20px,5vw,44px) 0;z-index:1}
+.pilot-bar button,.pilot-choice{background:none;border:none;color:inherit;cursor:pointer}
+.pilot-bar button{min-height:44px;padding:0;font-size:15px}
+#pilot-close{width:44px;margin-right:-10px;font-size:26px}
+#pilot .pilot-body{padding-top:12px}
+#pilot h2{font-size:clamp(24px,4vw,32px);margin:0 0 24px;text-wrap:pretty}
+#pilot h2:focus{outline:none}
+.pilot-choice{width:100%;text-align:left;font-weight:600;border-top:1px solid var(--line);padding:15px 4px}
+.pilot-choice:after{content:"→";font-weight:400}
+.pilot-choice:hover,.pilot-bar button:hover{color:#983801}
+.pilot-choice small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+#pilot .actions{margin-top:24px;gap:20px}
+#pilot dt{font-weight:700;color:var(--ink);margin-top:18px}
+#pilot dd{font-size:15px;color:var(--muted)}
+#pilot-step{color:#97401c;font-size:14px;font-weight:600}
+#pilot .pilot-foot{font-size:14px;color:var(--muted);margin-top:16px}
+#pilot .pilot-foot a{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:480px){
+ .pilot-choice{padding:12px 2px;font-size:15px}
+ #pilot .actions{gap:14px}
+ #pilot .btn{padding-inline:12px}
+}
 </style>
 </head>
 <body id="top">
@@ -263,13 +291,44 @@ progress::-moz-progress-bar{background:#ab4119}
     <a href="#contact">联系咨询</a>
   </div>
 </nav></header>
+<dialog id="pilot" aria-labelledby="pilot-title">
+  <div class="pilot-bar">
+    <button id="pilot-back" hidden>← 上一步</button>
+    <span id="pilot-step">试点选型 · 1 / 2</span>
+    <button id="pilot-close" aria-label="关闭试点选型">×</button>
+  </div>
+  <div class="pilot-body">
+    <h2 id="pilot-title" tabindex="-1" autofocus>您想先解决什么问题？</h2>
+    <div id="pilot-goals">
+      <button class="pilot-choice" data-goal="knowledge"><span>让员工查到可靠的答案<small>从企业手册中找到原文和版本</small></span></button>
+      <button class="pilot-choice" data-goal="support"><span>让客服少做重复工作<small>回答常见咨询，把例外情况转交人工</small></span></button>
+      <button class="pilot-choice" data-goal="models"><span>让多个团队共用 AI 模型<small>理清访问权限、调用记录和费用归属</small></span></button>
+      <p class="pilot-foot">已有方案？　<a id="pilot-skip" href="#plan">直接查看验收清单 ↓</a></p>
+    </div>
+    <div id="pilot-limits" hidden>
+      <button class="pilot-choice" data-boundary="private">资料和处理过程都须留在内网</button>
+      <button class="pilot-choice" data-boundary="hybrid">原文留在内网，部分内容可发往云端</button>
+      <button class="pilot-choice" data-boundary="cloud">资料可在获准的云环境中处理</button>
+      <button class="pilot-choice" data-boundary="undecided">还不确定，需要和团队确认</button>
+    </div>
+    <div id="pilot-result" hidden>
+      <p id="pilot-reason"></p>
+      <dl>
+        <dt>第一项试验</dt><dd id="pilot-trial"></dd>
+        <dt>同时核对</dt><dd id="pilot-evidence"></dd>
+      </dl>
+      <div class="actions"><button class="btn primary" id="pilot-apply">生成验收清单 ↓</button><a class="textlink" id="pilot-practice" href="practice.html">试做 3 道题 →</a></div>
+      <p class="pilot-foot">这是初步建议，实际部署还需确认可用资源和维护责任。</p>
+    </div>
+  </div>
+</dialog>
 <main>
 <section class="hero" aria-labelledby="intro"><div class="wrap grid">
   <div>
     <div class="kicker">企业 AI 应用管理</div>
     <h1 id="intro"><span>企业 AI 上线，</span><span>每一步都可验证。</span></h1>
     <p class="lead">统一接入模型与应用，按团队分配权限。从第一条检索结果到每一次恢复演练，都有清晰的验收依据。</p>
-    <div class="actions"><a class="btn primary" href="#plan">生成验收清单 <span aria-hidden="true">↓</span></a><a class="btn" href="downloads.html">产品与下载 <span aria-hidden="true">↗</span></a></div>
+    <div class="actions"><button class="btn primary" id="pilot-open" aria-haspopup="dialog" hidden>选择试点方案 <span aria-hidden="true">→</span></button><a class="btn primary" href="#plan" id="quick-plan">生成验收清单 ↓</a><a class="btn" href="downloads.html">产品与下载 <span aria-hidden="true">↗</span></a></div>
     <p class="note">无需注册　·　<a class="textlink" href="cost.html">测算部署费用</a>　·　<a class="textlink" href="#resources">下载项目工作簿</a></p>
   </div>
   <div class="panel" id="demo">
@@ -791,6 +850,60 @@ document.querySelectorAll('[data-case],[data-env]').forEach(link => {
     renderPlan();
   };
 });
+const pilot = byId('pilot');
+if (typeof pilot.showModal === 'function') {
+  const trials = {
+    knowledge: '用两版差旅手册提问“住宿上限是多少？”核对答案是否引用现行版本，并能定位到原文。',
+    support: '准备一条常规退货咨询和一条例外申请。核对前者能否准确引用条款，后者能否带着摘要转交人工。',
+    models: '让两个测试团队各发起一次相同请求，核对模型版本和用量是否分别记在正确的团队名下。'
+  };
+  const suggestions = {
+    private: ['优先评估内网部署', '从导入到生成答案都要留在内网，先验证现有环境能否独立完成整个流程。'],
+    hybrid: ['优先评估混合部署', '原文留在内部，只把获准的内容交给云端处理。先确认每一步实际传递了哪些字段。'],
+    cloud: ['可从云端试点开始', '在获准的云环境中先验证一项业务任务，再按实际调用量估算持续投入。'],
+    undecided: ['先明确数据边界', '暂时保留各部署选项。先用虚构样例验证流程，请资料负责人确认原文、提问和日志各自允许保存在哪里。']
+  };
+  let goal, boundary, step;
+  const title = byId('pilot-title');
+  function showStep(next) {
+    step = next;
+    ['pilot-goals','pilot-limits','pilot-result'].forEach((id,i) => byId(id).hidden = i !== next);
+    byId('pilot-back').hidden = next === 0;
+    const name = next ? useCase.querySelector('option[value="' + goal + '"]').textContent : '试点选型';
+    byId('pilot-step').textContent = next === 2 ? name : name + ' · ' + (next + 1) + ' / 2';
+    title.textContent = next === 0 ? '您想先解决什么问题？' :
+      next === 1 ? '资料可以在哪里处理？' : suggestions[boundary][0];
+    if (next === 2) {
+      byId('pilot-reason').textContent = suggestions[boundary][1];
+      byId('pilot-trial').textContent = trials[goal];
+      byId('pilot-evidence').textContent = environments[boundary][2];
+      byId('pilot-practice').href = 'practice.html#' + goal;
+    }
+    pilot.scrollTop = 0;
+    if (pilot.open) title.focus({preventScroll:true});
+  }
+  byId('quick-plan').hidden = true;
+  byId('pilot-open').hidden = false;
+  byId('pilot-open').onclick = () => { showStep(0); pilot.showModal(); };
+  byId('pilot-close').onclick = () => pilot.close();
+  byId('pilot-back').onclick = () => showStep(step - 1);
+  pilot.querySelectorAll('[data-goal]').forEach(button => {
+    button.onclick = () => { goal = button.dataset.goal; showStep(1); };
+  });
+  pilot.querySelectorAll('[data-boundary]').forEach(button => {
+    button.onclick = () => { boundary = button.dataset.boundary; showStep(2); };
+  });
+  byId('pilot-skip').onclick = () => pilot.close();
+  byId('pilot-apply').onclick = () => {
+    pilot.close();
+    useCase.value = goal;
+    environment.value = boundary;
+    renderPlan();
+    if (location.hash === '#plan') byId('plan').scrollIntoView();
+    else location.hash = 'plan';
+    useCase.focus({preventScroll:true});
+  };
+}
 window.addEventListener('pageshow', renderPlan);
 renderPlan();
 </script>
