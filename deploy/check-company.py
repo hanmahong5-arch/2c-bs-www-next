@@ -7,6 +7,37 @@ from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright
 
 
+def check_flow(page):
+    home = page.url
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.click("#pilot-open")
+    page.click("[data-goal=knowledge]")
+    page.click("[data-boundary=cloud]")
+    page.click("#pilot-flow")
+    assert page.url.endswith("#flow")
+    assert page.is_checked('input[name=layout][value=cloud]')
+    assert not page.is_visible("#pilot")
+    for width, mode, stop in ((320, "private", None), (390, "hybrid", "second"), (1440, "cloud", "first")):
+        page.set_viewport_size({"width": width, "height": 850})
+        page.click('.hero a[href="#flow"]')
+        page.click(f'input[name=layout][value={mode}] + span')
+        assert page.is_visible("#cloud-label") == (mode != "private")
+        assert page.locator("#route").evaluate("el => el.getAnimations({subtree:true}).length") == 0
+        page.click("#flow-toggle")
+        assert page.get_attribute("#flow", "data-stop") == stop
+        assert page.locator(".halt:visible").count() == int(bool(stop))
+        assert "已断开" in page.inner_text("#flow-state")
+        assert page.evaluate("document.documentElement.scrollWidth") == width
+        page.click("#flow-toggle")
+        assert page.locator(".halt:visible").count() == 0
+        assert "已连接" in page.inner_text("#flow-state")
+        page.click("#flow-plan")
+        assert page.input_value("#environment") == mode
+        assert page.input_value("#usecase") == "knowledge"
+    page.select_option("#environment", "undecided")
+    page.goto(home)
+
+
 def check_pilot(page):
     home = page.url
     dialog = page.locator("#pilot")
@@ -158,6 +189,7 @@ with sync_playwright() as playwright:
     errors = []
     page.on("pageerror", lambda error: errors.append(error))
     page.goto(Path(__file__).resolve().with_name("company").joinpath("index.html").as_uri())
+    check_flow(page)
     check_pilot(page)
     check_downloads(page)
     check_costs(page)

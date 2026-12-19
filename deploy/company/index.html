@@ -280,6 +280,58 @@ html:has(#pilot[open]){overflow:hidden}
  #pilot .actions{gap:14px}
  #pilot .btn{padding-inline:12px}
 }
+/* Knowledge request, illustrated in three deployment environments */
+#flow{background:#172822;color:#fffaf0;margin:36px 0 52px;padding:clamp(20px,3.2vw,46px);border-radius:18px;scroll-margin-top:16px}
+.flow-top,.flow-controls,.flow-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.flow-top{justify-content:space-between;border-bottom:1px solid #ffffff32;padding-bottom:24px}
+.flow-top h3{margin:0;font-size:clamp(20px,1.85vw,28px);line-height:1.5}
+.flow-top small{display:block;color:#c1ccc3;margin-bottom:6px;font-size:14px;font-weight:400}
+.flow-controls{background:#0e1c18;border-radius:9px;padding:4px;gap:0}
+.flow-controls label{white-space:nowrap}
+.flow-controls label span{padding:10px 18px;border:0;color:#c9d5cc;border-radius:6px}
+.flow-controls input:checked+span{background:#f8f6ef;color:#172822;box-shadow:none}
+.flow-controls label:hover input:not(:checked)+span{background:#2b4138}
+#flow :focus-visible,#flow input:focus-visible+span{outline:2px solid #ffac74;outline-offset:3px}
+.flow-main{display:grid;grid-template-columns:1.9fr 1fr;gap:clamp(30px,4vw,62px);align-items:center;padding-top:26px}
+#route{display:block;width:100%;overflow:visible}
+#route text{font-weight:600;fill:#fff9e8;font-size:24px;text-anchor:middle}
+#route .zone{font-size:21px;fill:#d0dfd3}
+#route .wire{stroke:#ffc28a;stroke-width:3;fill:none}
+#route .parcel{stroke:#fff4cf;stroke-width:7;stroke-linecap:round;stroke-dasharray:3 97;fill:none}
+#route .halt{display:none}
+#flow[data-stop="first"] .first .halt,#flow[data-stop="second"] .second .halt{display:block}
+#flow[data-stop="first"] :is(.first,.second) .parcel,#flow[data-stop="second"] .second .parcel{display:none}
+#flow[data-stop="first"] :is(.first,.second) .wire,#flow[data-stop="second"] .second .wire{stroke:#a2ada3;stroke-dasharray:6 6}
+#flow[data-stop="first"] #library,#flow[data-stop] #inference{opacity:.38}
+@media(prefers-reduced-motion:no-preference){
+ #route.playing .parcel{animation:transmit 1.55s linear 2}
+ #route.playing .second .parcel{animation-delay:.65s}
+ #route .region{transition:width .4s,x .4s}
+}
+@keyframes transmit{to{stroke-dashoffset:-100}}
+#flow-state{color:#ffb88a;font-size:14px;font-weight:600}
+#flow-heading{font-size:clamp(21px,1.85vw,28px);line-height:1.45;margin:8px 0 12px;text-wrap:balance}
+#flow-body{font-size:15px;color:#dae1d9;line-height:1.85;min-height:5.55em}
+.flow-actions{margin-top:22px;gap:18px}
+.flow-actions button{border:1px solid #a1b3a7;border-radius:6px;background:none;color:inherit;cursor:pointer;font-size:14px;padding:10px 14px}
+.flow-actions button:hover{background:#365046}
+.flow-actions a{font-size:14px;text-decoration:underline;text-underline-offset:5px;padding:9px 0}
+@media(max-width:1000px){
+ .flow-main{grid-template-columns:1fr;gap:14px;padding-top:16px}
+ #route{max-width:620px;margin:auto}
+ #flow-body{min-height:0}
+ .flow-top{padding-bottom:18px}
+}
+@media(max-width:650px){
+ .flow-controls{width:100%}
+ .flow-controls label span{font-size:14px;padding:10px 0}
+ #flow{padding:20px 16px}
+ .flow-top{gap:14px}
+ #route text{font-size:29px}
+ #route .zone{font-size:26px}
+ .flow-actions{gap:12px;margin-top:14px}
+ .flow-actions button{padding-inline:10px}
+}
 </style>
 </head>
 <body id="top">
@@ -318,6 +370,7 @@ html:has(#pilot[open]){overflow:hidden}
         <dt>同时核对</dt><dd id="pilot-evidence"></dd>
       </dl>
       <div class="actions"><button class="btn primary" id="pilot-apply">生成验收清单 ↓</button><a class="textlink" id="pilot-practice" href="practice.html">试做 3 道题 →</a></div>
+      <p class="pilot-foot"><a id="pilot-flow" href="#flow" hidden>模拟一次知识库查询 →</a></p>
       <p class="pilot-foot">这是初步建议，实际部署还需确认可用资源和维护责任。</p>
     </div>
   </div>
@@ -329,7 +382,7 @@ html:has(#pilot[open]){overflow:hidden}
     <h1 id="intro"><span>企业 AI 上线，</span><span>每一步都可验证。</span></h1>
     <p class="lead">统一接入模型与应用，按团队分配权限。从第一条检索结果到每一次恢复演练，都有清晰的验收依据。</p>
     <div class="actions"><button class="btn primary" id="pilot-open" aria-haspopup="dialog" hidden>选择试点方案 <span aria-hidden="true">→</span></button><a class="btn primary" href="#plan" id="quick-plan">生成验收清单 ↓</a><a class="btn" href="downloads.html">产品与下载 <span aria-hidden="true">↗</span></a></div>
-    <p class="note">无需注册　·　<a class="textlink" href="cost.html">测算部署费用</a>　·　<a class="textlink" href="#resources">下载项目工作簿</a></p>
+    <p class="note"><span id="flow-jump" hidden><a class="textlink" href="#flow">部署演示</a>　·　</span><a class="textlink" href="cost.html">测算费用</a>　·　<a class="textlink" href="#resources">下载工作簿</a></p>
   </div>
   <div class="panel" id="demo">
     <svg class="illustration" viewBox="0 0 520 415" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -463,6 +516,92 @@ html:has(#pilot[open]){overflow:hidden}
   <div class="kicker">部署选型</div>
   <h2 id="compare-title">数据留在哪里，日常由谁维护？</h2>
   <p class="lead">先画出一次请求经过的系统，再比较资源、运维责任和中断时的处理方式。</p>
+  <section id="flow" aria-labelledby="flow-question" hidden>
+    <div class="flow-top">
+      <h3 id="flow-question"><small>企业知识库 · 数据流向模拟</small>“出差住宿上限是多少？”</h3>
+      <div class="flow-controls" role="radiogroup" aria-label="模拟部署方式">
+        <label><input type="radio" name="layout" value="private"><span>内网</span></label>
+        <label><input type="radio" name="layout" value="hybrid" checked><span>混合</span></label>
+        <label><input type="radio" name="layout" value="cloud"><span>云端</span></label>
+      </div>
+    </div>
+    <div class="flow-main">
+      <svg id="route" viewBox="0 0 660 334" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="isogrid" width="44" height="22" patternUnits="userSpaceOnUse">
+            <path d="M0 0 44 22M0 22 44 0" stroke="#c8e2cb" opacity=".13" fill="none"/>
+          </pattern>
+          <linearGradient id="local-tint" x2="0" y2="1"><stop stop-color="#345346"/><stop offset="1" stop-color="#1a3029"/></linearGradient>
+          <linearGradient id="remote-tint" x2="0" y2="1"><stop stop-color="#51453a"/><stop offset="1" stop-color="#302e25"/></linearGradient>
+          <linearGradient id="core-tint" x2=".8" y2="1"><stop stop-color="#fff0c8"/><stop offset="1" stop-color="#ff8750"/></linearGradient>
+          <radialGradient id="model-light"><stop stop-color="#ff8631" stop-opacity=".7"/><stop offset="1" stop-color="#ff8631" stop-opacity="0"/></radialGradient>
+          <g id="slab" stroke-linejoin="round" stroke="#a2beab" stroke-width="1.4">
+            <path d="M-78 0 0 39 78 0V12L0 51 -78 12Z" fill="#264137"/>
+            <path d="M0 39V51L78 12V0Z" fill="#12241d"/>
+            <path d="M-78 0 0-39 78 0 0 39Z" fill="#3c5c4e"/>
+            <path d="M-62 0 0-31 62 0 0 31Z" fill="url(#isogrid)" stroke="#82a894"/>
+          </g>
+          <g id="page-stack" stroke="#e7ecd9" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M-52 0 0 26 52 0V8L0 34 -52 8Z" fill="#537365"/>
+            <path d="M-52 0 0-26 52 0 0 26Z" fill="#bdd6bd"/>
+          </g>
+          <g id="gap-icon">
+            <circle r="19" fill="#a33c1d" stroke="#ffc398" stroke-width="2"/>
+            <path d="M-6-6 6 6M6-6-6 6" stroke="#fff4da" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </defs>
+        <rect id="local-zone" class="region" x="1" y="12" width="431" height="310" rx="20" stroke="#719482" fill="url(#local-tint)"/>
+        <rect id="remote-zone" class="region" x="448" y="12" width="211" height="310" rx="20" stroke="#ac8769" fill="url(#remote-tint)"/>
+        <rect x="2" y="65" width="656" height="190" fill="url(#isogrid)"/>
+        <text class="zone" x="110" y="52">企业内网</text>
+        <text class="zone" id="cloud-label" x="550" y="52">云端</text>
+        <g transform="translate(110 188)">
+          <use href="#slab"/>
+          <g stroke-linejoin="round" stroke="#f1f1d9" stroke-width="2">
+            <path d="M-45-20 13 9 48-9 -10-38Z" fill="#8ba995"/>
+            <path d="M-45-20V-86L13-57V9Z" fill="#13251e"/>
+            <path d="M-45-86-39-89 19-60 13-57Z" fill="#d1e4c9"/>
+            <path d="M13 9V-57L19-60V6Z" fill="#527160"/>
+            <path d="M-34-64-2-48M-34-52-15-42" stroke="#ffb27b" stroke-width="4"/>
+            <path d="M-28-18-3-6M-18-20 7-8" stroke="#294238"/>
+          </g>
+        </g>
+        <g transform="translate(330 188)" id="library">
+          <use href="#slab"/><use href="#page-stack" y="-14"/><use href="#page-stack" y="-36"/><use href="#page-stack" y="-58"/>
+          <path d="M-24-60 4-74M-13-54 15-68M-2-48 16-57" stroke="#365544" stroke-width="4"/>
+        </g>
+        <g transform="translate(550 188)" id="inference">
+          <ellipse cy="-45" rx="106" ry="100" fill="url(#model-light)"/>
+          <use href="#slab"/>
+          <g stroke="#ffe3b0" stroke-width="2" stroke-linejoin="round">
+            <path d="M-45-68 0-91 45-68 0-45Z" fill="url(#core-tint)"/>
+            <path d="M-45-68 0-45V8L-45-15Z" fill="#df6731"/>
+            <path d="M45-68 0-45V8L45-15Z" fill="#9f4123"/>
+            <path d="M-45-51 0-28 45-51M-45-33 0-10 45-33M-30-60V-7M-15-53V0M15-53V0M30-60V-7" fill="none" opacity=".7"/>
+            <path d="M-19-68 0-78 19-68 0-58Z" fill="#fff1cf"/>
+          </g>
+        </g>
+        <g class="first" transform="translate(220 188)">
+            <path class="wire" d="M-42 0H42M32-7 42 0 32 7"/>
+            <path class="parcel" pathLength="100" d="M-37 0H35"/>
+            <use class="halt" href="#gap-icon"/></g>
+        <g class="second" transform="translate(440 188)">
+            <path class="wire" d="M-42 0H42M32-7 42 0 32 7"/>
+            <path class="parcel" pathLength="100" d="M-37 0H35"/>
+            <use class="halt" href="#gap-icon"/></g>
+        <text x="110" y="290">员工提问</text><text x="330" y="290">检索手册</text><text x="550" y="290">模型回答</text>
+      </svg>
+      <div>
+        <div aria-live="polite" aria-atomic="true">
+          <div id="flow-state"></div><h3 id="flow-heading"></h3><p id="flow-body"></p>
+        </div>
+        <div class="flow-actions">
+          <button id="flow-toggle" type="button">模拟断开外网</button>
+          <a id="flow-plan" href="#plan">查看验收清单 ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
   <div class="comparison">
     <div><h3>自有机房或内网</h3><dl>
       <div><dt>适用情形</dt><dd>已有内部算力和维护团队，核心资料需要在指定环境处理。</dd></div>
@@ -850,6 +989,69 @@ document.querySelectorAll('[data-case],[data-env]').forEach(link => {
     renderPlan();
   };
 });
+const flow = byId('flow');
+const layoutOptions = [...flow.querySelectorAll('input[name=layout]')];
+const examples = {
+  private: {
+    boundary:660,
+    online:['检索和回答都在内网','这套示例把手册、检索服务和模型都部署在企业内网。问题与引用片段在内网中流转。'],
+    offline:['仍可查阅和回答','示例中的组件均可在内网独立运行。实际试点时，还要断网验证身份认证、模型授权和资料更新。']
+  },
+  hybrid: {
+    boundary:440, stop:'second',
+    online:['手册留在内网，云端生成回答','先在内网查找差旅条款，再将获准的问题和相关片段发给云端模型。整份手册留在内网。'],
+    offline:['能查条款，无法生成回答','内网仍可检索手册，云端模型无法收到请求。此时可向员工展示原文链接，并提示稍后重试。']
+  },
+  cloud: {
+    boundary:220, stop:'first',
+    online:['在云端查找条款并生成回答','员工从内网提问，获准的手册副本和模型均在云端。部署前要确认副本、日志和备份的位置。'],
+    offline:['提问无法送达云端','示例中没有本地副本，检索和生成都无法启动。恢复连接后，先确认上一条请求的状态再重试。']
+  }
+};
+let disconnected = false;
+function drawFlow() {
+  const layout = layoutOptions.find(option => option.checked).value;
+  const example = examples[layout];
+  const boundary = example.boundary;
+  byId('local-zone').setAttribute('width', boundary === 660 ? 658 : boundary - 9);
+  byId('remote-zone').setAttribute('x',boundary + 8);
+  byId('remote-zone').setAttribute('width',Math.max(0,651 - boundary));
+  byId('cloud-label').style.display = layout === 'private' ? 'none' : '';
+  if (disconnected && example.stop) flow.dataset.stop = example.stop;
+  else delete flow.dataset.stop;
+  byId('flow-state').textContent = disconnected ? '模拟 · 外网已断开' : '模拟 · 外网已连接';
+  const [heading, body] = disconnected ? example.offline : example.online;
+  byId('flow-heading').textContent = heading;
+  byId('flow-body').textContent = body;
+  byId('flow-toggle').textContent = disconnected ? '模拟恢复外网' : '模拟断开外网';
+  byId('flow-plan').dataset.layout = layout;
+  if (byId('route').classList.contains('playing')) playRoute();
+}
+function playRoute() {
+  const route = byId('route');
+  route.classList.remove('playing');
+  route.getBoundingClientRect();
+  route.classList.add('playing');
+}
+layoutOptions.forEach(option => option.onchange = drawFlow);
+byId('flow-toggle').onclick = () => { disconnected = !disconnected; drawFlow(); };
+byId('flow-plan').onclick = () => {
+  useCase.value = 'knowledge';
+  environment.value = byId('flow-plan').dataset.layout;
+  renderPlan();
+};
+flow.hidden = false;
+byId('flow-jump').hidden = false;
+drawFlow();
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      playRoute();
+      observer.disconnect();
+    }
+  }, {threshold:0.35});
+  observer.observe(byId('route'));
+} else playRoute();
 const pilot = byId('pilot');
 if (typeof pilot.showModal === 'function') {
   const trials = {
@@ -874,6 +1076,7 @@ if (typeof pilot.showModal === 'function') {
     title.textContent = next === 0 ? '您想先解决什么问题？' :
       next === 1 ? '资料可以在哪里处理？' : suggestions[boundary][0];
     if (next === 2) {
+      byId('pilot-flow').hidden = goal !== 'knowledge' || boundary === 'undecided';
       byId('pilot-reason').textContent = suggestions[boundary][1];
       byId('pilot-trial').textContent = trials[goal];
       byId('pilot-evidence').textContent = environments[boundary][2];
@@ -893,6 +1096,12 @@ if (typeof pilot.showModal === 'function') {
   pilot.querySelectorAll('[data-boundary]').forEach(button => {
     button.onclick = () => { boundary = button.dataset.boundary; showStep(2); };
   });
+  byId('pilot-flow').onclick = () => {
+    pilot.close();
+    layoutOptions.find(option => option.value === boundary).checked = true;
+    disconnected = false;
+    drawFlow();
+  };
   byId('pilot-skip').onclick = () => pilot.close();
   byId('pilot-apply').onclick = () => {
     pilot.close();
