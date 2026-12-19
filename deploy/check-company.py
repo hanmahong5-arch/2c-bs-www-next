@@ -7,6 +7,32 @@ from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright
 
 
+def check_downloads(page):
+    home = page.url
+    for width in (1440, 901, 768, 390, 320):
+        page.set_viewport_size({"width": width, "height": 800})
+        page.locator('.links > a[href="downloads.html"]').click()
+        page.wait_for_url("**/downloads.html")
+        assert page.locator("a[data-bytes]:visible").count() == 2
+        for product in ("switch", "lutu"):
+            page.locator(f'.shortcuts a[href="#{product}"]').click()
+            page.locator(f"#{product} summary").press("Enter")
+            assert page.locator(f"#{product} .extra").first.is_visible()
+        assert page.locator("a[data-bytes]:visible").count() == 5
+        assert page.evaluate("document.documentElement.scrollWidth") == width
+        assert page.locator("#lumen").get_attribute("href").startswith("https://github.com/")
+        with page.expect_download() as download:
+            page.locator("#tools [download]").click()
+        assert download.value.suggested_filename == "ai-project-v1.xlsx"
+        page.goto(home)
+    page.add_init_script("Object.defineProperty(navigator,'userAgent',{value:'Android',configurable:true})")
+    page.locator('.hero a[href="downloads.html"]').click()
+    assert page.locator(".products article").first.get_attribute("id") == "lutu"
+    page.locator('a[href="index.html#plan"]').click()
+    page.wait_for_url("**/index.html#plan")
+    page.goto(home)
+
+
 def check_costs(page):
     page.locator('.hero a[href="cost.html"]').click()
     page.wait_for_url("**/cost.html")
@@ -95,6 +121,7 @@ with sync_playwright() as playwright:
     errors = []
     page.on("pageerror", lambda error: errors.append(error))
     page.goto(Path(__file__).resolve().with_name("company").joinpath("index.html").as_uri())
+    check_downloads(page)
     check_costs(page)
     check_practice(page)
     for layer, scene in (("middle", "access"), ("lower", "ops"), ("upper", "connect")):

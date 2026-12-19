@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产品与下载｜硅知睿智能科技</title>
+<meta name="description" content="下载 Windows 版 Lurus Switch、Android 版路途，查找 Lumen 开发工具。在线测算部署成本、生成验收清单、下载项目工作簿。">
+<link rel="icon" href="house-01.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#191914;--paper:#f8f6ef;--line:#d6d3c8;--muted:#55554c;--accent:#a53b13;scroll-padding-top:92px}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.75 "PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(1140px,88%);margin:auto}
+header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:1}
+nav,.brand,.bar,.button,.extra,.tool{display:flex;align-items:center}
+nav,.bar,.extra,.tool{justify-content:space-between}
+nav a{padding:10px 0}nav{height:74px;font-size:14px}
+.brand{gap:10px;font-size:19px;font-weight:700}
+.brand img{width:40px;mix-blend-mode:multiply}
+.intro{padding:clamp(42px,6vw,84px) 0 36px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.eyebrow,small{font-size:13px;letter-spacing:.06em;font-weight:600}
+.eyebrow:before{content:"";display:inline-block;width:8px;height:8px;background:#e5541e;margin-right:10px;vertical-align:2px}
+h1{font-size:clamp(38px,4.8vw,68px);letter-spacing:-.05em;line-height:1.2;margin-top:14px}
+.shortcuts{display:flex;gap:24px;font-size:15px;flex-wrap:wrap}
+.shortcuts a,.inline{padding:9px 0;text-decoration:underline;text-decoration-color:#aaa89c;text-underline-offset:6px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+article{border:1px solid var(--line);background:#fffdf7;padding:clamp(24px,3.1vw,46px);border-radius:18px}
+article:target,.tool:target{outline:2px solid var(--accent);outline-offset:3px}
+.bar svg{width:62px;height:62px}
+small{color:var(--muted)}
+h2{font-size:clamp(28px,2.5vw,38px);line-height:1.3;letter-spacing:-.035em}
+article h2{margin:24px 0 10px}
+p,footer{color:var(--muted)}
+article>p:not(.version){min-height:3.5em;text-wrap:pretty}
+.button{margin:30px 0 10px;padding:14px 20px;justify-content:space-between;background:var(--ink);color:white;font-weight:600;border-radius:8px;gap:8px}
+.button:hover{background:#423f33;color:white}
+.button span{font-weight:400;font-size:14px;color:#eee9db}
+.version,details,footer{font-size:14px}
+details{margin-top:24px;border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0 6px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:24px/1 sans-serif}
+[open] summary:after{content:"−"}
+details p{margin:16px 0}
+.extra{padding:12px 0;border-bottom:1px solid var(--line);gap:8px;color:var(--accent);flex-wrap:wrap}
+.tool{gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.tool strong{font-size:20px;display:block;margin-bottom:3px}
+.tool span{color:var(--muted);font-size:15px}
+.tool b{font-size:15px;flex-shrink:0}
+#lumen{margin-top:12px}
+#tools{padding:80px 0}
+#tools h2{margin:15px 0 26px}
+footer{border-top:1px solid var(--line);padding:30px 0 44px}
+footer a{display:inline-block;margin:10px 18px 0 0}
+@media(max-width:880px){
+.wrap{width:min(92%,600px)}.products{grid-template-columns:1fr}
+.intro{display:block;padding:36px 0 22px}.shortcuts{gap:18px;margin-top:16px}
+article>p:not(.version){min-height:0}.button{margin-top:22px}
+}
+@media(max-width:560px){
+nav{height:62px}.brand{font-size:16px;gap:5px}.brand img{width:30px}
+.shortcuts{font-size:14px;gap:14px}article{padding:22px}
+.bar svg{width:48px;height:48px}.button{padding:13px 12px;font-size:15px}
+.tool{align-items:start;flex-direction:column;gap:10px}.tool b{color:var(--accent)}
+#tools{padding:54px 0}.products{gap:16px}
+}
+@media(max-width:360px){.shortcuts{font-size:13px;gap:10px}article{padding:16px}.button span{font-size:12px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="主导航"><a class="brand" href="index.html"><img src="house-01.png" alt="">硅知睿智能科技</a><a href="index.html#contact">联系咨询 ↗</a></nav></header>
+<main class="wrap">
+<div class="intro">
+<div><div class="eyebrow">应用与工具</div><h1>产品与下载</h1></div>
+<div class="shortcuts"><a href="#switch">Windows</a><a href="#lutu">Android</a><a href="#lumen">开发者</a><a href="#tools">项目工具</a></div>
+</div>
+<div class="products">
+<article id="switch">
+<div class="bar">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#24261e"/><g fill="none" stroke="#fff9e8" stroke-width="3" stroke-linecap="round"><path d="M14 22h36M14 42h36"/><circle cx="40" cy="22" r="6" fill="#24261e"/></g><circle cx="24" cy="42" r="7" fill="#ff834d"/></svg>
+<small>Windows x64 · 测试版</small>
+</div>
+<h2>Lurus Switch</h2>
+<p>在一处管理 Claude Code、Codex 和 Gemini CLI 的配置。切换模型前保存快照，随时恢复原有设置。</p>
+<a class="button" href="https://releases.lurus.cn/lurus-switch/v1.0.0-beta.3/lurus-switch-amd64-installer.exe" data-bytes="40026260">下载安装版 <span>38.2 MiB　↓</span></a>
+<p class="version">v1.0.0-beta.3　·　EXE　·　2026.10.30</p>
+<details><summary>便携版、安装与校验</summary>
+<a class="extra" href="https://releases.lurus.cn/lurus-switch/v1.0.0-beta.3/lurus-switch-windows-amd64.exe" data-bytes="70519296">下载便携版 <span>67.3 MiB　↓</span></a>
+<p>首次使用可选择安装版，按向导完成安装。希望直接运行时，选择便携版。两者均适用于 Windows x64。</p>
+<p>在文件属性中核对文件名，使用 SHA-256 对照发布清单中相应文件的摘要。若不一致，请勿运行。</p>
+<a class="inline" href="https://releases.lurus.cn/lurus-switch/manifest.json">查看官方发布清单 ↗</a>
+</details>
+</article>
+<article id="lutu">
+<div class="bar">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#f4d8b7"/><path d="M10 46c0-14 30-9 30-22 0-5-5-7-9-7M25 54c0-13 29-14 29-30" fill="none" stroke="#402d1a" stroke-linecap="round" stroke-width="3"/><circle cx="21" cy="17" r="7" fill="#d84a12"/></svg>
+<small>Android · 已归档</small>
+</div>
+<h2>路途 Lutu</h2>
+<p>在手机上进行 AI 对话，比较不同模型的回答。此版本已停止主动维护，供已有用户按需下载。</p>
+<a class="button" href="https://releases.lurus.cn/lutu/v0.4.8/lutu-v0.4.8-arm64-v8a.apk" data-bytes="96690459">下载 ARM64 版 <span>92.2 MiB　↓</span></a>
+<p class="version">v0.4.8　·　APK　·　2026.11.14</p>
+<details><summary>其他架构、安装与校验</summary>
+<p>64 位 ARM 手机请选择上方的 arm64-v8a。仅支持 32 位 ARM 的设备选 armeabi-v7a，x86_64 设备或对应模拟器选 x86_64。</p>
+<a class="extra" href="https://releases.lurus.cn/lutu/v0.4.8/lutu-v0.4.8-armeabi-v7a.apk" data-bytes="83172249">armeabi-v7a <span>79.3 MiB　↓</span></a>
+<a class="extra" href="https://releases.lurus.cn/lutu/v0.4.8/lutu-v0.4.8-x86_64.apk" data-bytes="104538372">x86_64 <span>99.7 MiB　↓</span></a>
+<p>核对发布清单中的文件名和 SHA-256 后，在手机的下载目录打开 APK。若系统提示不兼容，请先确认设备架构。</p>
+<a class="inline" href="https://releases.lurus.cn/lutu/manifest.json">查看官方发布清单 ↗</a>
+</details>
+</article>
+</div>
+<a id="lumen" class="tool" href="https://github.com/hanmahong5-arch/lumen/releases/tag/lumen-cli-v0.3.2">
+<div><strong>Lumen CLI</strong><span>v0.3.2 · Windows、macOS 与 Linux · 在本地回放智能体的执行过程，定位失败步骤与调用成本。</span></div>
+<b>在 GitHub 选择系统版本 ↗</b></a>
+<section id="tools">
+<div class="eyebrow">企业 AI 项目工具</div>
+<h2>从估算投入，到验收交付。</h2>
+<a class="tool" href="cost.html"><div><strong>部署费用测算</strong><span>输入资源、调用和维护费用，比较三种部署方案的总投入。</span></div><b>在线测算 →</b></a>
+<a class="tool" href="practice.html"><div><strong>试点验收练习</strong><span>用九个模拟案例练习判断，查看每道题的依据和复测建议。</span></div><b>开始练习 →</b></a>
+<a class="tool" href="index.html#plan"><div><strong>上线验收清单</strong><span>按业务场景与部署环境生成核对项，可导出 CSV 或打印。</span></div><b>生成清单 →</b></a>
+<a class="tool" href="ai-project-v1.xlsx" download><div><strong>项目工作簿</strong><span>七张可离线填写的工作表，覆盖试点设计、权限、费用、运维与复测。</span></div><b>下载 Excel ↓</b></a>
+</section>
+</main>
+<footer><div class="wrap">© 2026 硅知睿智能科技（烟台）有限公司<br><a href="index.html">返回首页</a><a href="https://beian.miit.gov.cn/">鲁ICP备2026068827号-1</a></div></footer>
+<script>
+if (/Android/i.test(navigator.userAgent)) {
+  document.querySelector('.products').prepend(document.querySelector('#lutu'));
+  document.querySelector('.shortcuts').prepend(document.querySelector('[href="#lutu"]'));
+}
+</script>
+</body>
+</html>

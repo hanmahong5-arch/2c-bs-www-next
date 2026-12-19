@@ -13,6 +13,11 @@
 | 场景实践与工作簿版 | `f48d7890b65987897b3e31eabfa05fc8b6e112b7e18a2f11373f150cf0c0c98e` |
 | 部署费用测算版 | `4f5972675d11dc5cee5b951124cd210fc9de6d71eeacd596aa73b91dcea92d7e` |
 | 试点验收练习版 | `fc3ce03b629f1edd593169388e8d56164a8d41e6d6099503e4f86e2805d64d64` |
+| 产品下载版 | `8a23f851860ef61a3dcdd17b9e22b796321580219de5479e2653fa1550e378f5` |
+
+产品下载版的上一版首页位于 `/var/www/ailurus-release-8a23f851/previous.html`。下载页 `downloads.html` 的 SHA-256 为 `0b53c4ba62090e10aadcf5248f391f00b96464a578e7d9e71f0d31c4a3395ce7`。回滚首页时保留下载页，后续更新前单独备份。两个域名全部七个文件均已比对。
+
+更新下载入口时先运行 `python deploy/check-packages.py`。该脚本完整读取 Switch 与路途官方清单中的五份文件，核对长度、SHA-256 及网页链接，约 395 MB，不运行安装包。路途按产品清单发布，统一目录版本较旧。Lumen 单独核实 GitHub 版本页。运行 `python deploy/check-company.py` 检查桌面与移动导航、架构选择、项目工具和工作簿。
 
 练习版的上一版首页位于 `/var/www/ailurus-release-fc3ce03b/previous.html`。独立练习页 `practice.html` 的 SHA-256 为 `084d7a1524850f6d9c4876200c8f16ba0836f8fca35573df3cb04339c6132c12`。回滚首页时保留练习页供已打开的链接使用。替换练习页前单独备份。三组模拟题的作答记录仅保存在页面内存中。
 

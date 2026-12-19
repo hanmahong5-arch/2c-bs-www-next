@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>硅知睿智能科技｜企业 AI 应用管理与运维</title>
-<meta name="description" content="硅知睿为企业提供 AI 应用接入、权限管理与运维服务。查阅知识库、客服助手与多模型接入案例，练习判断验收结果，比较部署方案，生成验收清单，下载项目工作簿。">
+<meta name="description" content="硅知睿为企业提供 AI 应用接入、权限管理与运维服务。查阅知识库、客服助手与多模型接入案例，练习判断验收结果，比较部署方案，生成验收清单，下载 Switch、路途及项目工作簿。">
 <link rel="icon" href="house-01.png">
 <style>
 *{box-sizing:border-box}
@@ -236,13 +236,15 @@ progress::-moz-progress-bar{background:#ab4119}
  .comparison dl div{grid-template-columns:5.5em 1fr}
 }
 @media(max-width:900px){
- .links>a:not([href="#contact"]){display:none!important}
+ .links>a:not([href="downloads.html"]){display:none!important}
+ .links>a[href="downloads.html"]{display:block!important;order:1;font-weight:600}
+ .mobile-index div{max-height:calc(100dvh - 90px);overflow:auto}
  .mobile-index{display:block;border:0;position:relative}
  .mobile-index summary{font-size:14px;padding:10px 0;gap:6px;font-weight:400}
  .mobile-index summary:before{display:none}
  .mobile-index summary:after{font-size:16px}
  .mobile-index div{position:absolute;right:-64px;top:100%;background:var(--paper);box-shadow:0 14px 26px #29271c20;width:220px;padding:8px 20px 16px}
- .links .mobile-index div a:not([href="#contact"]){display:block;border-bottom:1px solid var(--line);padding:12px 0}
+ .links .mobile-index div a[href]{display:block;border-bottom:1px solid var(--line);padding:12px 0}
 }
 @media(max-width:480px){
  .story{padding:22px 18px}
@@ -256,8 +258,8 @@ progress::-moz-progress-bar{background:#ab4119}
 <header><nav class="wrap" aria-label="主导航">
   <a class="brand" href="#top"><img src="house-01.png" alt="">硅知睿智能科技</a>
   <div class="links">
-    <a href="#cases">场景实践</a><a href="#compare">部署选型</a><a href="#plan">验收清单</a><a href="#service">服务范围</a><a href="#resources">资料下载</a><a href="#review">常见问题</a>
-    <details class="mobile-index"><summary>目录</summary><div><a href="#cases">场景实践</a><a href="#compare">部署选型</a><a href="#plan">验收清单</a><a href="#service">服务范围</a><a href="#resources">资料下载</a><a href="#review">常见问题</a></div></details>
+    <a href="downloads.html">产品下载</a><a href="#cases">场景实践</a><a href="#compare">部署选型</a><a href="#plan">验收清单</a><a href="#service">服务范围</a><a href="#review">常见问题</a>
+    <details class="mobile-index"><summary>目录</summary><div><a href="downloads.html">产品与下载</a><a href="#cases">场景实践</a><a href="#compare">部署选型</a><a href="#plan">验收清单</a><a href="#service">服务范围</a><a href="#resources">资料下载</a><a href="#review">常见问题</a><a href="#contact">联系咨询</a></div></details>
     <a href="#contact">联系咨询</a>
   </div>
 </nav></header>
@@ -267,7 +269,7 @@ progress::-moz-progress-bar{background:#ab4119}
     <div class="kicker">企业 AI 应用管理</div>
     <h1 id="intro"><span>企业 AI 上线，</span><span>每一步都可验证。</span></h1>
     <p class="lead">统一接入模型与应用，按团队分配权限。从第一条检索结果到每一次恢复演练，都有清晰的验收依据。</p>
-    <div class="actions"><a class="btn primary" href="#plan">生成验收清单 <span aria-hidden="true">↓</span></a><a class="btn" href="#contact">咨询部署方案</a></div>
+    <div class="actions"><a class="btn primary" href="#plan">生成验收清单 <span aria-hidden="true">↓</span></a><a class="btn" href="downloads.html">产品与下载 <span aria-hidden="true">↗</span></a></div>
     <p class="note">无需注册　·　<a class="textlink" href="cost.html">测算部署费用</a>　·　<a class="textlink" href="#resources">下载项目工作簿</a></p>
   </div>
   <div class="panel" id="demo">
@@ -501,6 +503,7 @@ progress::-moz-progress-bar{background:#ab4119}
     <p class="textnote">包含试点设计、费用比较、权限矩阵、场景测试、运维月报、恢复回执和问题复测七张工作表。费用比较表可按评估周期计算总投入。</p>
     <a class="btn primary" href="ai-project-v1.xlsx" download>下载项目工作簿 <span aria-hidden="true">↓</span></a>
     <p class="muted">Excel · 无宏 · 无需注册，可离线填写</p>
+    <a class="textlink" href="downloads.html">查看全部产品与工具 →</a>
   </div>
   <div class="record"><h3>运维月报 · 空白样表导读</h3>
     <dl>
