@@ -16,6 +16,11 @@
 | 产品下载版 | `8a23f851860ef61a3dcdd17b9e22b796321580219de5479e2653fa1550e378f5` |
 | 试点选型版 | `1644577fcb4a247d4d6039ffd79f61dc550b8dd805888abd5aca534755e6711b` |
 | 数据流向模拟版 | `bd19e8da91f4bfebbfd262366dd543ad792a09b904cc9550061d12221a75bf07` |
+| 产品图解版 | `6b204de17b5e9acf904b7767ba3a64dd65ff33e71c39ff6c839c0935dd50d533` |
+
+产品图解版备份目录为 `/var/www/ailurus-release-6b204de1/`，回滚时将 previous.html 和 previous-downloads.html 分别恢复为首页和下载页。保留 guides.html 与五份截图供直接访问。两个域名的 13 个文件已逐字节核对。图解页 SHA-256 为 `272b28a319b5a3b7055f4a95d3c8ea896043028efd74171d9ad5205513d444b4`，下载页为 `8d7a38d66b9b0aafee073a6da589e63cad622e6b745ac43a61e2b5496421214b`。
+
+Switch 截图取自 2c-gui-switch/docs/eval/evidence/M3/01-byo-connected.png。Creator 使用本地 frontend/dist 的创作入口，桌面桥接返回空值，仅展示欢迎页。浏览器截图取自 claude2master.com/prompts、fable.xin/stories 和 cost.html 默认示例。更新截图时使用无登录态的浏览器，检查敏感信息和实际按钮名称。
 
 数据流向模拟版的上一版首页位于 `/var/www/ailurus-release-bd19e8da/previous.html`。图示使用内联 SVG，断网仅为页面状态模拟。回归覆盖三种部署、断开与恢复、减少动画、试点选型跳转与清单联动。两个域名全部七个文件均已比对。
 

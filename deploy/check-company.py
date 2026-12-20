@@ -75,6 +75,33 @@ def check_pilot(page):
     page.goto(home)
 
 
+def check_guides(page):
+    home = page.url
+    for width in (1440, 901, 768, 390, 320):
+        page.set_viewport_size({"width": width, "height": 800})
+        page.locator('.hero a[href="guides.html"]').click()
+        page.wait_for_url("**/guides.html")
+        for name in ("switch", "creator", "learn", "stories", "cost"):
+            page.locator(f'.contents a[href="#{name}"]').click()
+            guide = page.locator(f"#{name}")
+            assert guide.locator("li").count() == 3
+            guide.locator(".shot img").evaluate("img => img.decode()")
+            guide.locator(".shot").press("Enter")
+            assert page.locator("dialog").is_visible()
+            assert page.locator("dialog img").get_attribute("src").endswith(
+                guide.locator(".shot").get_attribute("href"))
+            page.keyboard.press("Escape")
+            assert not page.locator("dialog").is_visible()
+            assert page.evaluate("document.documentElement.scrollWidth") == width
+        page.locator("#switch figcaption a").tap()
+        page.locator("dialog button").click()
+        page.locator("#switch .cta").click()
+        page.wait_for_url("**/downloads.html#switch")
+        page.locator('#switch a[href="guides.html#switch"]').click()
+        page.wait_for_url("**/guides.html#switch")
+        page.goto(home)
+
+
 def check_downloads(page):
     home = page.url
     for width in (1440, 901, 768, 390, 320):
@@ -191,6 +218,7 @@ with sync_playwright() as playwright:
     page.goto(Path(__file__).resolve().with_name("company").joinpath("index.html").as_uri())
     check_flow(page)
     check_pilot(page)
+    check_guides(page)
     check_downloads(page)
     check_costs(page)
     check_practice(page)

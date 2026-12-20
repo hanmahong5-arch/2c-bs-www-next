@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产品图解与使用指南｜硅知睿智能科技</title>
+<meta name="description" content="从真实产品界面了解 Switch、Creator、Claude2Master、寓言星球和部署费用测算。按任务查看步骤，下载桌面应用或直接在线使用。">
+<link rel="icon" href="house-01.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#191914;--paper:#f8f6ef;--line:#d6d3c8;--accent:#a83b0c;scroll-padding-top:80px}
+body,h1,h2,p,figure,ol{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.75 "PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(1190px,90%);margin:auto}
+header{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:1}
+nav,.brand,figcaption,.bar,footer,.contents{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:72px;font-size:14px}
+.brand{font-weight:700;font-size:19px;gap:10px}
+.brand img{width:40px;mix-blend-mode:multiply}
+.intro{padding:clamp(36px,5vw,76px) 0 36px}
+small{font-size:13px;letter-spacing:.06em;font-weight:600}
+small:before{content:"";display:inline-block;width:8px;height:8px;background:#e5541e;margin-right:10px;vertical-align:2px}
+h1{font-size:clamp(34px,4.4vw,64px);line-height:1.25;letter-spacing:-.04em;margin:14px 0 30px}
+.contents{justify-content:start;flex-wrap:wrap;gap:10px}
+.contents a{font-size:14px;border:1px solid #bdbab0;border-radius:24px;padding:9px 17px}
+.contents a:hover,.contents a:focus-visible{background:var(--ink);color:white}
+section{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(320px,1fr);gap:5%;align-items:center;padding:clamp(40px,5vw,78px) 0;border-top:1px solid var(--line)}
+section:target small{color:var(--accent)}
+h2{font-size:clamp(29px,2.65vw,42px);line-height:1.3;letter-spacing:-.035em;margin:10px 0 15px}
+p{color:#55554c;text-wrap:pretty}
+ol{list-style:none;padding:0;margin:22px 0 26px;counter-reset:step}
+li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+li:before{content:"0" counter(step);color:var(--accent);font:14px/26px monospace}
+.cta,button{background:var(--ink);color:white;border:0;border-radius:8px;font-size:15px;font-weight:600;padding:12px 22px;display:inline-block;cursor:pointer}
+.cta:hover,button:hover{background:#454538;color:white}
+figure{grid-column:1;grid-row:1}
+.shot{display:block;padding:5%;border-radius:16px;background:linear-gradient(145deg,var(--tone),#eee6d5);cursor:zoom-in;overflow:hidden}
+.shot img{width:100%;height:auto;display:block;box-shadow:0 12px 32px #27211b2b;border-radius:5px}
+@media(prefers-reduced-motion:no-preference){.shot img{transition:transform .3s}.shot:hover img{transform:translateY(-4px)}}
+figcaption,footer{font-size:14px;color:#56564b;padding:12px 0}
+figcaption a{white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:30px 0 45px;flex-wrap:wrap}
+dialog{padding:0;width:fit-content;max-width:96vw;max-height:94dvh;border:0;border-radius:12px;background:var(--paper)}
+dialog::backdrop{background:#121610da}
+.bar{padding:10px 14px;font-size:14px}
+button{font:inherit;padding:10px 14px}
+.viewport{overflow:auto;max-height:calc(94dvh - 76px)}
+.viewport img{display:block;max-width:none}
+@media(max-width:900px){
+.wrap{width:min(91%,660px)}section{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+figure{order:2}section>div{display:contents}section small{order:0}h2{order:1;margin:-12px 0 0}
+p{order:1}ol{order:3;margin:0}.cta{order:4;text-align:center}figcaption{font-size:12px;padding-bottom:0}
+}
+@media(max-width:560px){
+nav{height:62px}.brand{font-size:16px;gap:5px}.brand img{width:30px}
+.contents{gap:8px}.contents a{font-size:13px;padding:9px 12px}
+.shot{padding:3%;border-radius:10px}.bar{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="index.html"><img src="house-01.png" alt="">硅知睿智能科技</a><a href="downloads.html">产品下载 ↗</a></nav></header>
+<main class="wrap">
+<div class="intro" id="catalog">
+<small>产品图解　/　使用指南</small>
+<h1>从一个具体任务开始。</h1>
+<div class="contents"><a href="#switch">检查模型连接</a><a href="#creator">制作多平台文案</a><a href="#learn">挑选提示词</a><a href="#stories">听睡前故事</a><a href="#cost">比较部署费用</a></div>
+</div>
+<section id="switch" aria-labelledby="switch-title" style="--tone:#c3d6cc">
+<div>
+<small>01　桌面端 GUI · Windows</small>
+<h2 id="switch-title">Lurus Switch</h2>
+<p>模型请求走的是哪条线路？在网络控制台查看当前连接、测试可用性，调整后也能从同一处恢复直连。</p>
+<ol><li>展开左侧「模型」，进入「网络」。</li><li>在网络控制台核对当前线路，点击「测试」。</li><li>如需恢复直连，点击「停用并还原直连」，再测试一次。</li></ol>
+<a class="cta" href="downloads.html#switch">选择 Windows 版本　↗</a>
+</div>
+<figure>
+<a class="shot" href="switch-network.png" aria-label="放大查看Lurus Switch截图"><img src="switch-network.png" width="1024" height="768" alt="网络控制台显示已接入上游代理，提供测试和恢复直连操作" loading="eager"></a>
+<figcaption>测试界面 · 下载版可能有所不同<a href="switch-network.png">放大查看 ↗</a></figcaption>
+</figure>
+</section>
+<section id="creator" aria-labelledby="creator-title" style="--tone:#d6cce5">
+<div>
+<small>02　桌面端 GUI · 开发预览</small>
+<h2 id="creator-title">Lurus Creator</h2>
+<p>把一条视频链接整理成适合不同平台的中文文案。整理素材、起草文字和准备配图，都能从创作区进入。</p>
+<ol><li>在「创作」中选择「内容工坊」。</li><li>点击「前往设置」，配置可用的 AI 服务商。</li><li>回到工坊，粘贴有权使用的视频链接。生成后逐一核对各平台的标题和正文。</li></ol>
+<a class="cta" href="index.html#contact">咨询试用　↗</a>
+</div>
+<figure>
+<a class="shot" href="guide-creator.png" aria-label="放大查看Lurus Creator截图"><img src="guide-creator.png" width="1320" height="840" alt="内容工坊欢迎页，可前往设置或选择离线制作系列讲解" loading="lazy"></a>
+<figcaption>本地前端预览 · 未连接后台<a href="guide-creator.png">放大查看 ↗</a></figcaption>
+</figure>
+</section>
+<section id="learn" aria-labelledby="learn-title" style="--tone:#c7c5ee">
+<div>
+<small>03　浏览器端 B/S · 写作与编程</small>
+<h2 id="learn-title">Claude2Master</h2>
+<p>从现成的中文提示词开始写作。先看每个模板能交付什么，再决定用它整理周报、构思大纲，还是校对译文。</p>
+<ol><li>打开「Prompt 库」，选择「写作」。</li><li>找到「长文大纲生成器」，点击「详情」查看要求。</li><li>点击「试一下」，填入主题和读者，例如「给新同事的项目入门指南」。</li></ol>
+<a class="cta" href="https://claude2master.com/prompts">打开提示词库　↗</a>
+</div>
+<figure>
+<a class="shot" href="guide-learn.png" aria-label="放大查看Claude2Master截图"><img src="guide-learn.png" width="1320" height="840" alt="提示词库的分类导航与长文大纲生成器等模板" loading="lazy"></a>
+<figcaption>提示词库 · 分类与模板<a href="guide-learn.png">放大查看 ↗</a></figcaption>
+</figure>
+</section>
+<section id="stories" aria-labelledby="stories-title" style="--tone:#f1caa3">
+<div>
+<small>04　浏览器端 B/S · 亲子阅读</small>
+<h2 id="stories-title">寓言星球</h2>
+<p>根据孩子今天的心情选故事。列表同时标明主题、适读年龄和音频状态，方便家长在亲子共读和听故事之间选择。</p>
+<ol><li>进入「故事库」，按孩子的年龄和兴趣浏览。</li><li>想一起听，选择带有「可收听」标记的故事。</li><li>打开故事页播放音频。听完后，邀请孩子讲讲最喜欢的片段。</li></ol>
+<a class="cta" href="https://fable.xin/stories">去故事库　↗</a>
+</div>
+<figure>
+<a class="shot" href="guide-stories.png" aria-label="放大查看寓言星球截图"><img src="guide-stories.png" width="1320" height="840" alt="寓言星球故事库按条目展示主题、适合年龄与音频标记" loading="lazy"></a>
+<figcaption>故事库 · 主题与适读年龄<a href="guide-stories.png">放大查看 ↗</a></figcaption>
+</figure>
+</section>
+<section id="cost" aria-labelledby="cost-title" style="--tone:#bdd1d4">
+<div>
+<small>05　浏览器端 B/S · 项目评估</small>
+<h2 id="cost-title">部署费用测算</h2>
+<p>同一批任务，放在内网还是云端更合算？把首次投入与每月费用分开看，比较三种部署方式在不同周期下的单项成本。</p>
+<ol><li>选择评估周期，填写每月复核通过的任务数。</li><li>用估算值替换示例金额。无费用填 0，未知项留空。</li><li>切换周期查看总投入和单项成本，离开前导出 CSV。</li></ol>
+<a class="cta" href="cost.html">开始测算　↗</a>
+</div>
+<figure>
+<a class="shot" href="guide-cost.png" aria-label="放大查看部署费用测算截图"><img src="guide-cost.png" width="1320" height="840" alt="费用测算界面的明细输入表与三种部署方案的投入对比图" loading="lazy"></a>
+<figcaption>示例数据 · 不代表服务报价<a href="guide-cost.png">放大查看 ↗</a></figcaption>
+</figure>
+</section>
+</main>
+<footer class="wrap"><a href="#catalog">返回产品目录 ↑</a><a href="downloads.html">产品与下载 →</a><a href="https://beian.miit.gov.cn/">鲁ICP备2026068827号-1</a></footer>
+<dialog aria-labelledby="caption">
+<div class="bar"><strong id="caption"></strong><form method="dialog"><button autofocus>关闭 ×</button></form></div>
+<div class="viewport" tabindex="0" role="region" aria-label="滚动查看完整截图"><img alt=""></div>
+</dialog>
+<script>
+const zoom = document.querySelector('dialog')
+const frame = zoom.querySelector('.viewport')
+const photo = frame.querySelector('img')
+if (zoom.showModal) document.querySelectorAll('.shot,figcaption a').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    photo.src = link.href
+    const source = link.closest('figure').querySelector('img')
+    photo.alt = source.alt
+    photo.width = source.naturalWidth || Number(source.getAttribute('width'))
+    const section = link.closest('section')
+    zoom.querySelector('strong').textContent = section.querySelector('h2').textContent
+    zoom.showModal()
+    const x = {switch: .40, creator: .585, learn: .5, stories: .36, cost: .52}
+    frame.scrollTo(photo.width * x[section.id] - frame.clientWidth / 2, 0)
+  })
+})
+zoom.addEventListener('click', event => {
+  if (event.target === zoom) zoom.close()
+})
+</script>
+</body>
+</html>
