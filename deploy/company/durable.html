@@ -78,6 +78,28 @@ footer{font-size:14px;padding-bottom:48px}
  #restart{font-size:14px}.row,code{font-size:12px}
  .actions button{padding:10px;font-size:14px}.stats{gap:5px}
 }
+.transfer,.compare{margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
+.transfer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.transfer p,.compare p,dialog p{font-size:14px}
+#notice{width:100%;color:var(--accent)}
+#notice:empty{display:none}
+dialog{border:0;padding:30px;max-width:min(460px,90%);background:var(--paper);color:var(--ink);border-radius:12px}
+dialog::backdrop{background:#10241f99}
+dialog p{margin:16px 0}
+#confirm{background:var(--ink);color:white}
+.compare{display:grid;grid-template-columns:2fr 3fr;gap:7%;align-items:center;border-color:var(--ink);padding-top:40px}
+.compare h2{margin:12px 0}
+.compare label{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin:22px 0 4px}
+#tries{display:block;width:100%;margin:0;height:36px;accent-color:#a43813;cursor:pointer}
+.chart{background:#efede3;border-radius:12px;padding:clamp(18px,3vw,34px)}
+.strategy{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:15px}
+.strategy span{font-size:14px;color:#42483f}
+.track{background:#dedcd1;height:9px;margin:9px 0 20px}
+.track i{display:block;height:100%;background:#225347}
+#direct{color:#982d0b}
+.strategy:first-child+.track i{background:#d14515}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .18s}}
+@media(max-width:850px){.compare{grid-template-columns:1fr;gap:16px}.transfer{margin-top:20px}.strategy,.strategy span{font-size:13px}}
 </style>
 </head>
 <body>
@@ -114,6 +136,35 @@ footer{font-size:14px;padding-bottom:48px}
 <p id="message" role="status"></p>
 <ol id="events" aria-label="执行记录"></ol>
 </div></div>
+<div class="transfer">
+<div><strong>换台设备，继续演练</strong><p>下载 JSON 进度文件，在另一台设备打开本页并导入。文件只在本机读取。</p></div>
+<div class="actions"><button id="snapshot">下载进度 ↓</button><button id="load">导入进度 ↑</button></div>
+<input hidden id="file" type="file" accept=".json,application/json">
+<p id="notice" role="status"></p>
+</div>
+<dialog aria-labelledby="import-title">
+<h2 id="import-title">继续这份演练？</h2>
+<p id="preview"></p><p id="warning"></p>
+<div class="actions"><button id="confirm">确认导入</button><button id="cancel" autofocus>取消</button></div>
+</dialog>
+<section class="compare" aria-labelledby="compare-title">
+<div>
+<small>重试策略对照</small>
+<h2 id="compare-title">同一张工单，三种处理方式。</h2>
+<p id="assumption"></p>
+<label for="tries">额外提交次数 <output id="times" for="tries">3 次</output></label>
+<input type="range" min="1" max="6" value="3" id="tries">
+</div>
+<div class="chart" aria-live="polite">
+<div class="strategy"><strong>直接重发</strong><span id="direct"></span></div>
+<div class="track"><i></i></div>
+<div class="strategy"><strong>接收方按编号去重</strong><span id="dedup"></span></div>
+<div class="track"><i></i></div>
+<div class="strategy"><strong>先核实再补发</strong><span id="verify"></span></div>
+<div class="track"><i></i></div>
+<p id="finding"></p>
+</div>
+</section>
 </section>
 <section class="explain"><h2>决定能否重试的三件事</h2>
 <div class="columns">
@@ -197,10 +248,14 @@ function openDB(){
   })
 }
 // Serialize changes across tabs. A stale action cannot advance a newer stage.
-function change(mode,command){
+function change(mode,command,transfer){
   const transform=stored=>{
     const run=stored||fresh()
     if(command==='read') return run
+    if(command==='import'){
+      if(JSON.stringify(run)!==transfer.before) throw Error('changed')
+      return transfer.run
+    }
     if(!current || current.key!==run.key || current.phase!==run.phase) return run
     if(command==='reset') return fresh()
     apply(run,mode,command)
@@ -217,7 +272,7 @@ function change(mode,command){
     const request=store.get(mode)
     let run
     request.onsuccess=()=>{
-      run=transform(request.result)
+      try{run=transform(request.result)}catch{tx.abort();return}
       if(command!=='read'||!request.result) store.put(run,mode)
     }
     tx.oncomplete=()=>resolve(run)
@@ -226,6 +281,9 @@ function change(mode,command){
 }
 function render(run,mode,command){
   const [step,title,hint,action]=states[run.phase]
+  compare()
+  el('snapshot').hidden=['ready','done'].includes(run.phase)
+  if(command!=='read') el('notice').textContent=''
   el('key').textContent=run.key
   el('title').textContent=title
   el('hint').textContent=hint
@@ -247,6 +305,93 @@ function render(run,mode,command){
   }))
   el('message').textContent=command==='repeat' && current && current.submits+3===run.submits
     ?'已复用原请求，写入次数不变。':command==='reset'?'已生成新的演练编号。':''
+}
+function compare(){
+  const mode=scenario.value
+  const n=Number(el('tries').value)
+  const missing=mode==='missing'
+  const attempts=n+1
+  const unchecked=missing?n:attempts
+  el('times').textContent=n+' 次'
+  el('assumption').textContent=(missing?'首次请求未送达。':mode==='unknown'?'首次已建单，回查不可用，最终由人工确认。':'首次已建单，回执丢失。')+
+    '假设后续写入均能送达。滑块只改变对照结果。'
+  const results=[[attempts,unchecked],[attempts,1],[missing?2:1,1]]
+  const bars=document.querySelectorAll('.track i')
+  ;['direct','dedup','verify'].forEach((id,i)=>{
+    const [writes,tickets]=results[i]
+    el(id).textContent='写入 '+writes+' 次 · '+tickets+' 张工单'
+    bars[i].style.width=(tickets/7*100)+'%'
+  })
+  el('finding').textContent='横条表示最终工单数。核实后处理比直接重发少建 '+(unchecked-1)+' 张工单，少发 '+(attempts-results[2][0])+' 次写入请求。'
+}
+el('tries').oninput=compare
+// Rebuild only reachable states. File contents never supply UI strings or commands.
+function rebuild(record){
+  const mode=record?.scenario
+  if(record?.version!==1 || record.simulation!==true ||
+     !Array.from(scenario.options).some(o=>o.value===mode) ||
+     typeof record.key!=='string' || !/^REQ-[a-f0-9]{8}$/.test(record.key) ||
+     !Number.isSafeInteger(record.submits) || record.submits<1 ||
+     record.submits>10000000 || record.submits%3!==1) throw Error()
+  const run=fresh()
+  run.key=record.key
+  for(let i=0;i<3 && run.phase!==record.phase;i++) apply(run,mode,'advance')
+  if(run.phase==='ready'||run.phase!==record.phase || run.writes!==record.writes ||
+     run.ticket!==record.ticket || JSON.stringify(run.events)!==JSON.stringify(record.events)) throw Error()
+  run.submits=record.submits
+  return {mode,run}
+}
+let incoming
+const dialog=document.querySelector('dialog')
+el('snapshot').onclick=download
+el('load').onclick=()=>el('file').click()
+el('file').onchange=async event=>{
+  const file=event.target.files[0]
+  event.target.value=''
+  if(!file)return
+  el('notice').textContent=''
+  try{
+    if(file.size>16384)throw Error()
+    incoming=rebuild(JSON.parse(await file.text()))
+  }catch{
+    el('notice').textContent='无法读取。请选择本页导出的完整 JSON 文件，大小不超过 16 KB。'
+    return
+  }
+  const {mode,run}=incoming
+  try{incoming.before=await change(mode,'read')}catch{
+    el('notice').textContent='无法核对本地进度，请刷新后再试。'
+    return
+  }
+  const prior=incoming.before
+  incoming.before=JSON.stringify(prior)
+  if(prior.key===run.key && (prior.events.length>run.events.length || prior.submits>run.submits)){
+    el('notice').textContent='本机已有更新的进度，未覆盖。'
+    return
+  }
+  el('preview').textContent=Array.from(scenario.options).find(o=>o.value===mode).textContent+
+    ' · '+run.key+' · '+states[run.phase][1]+' · 提交 '+run.submits+' 次'
+  el('warning').textContent=prior.phase==='ready' || prior.key===run.key ?
+    '确认后将切换到文件中的进度，不会触发派单。':'此场景已有另一轮演练。确认后将替换 '+prior.key+' 的本机进度。'
+  dialog.showModal()
+}
+el('cancel').onclick=()=>dialog.close()
+el('confirm').onclick=async()=>{
+  if(busy)return
+  const {mode}=incoming
+  busy=true
+  try{
+    const run=await change(mode,'import',incoming)
+    scenario.value=mode
+    history.replaceState(null,'','#'+mode)
+    render(run,mode,'import')
+    current=run
+    el('notice').textContent='已恢复 '+run.key+' 的进度。'
+    dialog.close()
+    el('advance').focus()
+  }catch{
+    dialog.close()
+    el('notice').textContent='未导入。请先核对其他标签页是否更新了进度，再重新选择文件。'
+  }finally{busy=false}
 }
 function download(){
   if(busy)return

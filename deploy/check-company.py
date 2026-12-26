@@ -76,6 +76,62 @@ def check_pilot(page):
     page.goto(home)
 
 
+def check_transfer(browser, url):
+    source = browser.new_page()
+    target = browser.new_page(viewport={"width": 390, "height": 860})
+    for page in (source, target):
+        page.set_default_timeout(7000)
+        page.goto(url, timeout=35000)
+        page.locator("#lab").wait_for()
+    for mode in ("lost", "missing", "unknown"):
+        source.select_option("#scenario", mode)
+        source.click("#advance")
+        source.locator("#snapshot").wait_for()
+        assert ("3 张" if mode == "missing" else "4 张") in source.inner_text("#direct")
+        source.focus("#tries")
+        source.keyboard.press("End")
+        assert ("6 张" if mode == "missing" else "7 张") in source.inner_text("#direct")
+        assert "1 张" in source.inner_text("#verify")
+        assert source.inner_text("#submits") == "1"
+        source.keyboard.press("Home")
+        source.keyboard.press("ArrowRight")
+        source.keyboard.press("ArrowRight")
+        with source.expect_download() as saved:
+            source.click("#snapshot")
+        path = saved.value.path()
+        data = json.loads(path.read_bytes())
+        def upload(record):
+            target.set_input_files("#file", {
+                "name": "lab.json", "mimeType": "application/json",
+                "buffer": json.dumps(record).encode()
+            })
+        upload(dict(data, writes=8))
+        target.get_by_text("无法读取", exact=False).wait_for()
+        upload(data)
+        target.click("#cancel")
+        assert target.inner_text("#key") != data["key"]
+        for _ in range(2):
+            upload(data)
+            target.click("#confirm")
+            target.locator("dialog").wait_for(state="hidden")
+            assert target.inner_text("#key") == data["key"]
+            assert target.inner_text("#writes") == "1"
+        target.reload(timeout=35000)
+        target.locator("#lab").wait_for()
+        assert target.inner_text("#key") == data["key"]
+        target.click("#advance")
+        if mode != "lost":
+            target.get_by_text("已确认未送达" if mode == "missing" else "无法回查，暂停派单", exact=True).wait_for()
+            target.click("#advance")
+        target.get_by_text("已完成，只建了一张工单", exact=True).wait_for()
+        upload(data)
+        target.get_by_text("本机已有更新", exact=False).wait_for()
+        assert target.inner_text("#count") == "1"
+        assert target.evaluate("document.documentElement.scrollWidth") == 390
+    source.close()
+    target.close()
+
+
 def check_recovery(page):
     home = page.url
     page.locator('a[href="durable.html"]').click()
@@ -291,6 +347,7 @@ with sync_playwright() as playwright:
     assert page.locator(".lineup a").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))"
     ) == ["products.html", "switch.html", "forge.html"]
+    check_transfer(browser, page.url.replace("index.html", "durable.html"))
     check_recovery(page)
     check_library(page)
     check_flow(page)

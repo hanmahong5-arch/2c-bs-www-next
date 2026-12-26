@@ -1,5 +1,7 @@
 # 公司官网静态发布记录
 
+2026-12-26 在 durable.html 增加重试策略对照与 JSON 进度导入。SHA-256 为 `6724de499fed2c02f2ab39937b1fe704f328a5f2672e37aa08adbf7ab677b8f8`。回滚时将 `/var/www/ailurus-release-6724de49/previous.html` 恢复为 durable.html。两个域名均已核对，公网 Chrome 独立浏览器上下文完成三种情景的进度转移。兼容 94d1915 的已完成演练。版本 1 校验包含事件文本，修改事件文案前请保留原版本解析与迁移测试。
+
 2026-12-26 发布中断恢复实验室 durable.html。首页 SHA-256 为 `4855001b0bddb94f0e2924bade398d61cbab3dbcfb255feb6c4fef679cb973b8`。恢复旧版时从 `/var/www/ailurus-release-4855001b/previous/` 分别恢复 index.html、library.html、reports.html，保留新页面供已分享链接使用。四份公网文件与本地一致，Chrome 公网三场景验证通过。
 
 浏览器模拟采用 IndexedDB，每种情景只保留一轮。无存储权限时使用页面内存。演练 JSON 版本 1。Kova 本地工作副本在 kova-build 的 Linux 环境运行 `cargo test --locked --offline -p kova --no-default-features --features pure-rust,workflow,workflow-http --test idempotency_key_crash_replay --test effect_readback_crash_replay --test approval_policy_crash_replay -- --test-threads=1`，分别通过 9、20、12 项。测试覆盖模拟服务，不代表生产系统的端到端保证。
