@@ -1,5 +1,13 @@
 # 公司官网静态发布记录
 
+2026-12-26 发布技术资料库与离线回放。首页 SHA-256 为 `f931e9af15a9a4b3f514a32d0f72a1a31acc3d19b78e61d6a636b026be9a2f22`。回滚首页使用 `/var/www/ailurus-release-f931e9af/previous.html`，保留 library.html 和 reports.html。三个文件均已核对公网字节。Chrome 直接下载回放页并在断网后切换工单成功。
+
+资料库人工选取 30 篇公开文档、6 组回放或摘要和 7 项工具。回放只使用以下本地快照的步骤耗时、状态与统计量，更新时复核数据及说明，禁止直接发布日志和原始脚本。
+
+- 2b-bs-forge/tests/joint/artifacts 下的 forge-kova-lumen-lifecycle.html 与 demo-canned-lifecycle.html
+- 2c-cli-lumen/lumen-demo-lifecycle.html
+- 2b-svc-kova 下的 demo-llm-wf1 至 wf4 对应 lifecycle HTML、demo-reconcile-flow.html 及 2026-03-01 的 test-report.html
+
 2026-12-26 发布小熊猫主视觉与产品导航。首页 SHA-256 为 `52e77ecd4f86627ac3281a32a2d343744711ea02847ec996c9e313c7189dd23d`。回滚时使用 `/var/www/ailurus-release-52e77ecd/previous.html`，保留 ailurus-circuit.webp。上版首页摘要为 `e5be713384b67c41cf8bbcfb3d1f16b9ffd4bdb381721fa39995e31b5222e118`。本次仅发布首页和 WebP，保留现网产品、下载、指南与联系信息。两个域名的 HTTPS 首页和主图已校验，三条产品入口均返回 200。
 
 发布前发现 Nginx 于 12 月 25 日因上游 www.lurus.cn 解析失败而启动失败。配置复检通过后已启动原服务。未变更 DNS、反向代理或重启策略。

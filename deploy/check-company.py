@@ -75,6 +75,36 @@ def check_pilot(page):
     page.goto(home)
 
 
+def check_library(page):
+    home = page.url
+    page.locator('.links > a[href="library.html"]').click()
+    page.wait_for_url("**/library.html")
+    assert page.locator('#list a[href^="https://docs.ailurus.top/"]').count() == 30
+    page.locator("#query").fill("switch MCP")
+    assert page.locator("#list a:visible").count() == 1
+    page.get_by_role("button", name="回放").click()
+    page.locator("#reset").click()
+    assert page.locator("#list a:visible").count() == 43
+    page.locator(".feature").click()
+    page.wait_for_url("**/reports.html#recovery")
+    assert page.locator("#recovery li:visible").count() == 12
+    page.goto(page.url.split("#")[0])
+    page.reload()
+    assert page.locator("#joint").is_visible()
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 850})
+        for key in ("joint", "recovery", "service", "outcomes", "suite", "tickets"):
+            page.locator(f'aside a[href="#{key}"]').click()
+            page.locator(f"#{key}").wait_for(state="visible")
+            assert page.locator("article:visible").count() == 1
+            assert page.evaluate("document.documentElement.scrollWidth") == width
+        for index, value in enumerate((2562, 4844, 2855, 2643)):
+            page.select_option("#ticket", index=index)
+            assert page.locator("#tickets .stage:visible em").last.inner_text() == f"{value} ms"
+    page.set_viewport_size({"width": 1280, "height": 900})
+    page.goto(home)
+
+
 def check_guides(page):
     home = page.url
     for width in (1440, 901, 768, 390, 320):
@@ -220,6 +250,7 @@ with sync_playwright() as playwright:
     assert page.locator(".lineup a").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))"
     ) == ["products.html", "switch.html", "forge.html"]
+    check_library(page)
     check_flow(page)
     check_pilot(page)
     check_guides(page)

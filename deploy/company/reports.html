@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>执行回放与测试记录｜硅知睿智能科技</title>
+<meta name="description" content="离线查看 Forge、Kova 与 Lumen 的联测过程、恢复示例和历史测试摘要。">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#181915;--paper:#faf8f1;--line:#d4d2c7;--muted:#54574f;--fire:#f04412;--rust:#aa350e;scroll-padding-top:24px}
+body,h1,h2,h3,p{margin:0}
+body{font:16px/1.75 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--rust)}
+input,button,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1140px,89%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+nav,.brand,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav{height:74px;font-size:14px}
+.brand{font-weight:700;font-size:19px;gap:10px}
+.mark{width:28px;height:28px;background:repeating-linear-gradient(115deg,var(--ink) 0 5px,transparent 5px 8px);border-radius:50%}
+small{font-weight:600;font-size:13px;letter-spacing:.07em}
+small:before{content:"";display:inline-block;width:8px;height:8px;background:var(--fire);margin-right:11px;vertical-align:2px}
+h1{font-size:clamp(34px,4.4vw,60px);line-height:1.22;margin:18px 0;letter-spacing:-.02em}
+h2{font-size:clamp(24px,2.4vw,34px);line-height:1.35}
+p,footer{color:var(--muted)}
+footer{flex-wrap:wrap;border-top:1px solid var(--line);padding:28px 0 42px;font-size:14px}
+.intro{padding:clamp(38px,5vw,70px) 0}
+.action{display:inline-flex;align-items:center;padding:11px 18px;border-radius:5px;background:var(--ink);color:white;font-size:15px;border:none}
+.action:hover{background:var(--rust);color:white}
+@media(max-width:600px){.wrap{width:90%}nav{height:62px}.brand{font-size:16px;gap:6px}.mark{width:22px;height:22px}}
+
+.intro{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.intro p{max-width:38em}
+.deck{display:grid;grid-template-columns:25% 1fr;gap:6%;align-items:start;margin-bottom:86px}
+aside{position:sticky;top:24px}
+aside a{display:block;padding:15px 4px;border-top:1px solid var(--line);font-weight:600}
+aside a[aria-current]{color:var(--rust);border-color:currentColor}
+aside a[aria-current]:after{content:"→";float:right}
+aside .action{margin-top:14px;grid-column:1/-1;justify-content:center}
+aside span{margin-right:14px;font:14px monospace}
+article{scroll-margin-top:280px;border-top:2px solid;padding-top:26px;margin-bottom:52px}
+article>p{margin:12px 0 24px}
+h2{margin-top:12px}
+.stage{background:#162e28;color:#fffcf2;border-radius:12px;padding:clamp(18px,3vw,38px);margin:22px 0}
+.stage p{color:#d9e4d7;font-size:14px}
+h3{font-size:18px;margin:24px 0 8px}
+ol{padding:0;list-style:none;counter-reset:step;margin:0}
+li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:12px;counter-increment:step;padding:12px 0}
+li+li{border-top:1px solid #ffffff32}
+li:before{content:counter(step,decimal-leading-zero);color:#b9cdbf;font:13px monospace}
+li b{font-weight:500}
+li em{font:14px monospace;color:#f2eddc}
+li span{background:#37534a;height:6px;border-radius:2px;display:block;margin-top:8px}
+li i{display:block;height:100%;background:#e4ebcf;min-width:2px;border-radius:2px}
+li.warn b{color:#ffac7d}
+li.warn i{background:#ff894a}
+.stage .row{margin-bottom:18px;flex-wrap:wrap}
+.stage strong{font:700 clamp(23px,3vw,36px) Arial}
+select{max-width:100%;background:#fffdfa;border-radius:4px;border:1px solid;padding:10px 12px}
+a.more{border-bottom:1px solid;padding-bottom:5px;font-weight:600;font-size:15px}
+.meters{height:32px;display:flex;margin:22px 0;border-radius:5px;overflow:hidden}
+.meters span{background:#e4ebcf}
+.meters i{background:#ff894a;flex:1}
+details{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+details p{font-size:14px;margin-top:10px}
+@media(max-width:850px){
+ .deck{display:block}aside{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-bottom:28px}
+ aside a{font-size:14px;padding:12px 0}aside span{margin-right:6px}aside a[aria-current]:after{display:none}
+ li{grid-template-columns:21px minmax(0,1fr) auto;gap:6px;font-size:14px}li em{font-size:12px}
+ .intro{padding-block:32px}article{padding-top:18px}
+}
+@media print{header,footer,aside,.action,.more,details{display:none}.deck{display:block}.intro{padding:8px 0}h1{font-size:26px}.stage{print-color-adjust:exact}li{padding-block:6px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="https://www.ailurus.top/">硅知睿智能科技</a><a href="https://www.ailurus.top/library.html">技术资料库 ↗</a></nav></header>
+<main class="wrap">
+<div class="intro">
+<div><small>技术资料库　/　测试与回放</small><h1>一次任务，逐步看。</h1>
+<p>选一份记录，查看步骤、结果与异常。以下均为历史样本，耗时仅对应当次运行，无法据此推算线上性能。</p></div>
+
+</div>
+<div class="deck">
+<aside aria-label="选择记录">
+<a href="#joint"><span>01</span>三方联测</a>
+<a href="#recovery"><span>02</span>中断与恢复</a>
+<a href="#tickets"><span>03</span>工单分流</a>
+<a href="#service"><span>04</span>客服回复</a>
+<a href="#outcomes"><span>05</span>对账分支</a>
+<a href="#suite"><span>06</span>模块测试</a>
+<a class="action" href="reports.html" download="硅知睿-执行回放.html">下载离线版 ↓</a>
+</aside>
+<div id="reports">
+<article id="joint">
+<small>Forge × Kova × Lumen　/　模拟模型</small>
+<h2>一次对账，在何处保存进度？</h2>
+<p>Forge 编排任务，Kova 执行，Lumen 记录过程。沿着五个事件，可以看到两次模型调用和两次保存进度的时机。</p>
+<div class="stage">
+<div class="row"><b>步骤耗时</b><p>按发生顺序 · 毫秒</p></div>
+<ol>
+<li><b>调用模拟模型<span><i style="width:100.00%"></i></span></b><em>12 ms</em></li>
+<li><b>运行对账工具<span><i style="width:83.33%"></i></span></b><em>10 ms</em></li>
+<li><b>保存检查点 1<span><i style="width:33.33%"></i></span></b><em>4 ms</em></li>
+<li><b>再次调用模拟模型<span><i style="width:8.33%"></i></span></b><em>1 ms</em></li>
+<li><b>保存检查点 2<span><i style="width:25.00%"></i></span></b><em>3 ms</em></li>
+</ol></div>
+<h3>怎样解读</h3>
+<p>工具执行后出现第一个检查点，第二次调用后又保存了一次。两段模型耗时来自模拟调用，实际服务的响应时间需要单独评估。</p>
+<a class="more" href="https://docs.ailurus.top/kova/triple-joint">查阅联测条件 ↗</a>
+<details><summary>记录来源与范围</summary><p>Forge 联测导出的 Lumen 执行记录，含 5 个已完成事件。本页从原始 HTML 提取汇总值或步骤耗时，省略运行标识和原始输入输出。回放不能用作签名证据或生产验收凭证。</p></details>
+</article>
+<article id="recovery">
+<small>Lumen　/　中断恢复示例</small>
+<h2>写入被拒后，任务怎样继续？</h2>
+<p>一次变更请求遭到拒绝，随后工作进程因内存不足而中断。恢复后，流程从已有检查点继续，创建变更工单，再执行写入。</p>
+<div class="stage">
+<div class="row"><b>步骤耗时</b><p>按发生顺序 · 毫秒</p></div>
+<ol>
+<li><b>调用小模型<span><i style="width:7.97%"></i></span></b><em>940 ms</em></li>
+<li><b>读取部署清单<span><i style="width:2.63%"></i></span></b><em>310 ms</em></li>
+<li><b>保存检查点 1<span><i style="width:0.03%"></i></span></b><em>4 ms</em></li>
+<li><b>调用大模型<span><i style="width:100.00%"></i></span></b><em>11800 ms</em></li>
+<li class="warn"><b>写入被拒绝<span><i style="width:0.19%"></i></span></b><em>22 ms</em></li>
+<li class="warn"><b>内存不足，进程中断<span><i style="width:0.00%"></i></span></b><em>0 ms</em></li>
+<li><b>开始恢复<span><i style="width:0.00%"></i></span></b><em>0 ms</em></li>
+<li><b>恢复检查点 1<span><i style="width:0.05%"></i></span></b><em>6 ms</em></li>
+<li><b>重新调用小模型<span><i style="width:9.49%"></i></span></b><em>1120 ms</em></li>
+<li><b>创建变更工单<span><i style="width:4.07%"></i></span></b><em>480 ms</em></li>
+<li><b>执行变更<span><i style="width:5.42%"></i></span></b><em>640 ms</em></li>
+<li><b>模型汇总结果<span><i style="width:7.03%"></i></span></b><em>830 ms</em></li>
+</ol></div>
+<h3>怎样解读</h3>
+<p>第 5 步是权限决策，第 6 步是进程故障，两者需分别处理。标为 0 ms 的事件是时间标记，不能据此推断恢复耗时。</p>
+<a class="more" href="https://docs.ailurus.top/lumen/cli">查看 Lumen 命令手册 ↗</a>
+<details><summary>记录来源与范围</summary><p>Lumen 本地示例，合并中断前后的 12 个事件。本页从原始 HTML 提取汇总值或步骤耗时，省略运行标识和原始输入输出。回放不能用作签名证据或生产验收凭证。</p></details>
+</article>
+<article id="tickets">
+<small>Kova　/　四次工作流演示</small>
+<h2>不同的工单，在哪一步分流？</h2>
+<p>切换工单，比较同一流程的五个步骤。四份样本使用相同的条形刻度，方便对照。</p>
+<label hidden id="switcher">选择工单　<select id="ticket"><option>重复扣款</option><option>物流延误</option><option>商品缺陷</option><option>退款申请</option></select></label>
+<div aria-live="polite"><div class="stage">
+<div class="row"><b>重复扣款</b><p>按发生顺序 · 毫秒</p></div>
+<ol>
+<li><b>识别工单类型<span><i style="width:42.96%"></i></span></b><em>2081 ms</em></li>
+<li><b>判断情绪和紧急程度<span><i style="width:20.66%"></i></span></b><em>1001 ms</em></li>
+<li><b>转交退款团队<span><i style="width:33.42%"></i></span></b><em>1619 ms</em></li>
+<li><b>确定响应时限<span><i style="width:22.91%"></i></span></b><em>1110 ms</em></li>
+<li><b>起草回复<span><i style="width:52.89%"></i></span></b><em>2562 ms</em></li>
+</ol></div>
+<div class="stage">
+<div class="row"><b>物流延误</b><p>按发生顺序 · 毫秒</p></div>
+<ol>
+<li><b>识别工单类型<span><i style="width:29.98%"></i></span></b><em>1452 ms</em></li>
+<li><b>判断情绪和紧急程度<span><i style="width:27.87%"></i></span></b><em>1350 ms</em></li>
+<li><b>转交升级处理负责人<span><i style="width:23.31%"></i></span></b><em>1129 ms</em></li>
+<li><b>确定响应时限<span><i style="width:25.93%"></i></span></b><em>1256 ms</em></li>
+<li><b>起草回复<span><i style="width:100.00%"></i></span></b><em>4844 ms</em></li>
+</ol></div>
+<div class="stage">
+<div class="row"><b>商品缺陷</b><p>按发生顺序 · 毫秒</p></div>
+<ol>
+<li><b>识别工单类型<span><i style="width:31.42%"></i></span></b><em>1522 ms</em></li>
+<li><b>判断情绪和紧急程度<span><i style="width:23.99%"></i></span></b><em>1162 ms</em></li>
+<li><b>转交升级处理负责人<span><i style="width:24.83%"></i></span></b><em>1203 ms</em></li>
+<li><b>确定响应时限<span><i style="width:44.22%"></i></span></b><em>2142 ms</em></li>
+<li><b>起草回复<span><i style="width:58.94%"></i></span></b><em>2855 ms</em></li>
+</ol></div>
+<div class="stage">
+<div class="row"><b>退款申请</b><p>按发生顺序 · 毫秒</p></div>
+<ol>
+<li><b>识别工单类型<span><i style="width:29.44%"></i></span></b><em>1426 ms</em></li>
+<li><b>判断情绪和紧急程度<span><i style="width:22.94%"></i></span></b><em>1111 ms</em></li>
+<li><b>转交退款团队<span><i style="width:27.99%"></i></span></b><em>1356 ms</em></li>
+<li><b>确定响应时限<span><i style="width:26.32%"></i></span></b><em>1275 ms</em></li>
+<li><b>起草回复<span><i style="width:54.56%"></i></span></b><em>2643 ms</em></li>
+</ol></div></div>
+<h3>怎样解读</h3>
+<p>查看第 3 步的去向与第 5 步的耗时。物流延误样本中，起草回复用时最长。这里展示的是处理建议，工单是否结案仍需另行核对。</p>
+<a class="more" href="https://docs.ailurus.top/kova/concepts">了解任务执行机制 ↗</a>
+<details><summary>记录来源与范围</summary><p>Kova 的四份工单工作流导出记录，每类各一份。本页从原始 HTML 提取汇总值或步骤耗时，省略运行标识和原始输入输出。回放不能用作签名证据或生产验收凭证。</p></details>
+</article>
+<article id="service">
+<small>Forge　/　预设客服样本</small>
+<h2>配送延误，如何生成一封回复？</h2>
+<p>从工单分类到回复草稿，预设样本用五步演示客服任务如何交接。</p>
+<div class="stage">
+<div class="row"><b>步骤耗时</b><p>按发生顺序 · 毫秒</p></div>
+<ol>
+<li><b>识别配送延误<span><i style="width:100.00%"></i></span></b><em>13 ms</em></li>
+<li><b>判断负面情绪与紧急程度<span><i style="width:23.08%"></i></span></b><em>3 ms</em></li>
+<li><b>转交二线客服<span><i style="width:30.77%"></i></span></b><em>4 ms</em></li>
+<li><b>设定跟进时限<span><i style="width:23.08%"></i></span></b><em>3 ms</em></li>
+<li><b>拟定致歉信<span><i style="width:23.08%"></i></span></b><em>3 ms</em></li>
+</ol></div>
+<h3>怎样解读</h3>
+<p>最后一步只生成草稿。实际验收时，还要检查回复是否经过授权、是否已经发送，以及客户问题是否解决。</p>
+<a class="more" href="https://docs.ailurus.top/forge/getting-started">了解 Forge 工作流 ↗</a>
+<details><summary>记录来源与范围</summary><p>Forge 联测中的预设数据演示，耗时不含真实客服响应时间。本页从原始 HTML 提取汇总值或步骤耗时，省略运行标识和原始输入输出。回放不能用作签名证据或生产验收凭证。</p></details>
+</article>
+<article id="outcomes">
+<small>Kova　/　对账流程样本</small>
+<h2>14 次对账，分成两条路径。</h2>
+<p>在这组样本中，9 次在第一步完成，其余 5 次进入第二步后失败。</p>
+<div class="stage"><strong>14 次</strong><div class="meters" aria-hidden="true"><span style="width:64.2857%"></span><i></i></div><div class="row"><b>完成 9 次</b><b style="color:#ffac7d">失败 5 次</b></div><p>已结束 14 次　·　取消 0 次　·　运行中 0 次</p></div>
+<h3>怎样解读</h3>
+<p>复核时优先检查进入第二步的条件，再对比这五次的输入与错误信息。分支统计可以帮助定位排查范围，无法单独证明失败原因。</p>
+<a class="more" href="https://docs.ailurus.top/kova/quickstart">查看 Kova 入门指南 ↗</a>
+<details><summary>记录来源与范围</summary><p>Kova 对账流程汇总，包含 14 次已结束运行。本页从原始 HTML 提取汇总值或步骤耗时，省略运行标识和原始输入输出。回放不能用作签名证据或生产验收凭证。</p></details>
+</article>
+<article id="suite">
+<small>Kova　/　2026 年 3 月 1 日</small>
+<h2>按模块查看历史测试结果</h2>
+<p>当次报告共收录 1,485 项测试，全部通过，失败 0 项，跳过 0 项。报告记录的总时长约为 398.8 秒。</p>
+<div class="stage">
+<div class="row"><b>通过的测试</b><p>按模块 · 通过项数</p></div>
+<ol>
+<li><b>kova<span><i style="width:100.00%"></i></span></b><em>1302 项</em></li>
+<li><b>kova-server<span><i style="width:1.23%"></i></span></b><em>16 项</em></li>
+<li><b>kova-types<span><i style="width:12.83%"></i></span></b><em>167 项</em></li>
+</ol></div>
+<h3>怎样解读</h3>
+<p>条形长度表示通过的测试项数。此处没有统计代码覆盖率，也没有验证后续版本或特定客户环境。</p>
+<a class="more" href="https://docs.ailurus.top/kova/triple-joint">继续查看跨产品联测 ↗</a>
+<details><summary>记录来源与范围</summary><p>Kova 的 cargo-nextest 历史报告，按三个模块汇总。本页从原始 HTML 提取汇总值或步骤耗时，省略运行标识和原始输入输出。回放不能用作签名证据或生产验收凭证。</p></details>
+</article>
+</div></div>
+</main>
+<footer class="wrap"><a href="https://www.ailurus.top/library.html">← 返回技术资料库</a><a href="https://www.ailurus.top/practice.html">试做验收练习 →</a><a href="https://beian.miit.gov.cn/">鲁ICP备2026068827号-1</a></footer>
+<script>
+const links=[...document.querySelectorAll('aside a[href^="#"]')]
+const articles=[...document.querySelectorAll('article')]
+function display(){
+  const selected=links.find(a=>a.hash===location.hash)||links[0]
+  links.forEach(a=>a===selected?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+  articles.forEach(article=>article.hidden='#'+article.id!==selected.hash)
+  if(location.hash) requestAnimationFrame(()=>document.querySelector(".deck").scrollIntoView())
+}
+window.addEventListener('hashchange',display)
+const picker=document.querySelector('#ticket')
+function choose(){
+  document.querySelectorAll('#tickets .stage').forEach((el,i)=>el.hidden=picker.selectedIndex!==i)
+}
+picker.onchange=choose
+document.querySelector('#switcher').hidden=false
+choose()
+display()
+if(location.protocol==='file:') document.querySelector('.action').hidden=true
+</script>
+</body>
+</html>
