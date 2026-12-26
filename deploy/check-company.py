@@ -216,6 +216,10 @@ with sync_playwright() as playwright:
     errors = []
     page.on("pageerror", lambda error: errors.append(error))
     page.goto(Path(__file__).resolve().with_name("company").joinpath("index.html").as_uri())
+    page.locator(".engraving").evaluate("img => img.decode()")
+    assert page.locator(".lineup a").evaluate_all(
+        "links => links.map(link => link.getAttribute('href'))"
+    ) == ["products.html", "switch.html", "forge.html"]
     check_flow(page)
     check_pilot(page)
     check_guides(page)

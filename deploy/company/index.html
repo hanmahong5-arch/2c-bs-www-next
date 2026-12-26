@@ -6,6 +6,7 @@
 <title>硅知睿智能科技｜企业 AI 应用管理与运维</title>
 <meta name="description" content="硅知睿为企业提供 AI 应用接入、权限管理与运维服务。查阅知识库、客服助手与多模型接入案例，练习判断验收结果，比较部署方案，生成验收清单，下载 Switch、路途及项目工作簿。">
 <link rel="icon" href="house-01.png">
+<link rel="preload" href="ailurus-circuit.webp" as="image">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#191914;--muted:#55554c;--paper:#f8f6ef;--line:#d6d3c8;--orange:#e5541e;scroll-padding-top:76px}
@@ -25,9 +26,7 @@ nav{height:74px;font-size:14px}
 .links{gap:clamp(16px,2.2vw,36px)}
 .links a{padding:10px 0}
 .links a:hover,.textlink:hover,footer a:hover{color:#a83b0c}
-.hero{background:linear-gradient(180deg,#f8f6efb5,#f8f6ef33 60%,#f8f6efb5),linear-gradient(90deg,#f8f6efe8,#f8f6ef66 72%),url(ridge-01.jpg) 60% 60%/cover}
 .grid{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(50px,7vw,112px)}
-.hero .grid{align-items:center;padding-block:clamp(48px,7vh,100px);min-height:min(860px,89svh)}
 .kicker,.head{font-size:13px;font-weight:600;letter-spacing:.08em}
 .kicker:before,.head strong:before{content:"";display:inline-block;width:8px;height:8px;background:var(--orange);margin-right:12px;vertical-align:2px}
 h1{font-size:clamp(44px,5vw,72px);letter-spacing:-.045em;line-height:1.22;margin:28px 0}
@@ -71,7 +70,6 @@ dl div{display:grid;grid-template-columns:6em auto;align-items:baseline;gap:8px;
 }
 .panel:has(#connect:checked) .upper .number,.panel:has(#access:checked) .middle .number,.panel:has(#ops:checked) .lower .number{fill:white}
 .panel .number{font:14px monospace}
-.hero .note{margin-top:18px;font-size:13px;color:#56564d}
 @media(prefers-reduced-motion:no-preference){
  .layer{transition:transform .35s ease-out}
  .panel:has(#connect:checked) .upper,.panel:has(#access:checked) .middle,.panel:has(#ops:checked) .lower{transform:translateY(-7px)}
@@ -98,8 +96,6 @@ footer .wrap{padding-block:38px;gap:20px;font-size:13px}
 @media(max-width:900px){
  .grid,.block .grid{grid-template-columns:1fr;gap:48px}
  .wrap{width:min(640px,90%)}
- .hero .grid{padding-block:64px}
- .hero{background-position:65% bottom}
  h1{font-size:clamp(32px,8.8vw,60px)}
  footer .wrap{display:block}
  footer a{display:inline-block;margin-top:14px}
@@ -108,10 +104,8 @@ footer .wrap{padding-block:38px;gap:20px;font-size:13px}
  nav{height:62px;font-size:13px}.brand{font-size:16px;gap:5px}.brand img{width:30px;height:30px}
  .links{gap:18px}.links a:first-child{display:none}
  .head{margin-bottom:16px}
- .hero .grid{gap:24px}
  .panel label span:before{display:none}
  .illustration{max-height:280px}
- .hero .grid{padding-block:52px}.hero{background-image:linear-gradient(var(--paper),#f8f6ef99 58%,#f8f6ef20),url(ridge-01.jpg)}
  .lead{font-size:16px}.btn{font-size:14px;padding:11px 14px;gap:10px}.actions{gap:10px;margin-top:28px}
  h1{margin:22px 0}h3,summary{font-size:16px}dl div{grid-template-columns:4.8em 1fr;font-size:14px}
  label{font-size:14px}summary{gap:12px}details p{padding-left:28px;padding-right:0;font-size:15px}
@@ -332,15 +326,75 @@ html:has(#pilot[open]){overflow:hidden}
  .flow-actions{gap:12px;margin-top:14px}
  .flow-actions button{padding-inline:10px}
 }
+/* Brand illustration and product navigation */
+:root{--paper:#faf8f1;--ink:#181915;--orange:#f04412}
+.hero{background:var(--paper)}
+.hero .grid{align-items:center;grid-template-columns:46% 54%;gap:0;min-height:0;padding-block:clamp(60px,min(8vw,11svh),138px)}
+.engraving{width:100%;height:auto;mix-blend-mode:multiply;display:block}
+.hero h1{font-size:clamp(45px,5.05vw,72px);line-height:1.2;letter-spacing:0;margin:24px 0}
+.hero i{display:inline-block;width:.4em;color:var(--orange);font-style:normal}
+.hero .lead{max-width:24em;line-height:1.85;text-wrap:pretty}
+.hero .actions{margin-top:32px}
+.btn{border-radius:5px}
+.hero .btn{padding:13px 23px;gap:24px}
+.hero .primary:hover,.links>a:last-child:hover{background:#a93610;color:white;border-color:#a93610}
+.links>a:last-child{border:1px solid var(--ink);padding:7px 15px;border-radius:5px}
+.hero .note{display:flex;align-items:center;gap:0;margin-top:15px;font-size:14px}
+.hero .note a{display:inline-block;padding:8px 0}
+.note>*+*:before{content:"";display:inline-block;margin:0 17px;height:11px;border-left:1px solid #b6b5a9}
+.hero .note a:hover{color:#a83b0c;text-decoration:underline;text-underline-offset:5px}
+.lineup{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--ink);padding-block:32px}
+.lineup a{display:flex;align-items:center;gap:clamp(15px,1.6vw,24px);padding-inline:clamp(18px,2.5vw,44px);font-size:14px;line-height:1.65;color:var(--muted)}
+.lineup a:first-child{padding-left:0}
+.lineup a:last-child{padding-right:0}
+.lineup a+a{border-left:1px solid #c7c6ba}
+.lineup strong{display:block;font:700 clamp(21px,1.7vw,26px)/1.4 Arial,sans-serif;letter-spacing:-.04em;color:var(--ink);margin-bottom:4px}
+.lineup strong:after{content:"↗";font:17px Arial;margin-left:10px;vertical-align:2px}
+.lineup svg{flex:none;width:42px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lineup circle{fill:var(--orange);stroke:var(--orange)}
+.lineup a:hover strong{color:#a83b0c}
+.lineup a:hover svg{stroke:#b7360d}
+.architecture{border:0;padding-block:clamp(60px,7vw,110px);background:linear-gradient(var(--paper) 5%,#faf8f1de 65%,#faf8f1ad),url(ridge-01.jpg) center/cover}
+.architecture .grid{align-items:center}
+.architecture .lead{margin-bottom:26px;max-width:23em;text-wrap:pretty}
+@media(min-width:901px) and (max-width:1100px){
+ .lineup a{font-size:13px;padding-inline:16px;gap:12px}
+ .lineup svg{width:34px}
+ .hero .lead{max-width:22em}
+ .links{gap:17px}
+}
+@media(max-width:900px){
+ .hero .grid{grid-template-columns:1fr;gap:32px;padding-block:50px}
+ .hero h1{font-size:clamp(34px,10.4vw,64px)}
+ .hero .lead{max-width:31em}
+ .engraving{max-width:510px;margin:auto}
+ .lineup{display:block;padding-block:0}
+ .lineup a{padding:20px 0;gap:20px}
+ .lineup a+a{border-left:0;border-top:1px solid var(--line)}
+ .lineup strong:after{position:absolute;right:0}
+ .lineup strong{position:relative}
+ .lineup span{flex:1}
+ .architecture .grid{gap:28px}
+}
+@media(max-width:580px){
+ .hero .grid{padding-block:40px 34px;gap:22px}
+ .hero h1{margin:16px 0;line-height:1.25}
+ .hero .btn{padding:11px 14px;gap:12px}
+ .hero .actions{margin-top:22px}
+ .hero .note{margin-top:8px}
+ .hero .lead{font-size:15px}
+ .lineup svg{width:34px}
+ .lineup a{font-size:13px;gap:14px}
+}
 </style>
 </head>
 <body id="top">
 <header><nav class="wrap" aria-label="主导航">
   <a class="brand" href="#top"><img src="house-01.png" alt="">硅知睿智能科技</a>
   <div class="links">
-    <a href="downloads.html">产品下载</a><a href="guides.html">产品图解</a><a href="#cases">场景实践</a><a href="#compare">部署选型</a><a href="#plan">验收清单</a><a href="#service">服务范围</a><a href="#review">常见问题</a>
-    <details class="mobile-index"><summary>目录</summary><div><a href="downloads.html">产品与下载</a><a href="guides.html">产品图解</a><a href="#cases">场景实践</a><a href="#compare">部署选型</a><a href="#plan">验收清单</a><a href="#service">服务范围</a><a href="#resources">资料下载</a><a href="#review">常见问题</a><a href="#contact">联系咨询</a></div></details>
-    <a href="#contact">联系咨询</a>
+    <a href="products.html">产品与计费</a><a href="downloads.html">产品下载</a><a href="guides.html">使用指南</a><a href="#compare">部署选型</a><a href="#plan">验收清单</a><a href="about.html">关于我们</a>
+    <details class="mobile-index"><summary>目录</summary><div><a href="products.html">产品与计费</a><a href="downloads.html">产品下载</a><a href="guides.html">产品图解</a><a href="#cases">场景实践</a><a href="#compare">部署选型</a><a href="#plan">验收清单</a><a href="#service">服务范围</a><a href="#resources">资料下载</a><a href="#review">常见问题</a><a href="about.html">关于我们</a><a href="#contact">联系咨询</a></div></details>
+    <a href="#contact">联系咨询 ↗</a>
   </div>
 </nav></header>
 <dialog id="pilot" aria-labelledby="pilot-title">
@@ -376,13 +430,46 @@ html:has(#pilot[open]){overflow:hidden}
   </div>
 </dialog>
 <main>
-<section class="hero" aria-labelledby="intro"><div class="wrap grid">
+<section class="hero" aria-labelledby="intro">
+  <div class="wrap grid">
+    <div>
+      <div class="kicker">AI 软件与企业服务</div>
+      <h1 id="intro"><span>企业 AI 上线，</span><span>每一步都可验证<i>。</i></span></h1>
+      <p class="lead">接入多种 AI 模型，搭建企业知识库与客服助手。上线前核对权限和成本，上线后持续运维。</p>
+      <div class="actions">
+        <button class="btn primary" id="pilot-open" aria-haspopup="dialog" hidden>选择试点方案 <span aria-hidden="true">→</span></button>
+        <a class="btn primary" href="#plan" id="quick-plan">生成验收清单 ↓</a>
+        <a class="btn" href="downloads.html">产品下载 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="note">
+        <a href="guides.html">产品图解</a>
+        <span id="flow-jump" hidden><a href="#flow">部署演示</a></span>
+        <a href="cost.html">费用测算</a>
+      </div>
+    </div>
+    <img class="engraving" src="ailurus-circuit.webp" width="1536" height="1024" fetchpriority="high" alt="一只小熊猫走过三层电路板">
+  </div>
+  <div class="wrap lineup" role="group" aria-label="核心产品">
+    <a href="products.html">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 10h11l16 28h11M5 38h11l16-28h11M5 24h38"/><circle cx="24" cy="24" r="6"/><path d="m38 5 5 5-5 5m0 18 5 5-5 5"/></svg>
+      <span><strong>NewHub</strong>统一接入多种模型，按用量计费</span>
+    </a>
+    <a href="switch.html">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="12" rx="6"/><rect x="4" y="28" width="40" height="12" rx="6"/><circle cx="37" cy="14" r="3"/><circle cx="11" cy="34" r="3"/></svg>
+      <span><strong>Lurus Switch</strong>在桌面管理编程助手，切换配置</span>
+    </a>
+    <a href="forge.html">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 12h14q9 0 9 9v4M13 36h17M9 17v13"/><rect x="3" y="6" width="12" height="12"/><rect x="3" y="30" width="12" height="12"/><circle cx="36" cy="36" r="7"/><path d="m31 20 5 5 5-5"/></svg>
+      <span><strong>Lurus Forge</strong>编排 AI 工作流，保留人工复核</span>
+    </a>
+  </div>
+</section>
+<section class="block architecture" aria-labelledby="architecture-title"><div class="wrap grid">
   <div>
-    <div class="kicker">企业 AI 应用管理</div>
-    <h1 id="intro"><span>企业 AI 上线，</span><span>每一步都可验证。</span></h1>
-    <p class="lead">统一接入模型与应用，按团队分配权限。从第一条检索结果到每一次恢复演练，都有清晰的验收依据。</p>
-    <div class="actions"><button class="btn primary" id="pilot-open" aria-haspopup="dialog" hidden>选择试点方案 <span aria-hidden="true">→</span></button><a class="btn primary" href="#plan" id="quick-plan">生成验收清单 ↓</a><a class="btn" href="downloads.html">产品与下载 <span aria-hidden="true">↗</span></a></div>
-    <p class="note"><a class="textlink" href="guides.html">产品图解</a>　·　<span id="flow-jump" hidden><a class="textlink" href="#flow">部署演示</a>　·　</span><a class="textlink" href="cost.html">测算费用</a>　·　<a class="textlink" href="#resources">下载工作簿</a></p>
+    <div class="kicker">交互演示　/　企业知识库</div>
+    <h2 id="architecture-title">一条回答，<br>背后有三项检查。</h2>
+    <p class="lead">客服要回答“拆封后还能退货吗？”先找到适用的条款，再核对谁能修改手册，最后确认系统恢复后仍能查到同一份资料。</p>
+    <a class="textlink" href="#cases">查看业务场景 →</a>
   </div>
   <div class="panel" id="demo">
     <svg class="illustration" viewBox="0 0 520 415" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -454,7 +541,7 @@ html:has(#pilot[open]){overflow:hidden}
     </fieldset>
     <div class="caption" aria-live="polite">
       <article class="connect"><h3>知识库里的答案，来自哪份资料？</h3>
-        <p>以客服团队为例。从统一入口查询退换货规则，再对照引用的服务手册，确认条款和版本都正确。</p></article>
+        <p>查询退换货规则，打开答案引用的服务手册，核对条款、适用商品和生效日期。</p></article>
       <article class="access"><h3>谁能查阅手册，谁能发布新版本？</h3>
         <p>分别用客服和内容负责人的身份尝试发布。确认客服只能查阅，负责人可以更新，变更记录可追溯。</p></article>
       <article class="ops"><h3>知识库恢复后，还能查到正确答案吗？</h3>
@@ -735,7 +822,7 @@ html:has(#pilot[open]){overflow:hidden}
 <section class="block" id="contact"><div class="wrap grid">
   <div><div class="kicker">服务咨询</div><h2>从您的业务场景开始。</h2>
     <p class="lead">选择关注的主题，预览咨询邮件。您可以在邮箱中补充需求，确认后再发送。</p>
-    <a class="textlink" id="email" href="mailto:tengpengyou@sina.com">tengpengyou@sina.com</a>
+    <a class="textlink" id="email" href="mailto:contact@ailurus.top">contact@ailurus.top</a>
   </div>
   <div>
     <fieldset aria-label="咨询主题">
@@ -745,7 +832,7 @@ html:has(#pilot[open]){overflow:hidden}
     </fieldset>
     <button type="button" id="remove-plan" class="btn" hidden>移除选型信息</button>
     <p class="draft" id="draft" aria-live="polite">您好，我想咨询企业 AI 应用接入方案。</p>
-    <div class="actions"><a id="write" class="btn primary" href="mailto:tengpengyou@sina.com">打开邮箱 ↗</a><button class="btn" id="copy" hidden>复制正文</button></div>
+    <div class="actions"><a id="write" class="btn primary" href="mailto:contact@ailurus.top">打开邮箱 ↗</a><button class="btn" id="copy" hidden>复制正文</button></div>
     <p class="muted" role="status" id="feedback"></p>
     <p class="muted">请勿附上密码、密钥或客户数据。</p>
   </div>
@@ -753,6 +840,7 @@ html:has(#pilot[open]){overflow:hidden}
 </main>
 <footer><div class="wrap">
   <div>© 2026 硅知睿智能科技（烟台）有限公司<br>山东省烟台市高新区马山街道创大东路6号烟台华东电子科技楼10层1003室</div>
+  <div><a href="about.html">关于公司</a>　<a href="products.html">产品与计费</a>　<a href="https://docs.ailurus.top/">文档</a>　<a href="privacy.html">隐私</a>　<a href="terms.html">合同</a></div>
   <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">鲁ICP备2026068827号-1</a>
 </div></footer>
 <script>

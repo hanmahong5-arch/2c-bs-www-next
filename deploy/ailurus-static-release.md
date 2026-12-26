@@ -1,5 +1,9 @@
 # 公司官网静态发布记录
 
+2026-12-26 发布小熊猫主视觉与产品导航。首页 SHA-256 为 `52e77ecd4f86627ac3281a32a2d343744711ea02847ec996c9e313c7189dd23d`。回滚时使用 `/var/www/ailurus-release-52e77ecd/previous.html`，保留 ailurus-circuit.webp。上版首页摘要为 `e5be713384b67c41cf8bbcfb3d1f16b9ffd4bdb381721fa39995e31b5222e118`。本次仅发布首页和 WebP，保留现网产品、下载、指南与联系信息。两个域名的 HTTPS 首页和主图已校验，三条产品入口均返回 200。
+
+发布前发现 Nginx 于 12 月 25 日因上游 www.lurus.cn 解析失败而启动失败。配置复检通过后已启动原服务。未变更 DNS、反向代理或重启策略。
+
 2026-12-12 核对了 `ailurus.top` 和 `www.ailurus.top`。两个域名由同一台 Nginx 服务器提供静态页面，根目录为 `/var/www/ailurus`。当前发布源为 `deploy/company/`，与 Next.js 的 `SITE_PROFILE=company` 预览和 `www.lurus.cn` 的 Kubernetes 发布流程分开。
 
 本次发布保留了旧首页的企业名称、地址、邮箱及备案链接。发布前后以现网文件和本地文件逐字节比对。页面不提交表单，咨询内容仅用于在访客本机生成邮件草稿。
