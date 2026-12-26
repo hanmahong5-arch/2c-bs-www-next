@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中断恢复实验室｜硅知睿智能科技</title>
+<meta name="description" content="亲手模拟工单回执丢失、请求未送达与结果未知，验证如何恢复检查点、去重并等待人工确认。">
+<link rel="icon" href="house-01.png">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#faf8f1;--ink:#181915;--line:#d5d3c8;--muted:#54574f;--accent:#ac350c}
+body,h1,h2,h3,p,ol{margin:0}
+body{font:16px/1.75 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+.wrap{width:min(1140px,90%);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+header{border-bottom:1px solid var(--line)}
+nav,.brand,.bar,.actions,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{height:72px;font-size:14px}
+.brand{font-size:19px;font-weight:700;gap:9px}
+.brand img{width:38px;mix-blend-mode:multiply}
+.intro{padding:clamp(34px,4vw,60px) 0 32px}
+small{font-size:13px;font-weight:600;letter-spacing:.06em}
+small:before{content:"";display:inline-block;width:8px;height:8px;background:#f04412;vertical-align:2px;margin-right:10px}
+h1{font-size:clamp(32px,4vw,58px);line-height:1.25;letter-spacing:-.025em;margin:15px 0}
+h1 span{display:inline-block}
+h2{font-size:clamp(22px,2vw,30px);line-height:1.4}
+p,footer{color:var(--muted)}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid var(--line);padding:10px 14px;border-radius:5px;font-size:15px}
+button:hover{border-color:currentColor}
+:focus-visible{outline:3px solid #cf4814;outline-offset:4px}
+[hidden]{display:none!important}
+.bar{padding:16px 0;border-top:1px solid}
+label{font-size:14px}
+select{background:#fffef9;margin-left:10px}
+#restart{border:none;text-decoration:underline;text-underline-offset:5px;padding-inline:0}
+.grid{display:grid;grid-template-columns:1.23fr 1fr;gap:4%;align-items:start}
+.board{background:#142f28;padding:clamp(22px,3vw,42px);border-radius:14px;color:white}
+.board p{color:#d7e4db}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+code{font:14px ui-monospace,monospace;color:#fbc49f}
+svg{display:block;width:100%;margin:30px 0 16px}
+svg text{fill:#f8f8ed;font-size:15px}
+svg circle{fill:#142f28;stroke:#99b6a9;stroke-width:2}
+svg .on circle{fill:#ff743b;stroke:#ff743b}
+svg .on text{fill:#071f18}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff40;padding-top:22px;gap:12px}
+.stats p{font-size:14px}
+.stats b{display:block;font:600 36px/1.25 Arial;color:white}
+#save{font-size:13px;margin-top:24px}
+.control{padding:12px 0}
+.control p{margin:12px 0 22px}
+.actions{justify-content:flex-start;gap:10px}
+#advance{background:var(--ink);border-color:var(--ink);color:white;font-weight:600;padding-inline:20px}
+#advance:hover{background:var(--accent)}
+#message{font-size:14px;margin:14px 0 0;min-height:26px;color:var(--accent)}
+#events{padding:0;list-style:none;margin-top:10px;counter-reset:line}
+li{border-top:1px solid var(--line);padding:8px 0;font-size:14px;display:flex;gap:14px}
+li:before{counter-increment:line;content:counter(line,decimal-leading-zero);font:13px/24px monospace;color:var(--accent)}
+.explain{margin:52px 0 42px;border-block:1px solid;padding:35px 0}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:24px 0}
+h3{font-size:18px;margin-bottom:8px}
+.columns p{font-size:15px}
+.explain a,footer a{text-decoration:underline;text-underline-offset:5px}
+details{border-top:1px solid var(--line);padding-top:16px;font-size:14px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:12px}
+footer{font-size:14px;padding-bottom:48px}
+@media(max-width:850px){
+ .wrap{max-width:620px}.grid,.columns{grid-template-columns:1fr;gap:20px}
+ nav{height:62px}.brand{font-size:16px;gap:5px}.brand img{width:30px}
+ .board{padding:20px}svg{margin:16px 0}.stats{padding-top:14px}
+ .stats b{font-size:28px}.stats p{font-size:13px}#save{margin-top:14px}
+ .intro{padding-bottom:22px}.control{padding:0}.explain{margin-top:32px}
+}
+@media(max-width:480px){
+ select{margin:0;padding:9px 6px;font-size:14px}label{font-size:0}
+ #restart{font-size:14px}.row,code{font-size:12px}
+ .actions button{padding:10px;font-size:14px}.stats{gap:5px}
+}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="index.html"><img src="house-01.png" alt="">硅知睿智能科技</a><a href="library.html">技术资料库 ↗</a></nav></header>
+<main class="wrap">
+<div class="intro"><small>中断恢复实验室　/　浏览器模拟</small>
+<h1>重试三次，<span>会建几张工单？</span></h1>
+<p>模拟客服提交一张维修工单。中途刷新页面，看看系统如何找回进度、避免重复派单。</p></div>
+<noscript>本实验需要启用 JavaScript。也可<a href="reports.html#recovery">阅读历史回放</a>。</noscript>
+<section id="lab" hidden aria-label="工单演练">
+<div class="bar">
+<label>故障场景<select id="scenario" aria-label="故障场景"><option value="lost">工单已建，回执丢失</option><option value="missing">请求未送达</option><option value="unknown">回查服务不可用</option></select></label>
+<button id="restart">重新演练</button>
+</div>
+<div class="grid">
+<div class="board">
+<div class="row"><strong>模拟维修工单</strong><code id="key"></code></div>
+<svg viewBox="0 0 440 123" aria-hidden="true" text-anchor="middle">
+<path d="M36 43H404" fill="none" stroke="#72968a" stroke-dasharray="4 5"/>
+<path id="progress" d="M36 43H404" fill="none" stroke="#ff743b" stroke-width="3" pathLength="3"/>
+<g transform="translate(36 43)"><g class="node"><circle r="19"/><text y="5">01</text></g><text y="52">登记请求</text></g>
+<g transform="translate(158 43)"><g class="node"><circle r="19"/><text y="5">02</text></g><text y="52">保存意图</text></g>
+<g transform="translate(280 43)"><g class="node"><circle r="19"/><text y="5">03</text></g><text y="52">核对结果</text></g>
+<g transform="translate(402 43)"><g class="node"><circle r="19"/><text y="5">04</text></g><text y="52">完成</text></g>
+</svg>
+<div class="stats">
+<p>提交次数<b id="submits"></b></p><p>写入请求<b id="writes"></b></p><p>已建工单<b id="count"></b></p>
+</div>
+<p id="save"></p>
+</div>
+<div class="control">
+<h2 id="title"></h2><p id="hint"></p>
+<div class="actions"><button id="advance"></button><button id="repeat">重复提交 3 次</button></div>
+<p id="message" role="status"></p>
+<ol id="events" aria-label="执行记录"></ol>
+</div></div>
+</section>
+<section class="explain"><h2>决定能否重试的三件事</h2>
+<div class="columns">
+<div><h3>01　请求有身份</h3><p>同一业务请求重复提交，沿用原编号，返回已有进度。新的维修需求必须使用新编号。</p></div>
+<div><h3>02　写入前留记录</h3><p>先记下要做的动作，再发起写入。重启后若只有意图、没有回执，就需要向接收方确认结果。</p></div>
+<div><h3>03　不确定时暂停</h3><p>查到工单就复用。只有接收方确认未执行且支持按键去重，才用原键补发。结果未知时转交人工核实。</p></div>
+</div>
+<details><summary>实验边界与工程验证</summary>
+<p>三个场景各保留最近一轮进度。数据仅保存在当前浏览器，清除网站数据会删除进度。演练不连接工单系统，也不会真实派单。刷新只恢复显示，继续执行需要点击按钮。</p>
+<p>本页用本地记录模拟请求方与接收方。Kova 的 http_effect 支持按配置回查，普通 HTTP 调用重试可能重复产生业务结果。接收方的去重期限、回查一致性与人工核实流程都需要单独验收。</p>
+<p>2026 年 12 月 26 日，本地 Kova 开发工作副本的三组恢复测试通过 41 项，其中操作幂等键 9 项、外部操作回查 20 项、审批策略 12 项。测试使用模拟服务，未接入生产系统。</p>
+</details></section>
+</main>
+<footer class="wrap"><a href="reports.html#recovery">查看 Lumen 恢复记录 →</a><a href="https://docs.ailurus.top/kova/concepts">Kova 执行机制 ↗</a><a href="index.html#plan">准备验收清单 →</a></footer>
+<script>
+const el=id=>document.getElementById(id)
+const scenario=el('scenario')
+const states={
+  ready:[0,'准备提交','提交后，系统先记下请求编号和建单意图，再尝试写入。','提交并模拟中断'],
+  interrupted:[2,'回执缺失，任务中断','试试刷新或重复提交，再向接收方核实建单结果。','恢复并回查'],
+  manual:[2,'无法回查，暂停派单','自动重试已暂停。模拟人工查阅派单台账，确认原工单已经存在。','人工核实已建单'],
+  retry:[2,'已确认未送达','接收方没有这张工单。现在可以沿用原操作编号补发，避免新建第二个任务。','用原编号补发'],
+  done:[3,'已完成，只建了一张工单','重复提交会返回同一份结果。可以切换故障场景，比较写入次数。','导出演练记录 ↓']
+}
+function fresh(){
+  return {key:'REQ-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8,'0'),
+    phase:'ready',submits:0,writes:0,ticket:null,events:[]}
+}
+// The receiver accepts a single business key per exercise.
+function dispatch(run,delivered){
+  run.writes++
+  if(delivered && !run.ticket) run.ticket='WO-'+run.key.slice(4)
+}
+function apply(run,mode,command){
+  if(command==='repeat' && run.phase!=='ready'){
+    run.submits+=3
+    return
+  }
+  if(command!=='advance') return
+  switch(run.phase){
+    case 'ready':
+      run.submits++
+      run.events.push('登记请求，保存建单意图。')
+      dispatch(run,mode!=='missing')
+      run.events.push('已尝试发送，未收到回执。')
+      run.phase='interrupted'
+      break
+    case 'interrupted':
+      if(mode==='unknown'){
+        run.events.push('回查不可用，等待人工核实。')
+        run.phase='manual'
+      }else if(run.ticket){
+        run.events.push('回查找到原工单，跳过写入。')
+        run.phase='done'
+      }else{
+        run.events.push('回查确认未送达，等待补发。')
+        run.phase='retry'
+      }
+      break
+    case 'retry':
+      dispatch(run,true)
+      run.events.push('沿用原编号补发，接收方已建单。')
+      run.phase='done'
+      break
+    case 'manual':
+      if(run.ticket){
+        run.events.push('人工确认已建单，未再次发送。')
+        run.phase='done'
+      }
+      break
+  }
+}
+let db,current,busy=false
+const memory=new Map()
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open('ailurus-recovery-lab',1)
+    request.onupgradeneeded=()=>request.result.createObjectStore('scenarios')
+    request.onsuccess=()=>resolve(request.result)
+    request.onerror=request.onblocked=()=>reject()
+  })
+}
+// Serialize changes across tabs. A stale action cannot advance a newer stage.
+function change(mode,command){
+  const transform=stored=>{
+    const run=stored||fresh()
+    if(command==='read') return run
+    if(!current || current.key!==run.key || current.phase!==run.phase) return run
+    if(command==='reset') return fresh()
+    apply(run,mode,command)
+    return run
+  }
+  if(!db){
+    const run=transform(memory.get(mode))
+    memory.set(mode,run)
+    return run
+  }
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('scenarios','readwrite')
+    const store=tx.objectStore('scenarios')
+    const request=store.get(mode)
+    let run
+    request.onsuccess=()=>{
+      run=transform(request.result)
+      if(command!=='read'||!request.result) store.put(run,mode)
+    }
+    tx.oncomplete=()=>resolve(run)
+    tx.onabort=()=>reject()
+  })
+}
+function render(run,mode,command){
+  const [step,title,hint,action]=states[run.phase]
+  el('key').textContent=run.key
+  el('title').textContent=title
+  el('hint').textContent=hint
+  el('advance').textContent=action
+  el('repeat').hidden=run.phase==='ready'
+  el('submits').textContent=run.submits
+  el('writes').textContent=run.writes
+  el('count').textContent=['interrupted','manual'].includes(run.phase)?'待核实':Number(!!run.ticket)
+  el('count').style.fontSize=el('count').textContent==='待核实'?'21px':''
+  el('save').textContent=db?'仅存于此浏览器 · 刷新可恢复':'本地存储不可用 · 刷新将重置演练'
+  document.querySelectorAll('.node').forEach((node,i)=>node.classList.toggle('on',i<step || step===3 || (i===2 && ['manual','retry'].includes(run.phase))))
+  el('progress').setAttribute('stroke-dasharray',Math.max(0,step===3?3:['manual','retry'].includes(run.phase)?2:step-1)+' 3')
+  const lines=run.events.slice()
+  if(run.phase==='done') lines.push('归档工单 '+run.ticket)
+  el('events').replaceChildren(...lines.map(text=>{
+    const li=document.createElement('li')
+    li.textContent=text
+    return li
+  }))
+  el('message').textContent=command==='repeat' && current && current.submits+3===run.submits
+    ?'已复用原请求，写入次数不变。':command==='reset'?'已生成新的演练编号。':''
+}
+function download(){
+  if(busy)return
+  const data={version:1,simulation:true,scenario:scenario.value,...current}
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+  const link=document.createElement('a')
+  link.href=url
+  link.download=current.key+'.json'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+async function update(command){
+  if(busy)return
+  busy=true
+  scenario.disabled=true
+  const mode=scenario.value
+  try{
+    const result=await change(mode,command)
+    render(result,mode,command)
+    current=result
+  }catch{
+    el('message').textContent='进度未能保存。请刷新后核对，或切换浏览器。'
+  }finally{
+    busy=false
+    scenario.disabled=false
+    if(scenario.value!==mode) update('read')
+  }
+}
+function selectScenario(){
+  scenario.value=[...scenario.options].find(o=>'#'+o.value===location.hash)?.value || 'lost'
+}
+scenario.onchange=()=>{
+  history.replaceState(null,'','#'+scenario.value)
+  update('read')
+}
+window.addEventListener('hashchange',()=>{selectScenario();update('read')})
+el('advance').onclick=()=>current?.phase==='done'?download():update('advance')
+el('repeat').onclick=()=>update('repeat')
+el('restart').onclick=()=>update('reset')
+async function start(){
+  try{db=await openDB()}catch{db=null}
+  selectScenario()
+  await update('read')
+  el('lab').hidden=false
+  window.addEventListener('focus',()=>{if(db)update('read')})
+  window.addEventListener('pageshow',event=>{if(event.persisted)update('read')})
+}
+start()
+</script>
+</body>
+</html>

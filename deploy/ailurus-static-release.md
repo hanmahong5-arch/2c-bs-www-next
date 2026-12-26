@@ -1,5 +1,9 @@
 # 公司官网静态发布记录
 
+2026-12-26 发布中断恢复实验室 durable.html。首页 SHA-256 为 `4855001b0bddb94f0e2924bade398d61cbab3dbcfb255feb6c4fef679cb973b8`。恢复旧版时从 `/var/www/ailurus-release-4855001b/previous/` 分别恢复 index.html、library.html、reports.html，保留新页面供已分享链接使用。四份公网文件与本地一致，Chrome 公网三场景验证通过。
+
+浏览器模拟采用 IndexedDB，每种情景只保留一轮。无存储权限时使用页面内存。演练 JSON 版本 1。Kova 本地工作副本在 kova-build 的 Linux 环境运行 `cargo test --locked --offline -p kova --no-default-features --features pure-rust,workflow,workflow-http --test idempotency_key_crash_replay --test effect_readback_crash_replay --test approval_policy_crash_replay -- --test-threads=1`，分别通过 9、20、12 项。测试覆盖模拟服务，不代表生产系统的端到端保证。
+
 2026-12-26 发布技术资料库与离线回放。首页 SHA-256 为 `f931e9af15a9a4b3f514a32d0f72a1a31acc3d19b78e61d6a636b026be9a2f22`。回滚首页使用 `/var/www/ailurus-release-f931e9af/previous.html`，保留 library.html 和 reports.html。三个文件均已核对公网字节。Chrome 直接下载回放页并在断网后切换工单成功。
 
 资料库人工选取 30 篇公开文档、6 组回放或摘要和 7 项工具。回放只使用以下本地快照的步骤耗时、状态与统计量，更新时复核数据及说明，禁止直接发布日志和原始脚本。

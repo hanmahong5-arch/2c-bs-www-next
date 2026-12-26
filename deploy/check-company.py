@@ -1,6 +1,7 @@
 """Run against the static release without sending email or changing the clipboard."""
 
 import csv
+import json
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -75,6 +76,46 @@ def check_pilot(page):
     page.goto(home)
 
 
+def check_recovery(page):
+    home = page.url
+    page.locator('a[href="durable.html"]').click()
+    page.wait_for_url("**/durable.html")
+    page.locator("#lab").wait_for()
+    for mode, width in (("lost", 1440), ("missing", 390), ("unknown", 320)):
+        page.set_viewport_size({"width": width, "height": 850})
+        page.select_option("#scenario", mode)
+        page.click("#restart")
+        page.click("#advance")
+        page.get_by_text("回执缺失，任务中断", exact=True).first.wait_for()
+        key = page.inner_text("#key")
+        page.reload()
+        page.locator("#lab").wait_for()
+        assert page.locator("#scenario").input_value() == mode
+        page.wait_for_function("k=>document.querySelector('#key').textContent===k", arg=key)
+        assert page.inner_text("#writes") == "1"
+        assert page.inner_text("#count") == "待核实"
+        assert page.evaluate("document.documentElement.scrollWidth") == width
+        page.click("#repeat")
+        page.wait_for_function("document.querySelector('#submits').textContent==='4'")
+        page.click("#advance")
+        if mode != "lost":
+            page.locator("#title").get_by_text("已确认未送达" if mode == "missing" else "无法回查，暂停派单").wait_for()
+            assert page.inner_text("#writes") == "1"
+            page.click("#advance")
+        page.locator("#advance").get_by_text("导出演练记录").wait_for()
+        page.click("#repeat")
+        page.wait_for_function("document.querySelector('#submits').textContent==='7'")
+        assert page.inner_text("#count") == "1"
+        with page.expect_download() as export:
+            page.click("#advance")
+        record = json.loads(export.value.path().read_text(encoding="utf8"))
+        assert record["writes"] == (2 if mode == "missing" else 1)
+        assert record["key"] == key and record["ticket"] == "WO-" + key[4:]
+        assert record["simulation"] and record["phase"] == "done"
+    page.set_viewport_size({"width": 1280, "height": 900})
+    page.goto(home)
+
+
 def check_library(page):
     home = page.url
     page.locator('.links > a[href="library.html"]').click()
@@ -84,7 +125,7 @@ def check_library(page):
     assert page.locator("#list a:visible").count() == 1
     page.get_by_role("button", name="回放").click()
     page.locator("#reset").click()
-    assert page.locator("#list a:visible").count() == 43
+    assert page.locator("#list a:visible").count() == 44
     page.locator(".feature").click()
     page.wait_for_url("**/reports.html#recovery")
     assert page.locator("#recovery li:visible").count() == 12
@@ -250,6 +291,7 @@ with sync_playwright() as playwright:
     assert page.locator(".lineup a").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))"
     ) == ["products.html", "switch.html", "forge.html"]
+    check_recovery(page)
     check_library(page)
     check_flow(page)
     check_pilot(page)
