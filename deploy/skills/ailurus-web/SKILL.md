@@ -23,6 +23,8 @@ description: 设计和验证硅知睿公司官网 ailurus.top 的中文页面、
 
 **转给同事**　想象收件人只看得到一张缩略图和标题。说明点开后能核对的一个具体结果。用新窗口打开分享链接，确认所选步骤与原图一致，历史导航可用。链接只携带公开页面和固定步骤编号，不能带入查询参数、表单、试算或账户数据。测试剪贴板不可用和迟到的写入结果。
 
+**传输与等待**　从首次打开的访客视角，分开测量收到页面、读到正文和使用主功能的时间。只比较相同页面、视口、缓存条件和完成标志。逐项检查脚本、模型、样式、图片的实际传输字节与解压后内容。流量节省与等待时间分别报告，说明样本数和测试环境。
+
 ## 项目约定
 
 - 确认独立 Git 仓库。公司站为 deploy/company 下的静态文件。检查本地改动与现网是否一致，尤其留意 products.html、guides.html 和下载页。只处理受托修改的文件。
@@ -34,4 +36,5 @@ description: 设计和验证硅知睿公司官网 ailurus.top 的中文页面、
 - 产品图解应从可公开的界面截图。先清除账户、密钥、业务数据和个人信息。更换图解时更新图片实际尺寸、替代文本、放大后的定位与图册顺序，用触摸、键盘、整图和原尺寸分别检查。
 - 对外分享范围在 deploy/build-previews.py 的 CARDS 中显式维护。调整标题或摘要后运行 python deploy/build-previews.py。更换插画、图示或封面文案后加 --render，用本机 Chrome 和中文字体生成缺少的封面。按 380 像素宽复核断句与图文留白。先发布新版图片并保留旧地址供分享缓存使用。
 - 运行 python deploy/build-previews.py --check 和 python deploy/check-sharing.py。后者可追加 https://www.ailurus.top 复核公网静态标签、站点地图、图片解码及步骤链接。核对 [Open Graph 属性](https://ogp.me/) 与 [站点地图中的规范网址](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)。第三方客户端是否展示预览需要在对应客户端验证。
+- 改动资源名称或传输规则时先运行 python deploy/test-transfer.py。发布后运行 python deploy/check-transfer.py 核对公网压缩版和原始文件。加 --legacy 可在独立访客窗口复核 New API 的公开脚本和样式。只对明确的公共资源应用压缩规则。发布前后检查页面、名片、工作簿及可交互的三维模型。
 - 交付时说明用户现在能做什么、实际验证过程和剩余限制。用同一指标比较前后效果。没有观察数据时明确说明。

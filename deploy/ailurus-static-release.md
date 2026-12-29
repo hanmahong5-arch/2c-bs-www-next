@@ -1,5 +1,12 @@
 # 公司官网静态发布记录
 
+2026-12-29 19:39 UTC 优化官网与旧版 New API 的公开静态资源传输。首页内容沿用 `42223831`。官网的 5 个脚本、样式和三维模型从 2,122,431 字节降至 1,335,293 字节。旧入口此次首屏使用的 14 个带版本号的脚本和样式从 7,543,735 字节降至 2,212,396 字节。数据仅计响应正文。
+
+- [官网规则](nginx/ailurus-static-gzip.conf) 位于 `ailurus` 的 HTTPS 服务内、默认静态资源位置之前。[旧入口规则](nginx/ailurus-newapi-gzip.conf) 位于 `ailurus-products-ssl` 的 `location /` 末尾，只对 `newapi.ailurus.top` 对应版本路径开启压缩。保留上游内容替换。合并时检查同名规则，避免重复添加。应用 [Nginx gzip 模块](https://nginx.org/en/docs/http/ngx_http_gzip_module.html) 后先检查配置，再平滑重载。
+- 先在仅本机可访问的临时实例比对新旧配置，再在线上复核 27 个公开地址的原始响应和解压结果。`python deploy/test-transfer.py` 检查路径和域名条件，`python deploy/check-transfer.py --legacy` 复核公网字节和访客页。另复测三维图解、分享及产品操作流程。
+- 以 390 × 844 像素 Chromium 新访客窗口打开旧入口，从访问开始到正文可见文字超过 50 个字符。上线前两次为 23.70 秒、34.67 秒，上线后为 20.73 秒、17.91 秒。每组仅两个样本，网络和上游响应都影响等待时间，仍需关注首次加载。
+- 旧配置与候选版本保存在 `/var/backups/ailurus-transfer-32007565-deac127b/`。回滚前分别在其 `previous/` 和 `/etc/nginx/sites-available/` 下核对 `previous.sha256` 与 `candidate.sha256`。只在版本一致时原子恢复 `ailurus` 和 `ailurus-products-ssl`。执行 `nginx -t`，通过后执行 `systemctl reload nginx`，再检查首页、图解与旧版控制台。
+
 2026-12-29 19:25 UTC 发布 18 页链接预览、站点地图及 Switch、Forge、Kova、Memorus、Lux 的步骤分享。首页 SHA-256 为 `4222383182f60589c40af45aac7a752fbb005d95b927f3dca2dbbaf9dba2b7ef`。在 `deploy/company/` 目录中运行 `sha256sum -c ../releases/2026-12-29-42223831.sha256` 可复核 [40 个文件](releases/2026-12-29-42223831.sha256)。
 
 - 公开页面在 `deploy/build-previews.py` 的 `CARDS` 中维护。修改插图、模板或封面文案后使用 `--render` 生成新版本，再执行 `python deploy/build-previews.py --check`。纯静态页面在不执行脚本时也能读取规范地址与预览。Founder 未列入站点地图。

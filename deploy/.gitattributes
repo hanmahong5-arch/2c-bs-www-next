@@ -1,2 +1,12 @@
 # vCard files are downloaded verbatim. Preserve their CRLF record separators.
 company/*.vcf -text whitespace=cr-at-eol
+
+# Keep public bytes, cover inputs and release receipts stable on Windows.
+company/*.html text eol=lf
+company/*.js text eol=lf
+company/*.css text eol=lf
+company/*.xml text eol=lf
+company/*.txt text eol=lf
+preview-card.html text eol=lf
+nginx/*.conf text eol=lf
+releases/*.sha256 text eol=lf
