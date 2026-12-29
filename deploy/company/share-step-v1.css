@@ -1,0 +1,61 @@
+.step-intro { display: none; }
+
+@media (max-width: 860px) {
+  .step-intro:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding-bottom: 9px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #608376;
+    color: var(--paper);
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .step-intro span { color: var(--mist); font-size: 13px; font-weight: 500; }
+  .step-intro:focus-visible { outline-color: var(--signal); }
+}
+
+.step-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 10px;
+  color: var(--mist);
+  font-size: 13px;
+}
+
+.step-share button {
+  min-height: 44px;
+  padding: 5px 9px;
+  border: 1px solid #739286;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+
+.step-share button:hover {
+  background: #2d5548;
+}
+
+.step-share :is(button, textarea):focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.step-share textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid #739286;
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--pine);
+  font: inherit;
+  resize: vertical;
+}

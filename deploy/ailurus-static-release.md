@@ -1,5 +1,11 @@
 # 公司官网静态发布记录
 
+2026-12-29 19:25 UTC 发布 18 页链接预览、站点地图及 Switch、Forge、Kova、Memorus、Lux 的步骤分享。首页 SHA-256 为 `4222383182f60589c40af45aac7a752fbb005d95b927f3dca2dbbaf9dba2b7ef`。在 `deploy/company/` 目录中运行 `sha256sum -c ../releases/2026-12-29-42223831.sha256` 可复核 [40 个文件](releases/2026-12-29-42223831.sha256)。
+
+- 公开页面在 `deploy/build-previews.py` 的 `CARDS` 中维护。修改插图、模板或封面文案后使用 `--render` 生成新版本，再执行 `python deploy/build-previews.py --check`。纯静态页面在不执行脚本时也能读取规范地址与预览。Founder 未列入站点地图。
+- 公网两个 HTTPS 域名的 86 个响应与发布清单一致。`python deploy/check-sharing.py https://www.ailurus.top` 核对图片尺寸和 60 组步骤链接。剪贴板由测试页模拟，预览样式以分享客户端为准。另复测 `check-journeys.py` 与 `check-atlas.py`，官网引用的 32 个文档地址均能打开对应标题。
+- 回滚前核对 `/var/www/ailurus-release-42223831/previous/` 下的 `../previous.sha256` 与 `/var/www/ailurus/` 下的 `/var/www/ailurus-release-42223831/candidate.sha256`。确认线上仍是本版后逐个原子恢复 18 个旧页面，先恢复子页再恢复首页。将本次新增的 `sitemap.xml` 和 `robots.txt` 移回发布备份目录。保留分享脚本、样式和预览图供缓存页面使用。
+
 2026-12-29 19:06 UTC 发布产品目录和五个交互示例，更新九个下载文件的入口与本机校验，增加模型月费试算、图解和公司名片。首页 SHA-256 为 `470c95a20752065c75ebf2ccd6e63820f2e062c048370d1cd814676ac6c01d14`。
 
 - 发布包的 17 个文件见 [SHA-256 清单](releases/2026-12-29-470c95a2.sha256)。在本次发布提交的 `deploy/company/` 目录下执行 `sha256sum -c ../releases/2026-12-29-470c95a2.sha256` 可复核发布内容。资源先上线，首页最后切换。

@@ -21,6 +21,8 @@ description: 设计和验证硅知睿公司官网 ailurus.top 的中文页面、
 
 **下载与使用**　从一位只知道操作系统的访客出发，检查能否选对[文件]。核对发布方、版本、架构、字节数和摘要。用真实发布文件以及截断、同长度但内容不同的样本检查结果，确认选取文件期间没有网络请求。验证只涉及字节一致性，避免将结果写成运行测试或安全背书。
 
+**转给同事**　想象收件人只看得到一张缩略图和标题。说明点开后能核对的一个具体结果。用新窗口打开分享链接，确认所选步骤与原图一致，历史导航可用。链接只携带公开页面和固定步骤编号，不能带入查询参数、表单、试算或账户数据。测试剪贴板不可用和迟到的写入结果。
+
 ## 项目约定
 
 - 确认独立 Git 仓库。公司站为 deploy/company 下的静态文件。检查本地改动与现网是否一致，尤其留意 products.html、guides.html 和下载页。只处理受托修改的文件。
@@ -30,4 +32,6 @@ description: 设计和验证硅知睿公司官网 ailurus.top 的中文页面、
 - 检查站点用 python deploy/check-company.py。涉及三维场景再运行 python deploy/check-atlas.py。用户授权投产时核对旧版摘要，备份，先放资源再切换入口，检查公网 HTTPS 字节与实际交互，记录回滚位置。没有发布授权时保留本地结果。
 - 用 python deploy/check-journeys.py 覆盖产品、估算、下载与咨询流程。发布后可在命令末尾加 https://www.ailurus.top 复测。涉及安装包时运行 python deploy/test-packages.py 和 python deploy/check-packages.py。后者会读取全部公开文件，不执行安装包。--metadata-only 只比对清单，--product lumen、--product lutu 或 --product lurus-switch 可分开核对文件内容。
 - 产品图解应从可公开的界面截图。先清除账户、密钥、业务数据和个人信息。更换图解时更新图片实际尺寸、替代文本、放大后的定位与图册顺序，用触摸、键盘、整图和原尺寸分别检查。
+- 对外分享范围在 deploy/build-previews.py 的 CARDS 中显式维护。调整标题或摘要后运行 python deploy/build-previews.py。更换插画、图示或封面文案后加 --render，用本机 Chrome 和中文字体生成缺少的封面。按 380 像素宽复核断句与图文留白。先发布新版图片并保留旧地址供分享缓存使用。
+- 运行 python deploy/build-previews.py --check 和 python deploy/check-sharing.py。后者可追加 https://www.ailurus.top 复核公网静态标签、站点地图、图片解码及步骤链接。核对 [Open Graph 属性](https://ogp.me/) 与 [站点地图中的规范网址](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)。第三方客户端是否展示预览需要在对应客户端验证。
 - 交付时说明用户现在能做什么、实际验证过程和剩余限制。用同一指标比较前后效果。没有观察数据时明确说明。

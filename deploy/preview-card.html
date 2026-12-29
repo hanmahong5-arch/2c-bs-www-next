@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>官网分享图排版</title>
+<link rel="stylesheet" href="company/product-v1.css">
+<style>
+/* This offline artwork is rendered by build-previews.py. It isn't a public page. */
+body{width:1200px;height:630px;position:relative;isolation:isolate;overflow:hidden;font-family:"Microsoft YaHei","Noto Sans SC","PingFang SC",sans-serif;background:#f8f6ef}
+.mark,.caption,.identity{display:flex;align-items:center}
+.identity{position:absolute;top:42px;left:58px;right:66px;justify-content:space-between}
+.mark{gap:13px;font-weight:700;letter-spacing:-.025em;font-size:29px}
+.mark img{mix-blend-mode:multiply}
+.site{font:500 24px/1.2 Arial,sans-serif;letter-spacing:.025em}
+.copy{position:absolute;left:66px;top:137px;bottom:107px;display:grid;align-content:center}
+.category{font-size:23px;letter-spacing:.06em;font-weight:600;color:var(--muted)}
+.category:before{content:"";display:inline-block;width:13px;height:13px;background:#ef4612;vertical-align:3px;margin-right:15px}
+h1{font-size:75px;font-weight:700;line-height:1.24;letter-spacing:-.05em;margin:22px 0 0;white-space:pre}
+h1:after{content:"";width:.18em;height:.18em;display:inline-block;border:.071em solid #ef4612;border-radius:50%;box-sizing:content-box;margin-left:.05em;vertical-align:.018em}
+h1.question:after{content:"?";font-family:Arial,sans-serif;color:#e9430e;border:none;width:auto;height:auto}
+.caption{position:absolute;left:66px;right:66px;bottom:45px;border-top:2px solid #1a1915;padding-top:18px;justify-content:space-between;font-size:25px;font-weight:500;line-height:1.4}
+.caption svg{width:71px}
+#art{position:absolute;right:29px;top:99px;width:585px;height:408px;display:grid;place-items:center;z-index:-1}
+#art img{display:block;width:100%}
+.panda #art{background:#f8f6ef}
+.panda #art img{mix-blend-mode:multiply}
+.panda h1{font-size:69px}
+.screen #art{right:66px;top:125px;width:524px;height:372px;overflow:hidden;border-radius:18px;padding:25px;background:#14352d}
+.screen #art img{max-height:322px;object-fit:contain}
+.package #art svg{display:block;width:94%}
+.ridge{background:linear-gradient(105deg,#faf8f1 12%,#faf8f1f5 37%,#faf8f155 80%),url(company/ridge-01.jpg) center 35%/cover}
+.ridge .site{background:#faf8f1cf;padding:4px 10px}
+.ridge .caption{border:0;font-weight:600}
+.ridge .caption svg{display:none}
+.board #art{right:66px;width:518px;background:var(--pine);height:337px;top:146px;border-radius:22px;padding-inline:24px}
+.board .diagram{width:100%;margin:0}
+.board .diagram .signal{animation:none}
+.board h1{font-size:73px;letter-spacing:-.045em}
+.model #art{overflow:hidden;right:60px;top:123px;width:500px;height:374px;border-radius:20px;background:var(--pine)}
+.model #art img{height:100%;object-fit:cover}
+</style>
+</head>
+<body>
+<div class="identity">
+  <div class="mark"><img src="company/house-01.png" width="54" height="54" alt="">硅知睿智能科技</div>
+  <span class="site">www.ailurus.top</span>
+</div>
+<div class="copy"><div class="category"></div><h1></h1></div>
+<div id="art"></div>
+<template id="package">
+  <svg viewBox="0 0 560 410" fill="none" stroke="#191914" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <pattern id="edge" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path stroke-width="2" d="M0 0V8"/></pattern>
+      <g id="base">
+        <path d="M61 208 278 126 492 208V235L278 320 61 235Z" fill="#f8f6ef"/>
+        <path d="M61 208 278 292V320L61 235Z" fill="url(#edge)"/>
+        <path d="M278 292 492 208M307 294l37-15"/>
+        <path d="m448 239 13-5" stroke="#f04412" stroke-width="8"/>
+      </g>
+    </defs>
+    <circle cx="274" cy="175" r="147" fill="#f34510" stroke="none"/>
+    <use href="#base" y="62"/><use href="#base"/>
+    <path fill="#f8f6ef" d="M61 146 278 64 492 146V206L278 290 61 206Z"/>
+    <path fill="url(#edge)" d="M61 146 278 230V290L61 206Z"/>
+    <path d="M278 230 492 146M181 149l94-34 97 34-97 38Z" fill="#191914"/>
+    <path d="M255 20h41v76h39l-60 62-60-62h40Z" fill="#f8f6ef" stroke-width="5"/>
+    <circle cx="431" cy="294" r="65" fill="#14352d" stroke="#f8f6ef" stroke-width="7"/>
+    <path d="m402 293 20 20 37-40" stroke="#b0e9b4" stroke-width="12"/>
+    <path d="M32 156v70m0 18v17m501-104v84" stroke-dasharray="1 9" stroke-width="3"/>
+    <g fill="#ef4612" stroke="none"><circle cx="32" cy="156" r="6"/><circle cx="533" cy="157" r="6"/></g>
+  </svg>
+</template>
+<div class="caption">
+  <span></span>
+  <svg viewBox="0 0 71 27" aria-hidden="true"><path d="M0 13.5h68M56 2l12 11.5L56 25" stroke="currentColor" stroke-width="2.7" fill="none"/></svg>
+</div>
+</body>
+</html>
