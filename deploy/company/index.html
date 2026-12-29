@@ -1427,7 +1427,11 @@ renderPlan();
   }
   if(/Mac|iPhone|iPad/.test(navigator.platform)) open.querySelector('kbd').textContent='⌘ K'
   open.hidden=false
-  open.onclick=launch
+  open.onclick=()=>{
+    // WebKit does not focus a tapped button. Let the dialog restore it on close.
+    open.focus({preventScroll:true})
+    launch()
+  }
   input.oninput=search
   byId('find-suggest').onclick=e=>{
     if(e.target.tagName!=='BUTTON')return

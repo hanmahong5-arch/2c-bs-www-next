@@ -1,7 +1,11 @@
 """Browser regressions for task search on the home page and public guides."""
 
+import argparse
+from contextlib import contextmanager
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import sys
+from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 SITE = Path(__file__).resolve().with_name("company")
@@ -9,6 +13,33 @@ PAGES = ("index", "products", "downloads", "guides", "switch", "forge", "kova", 
          "lux", "library", "atlas", "cost", "practice", "durable", "about", "privacy", "terms")
 SPLIT = {"cost", "durable", "practice"}
 WIDTHS = (320, 390, 901, 1440)
+
+
+class LocalPage(SimpleHTTPRequestHandler):
+    def log_request(self, code="-", size="-"):
+        if str(code).startswith(("4", "5")):
+            self.server.missing.add((self.path, int(code)))
+
+
+@contextmanager
+def site_root(remote):
+    if remote:
+        if not remote.startswith("https://"):
+            raise SystemExit("Provide an HTTPS root, or omit the URL to test the local site")
+        yield remote.rstrip("/") + "/"
+        return
+    # The interactive atlas fetches a model, which requires an HTTP origin in WebKit.
+    handler = partial(LocalPage, directory=str(SITE))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        server.missing = set()
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/"
+        finally:
+            server.shutdown()
+            worker.join()
+        assert not server.missing, server.missing
 
 
 def focused(control):
@@ -110,6 +141,7 @@ def check_work(page, base):
             link.click()
         tab = next_tab.value
         tab.wait_for_url("**/guides.html#switch")
+        tab.wait_for_load_state()
         assert tab.evaluate("window.opener===null")
         assert "?" not in tab.url
         tab.close()
@@ -132,13 +164,16 @@ def check_work(page, base):
 
 
 if __name__ == "__main__":
-    base = (sys.argv[1] if len(sys.argv) > 1 else SITE.as_uri()).rstrip("/") + "/"
-    if not base.startswith(("file://", "https://")):
-        raise SystemExit("Use local files or a public HTTPS site root")
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(channel="chrome")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", nargs="?", help="Public HTTPS root. Defaults to a temporary loopback server.")
+    parser.add_argument("--engine", choices=("chrome", "firefox", "webkit"), default="chrome")
+    args = parser.parse_args()
+    with site_root(args.root) as base, sync_playwright() as pw:
+        browser = (pw.chromium.launch(channel="chrome") if args.engine == "chrome"
+                   else getattr(pw, args.engine).launch())
+        print("Engine", args.engine, browser.version, flush=True)
         page = browser.new_page(has_touch=True, reduced_motion="reduce")
-        page.set_default_timeout(12000)
+        page.set_default_timeout(30000)
         page.set_default_navigation_timeout(60000)
         errors = []
         page.on("pageerror", lambda err: errors.append(str(err)))

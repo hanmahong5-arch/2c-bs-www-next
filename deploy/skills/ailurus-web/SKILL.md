@@ -33,6 +33,7 @@ description: 设计和验证硅知睿公司官网 ailurus.top 的中文页面、
 - 沿用暖白纸色、深墨正文和朱橙强调。深绿可用于展示正在验证的对象。小熊猫与三层电路板对应来源、权限和恢复。首页保留轻量入口，3D 资源由 atlas.html 加载。
 - 给访客可识别的动词和结果。下载前说明平台和版本。将测试日期、数据范围和限制放在相关结论附近。验证入口指向实际可用内容。敏感输入和内部测试数据不进入公开页面。
 - 资料来自 library.html 的公开条目。任务别名在 deploy/build-finder.py 中维护。首页的搜索组件与各页推荐共用一份实现，子页容器在 deploy/finder-host.js。运行 python deploy/build-finder.py 生成索引、子页脚本和版本参数，再运行 python deploy/build-finder.py --check 与 python deploy/check-finder.py。避免手改 find-data 和 finder-v1.js。离线回放保留单文件。先发布搜索脚本，随后更新页面。上线后可用 python deploy/check-finder.py https://www.ailurus.top 复测。
+- 搜索回归默认使用 Chrome。安装相应 Playwright 引擎后，用 --engine webkit 和 --engine firefox 复测。分别检查直接点按与快捷键唤起，在关闭弹窗后核对焦点。点按测试不要预先聚焦按钮，以免掩盖触屏失焦。
 - 检查站点用 python deploy/check-company.py。涉及三维场景再运行 python deploy/check-atlas.py。用户授权投产时核对旧版摘要，备份，先放资源再切换入口，检查公网 HTTPS 字节与实际交互，记录回滚位置。没有发布授权时保留本地结果。
 - 用 python deploy/check-journeys.py 覆盖产品、估算、下载与咨询流程。发布后可在命令末尾加 https://www.ailurus.top 复测。涉及安装包时运行 python deploy/test-packages.py 和 python deploy/check-packages.py。后者会读取全部公开文件，不执行安装包。--metadata-only 只比对清单，--product lumen、--product lutu 或 --product lurus-switch 可分开核对文件内容。
 - 产品图解应从可公开的界面截图。先清除账户、密钥、业务数据和个人信息。更换图解时更新图片实际尺寸、替代文本、放大后的定位与图册顺序，用触摸、键盘、整图和原尺寸分别检查。

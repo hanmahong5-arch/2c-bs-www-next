@@ -1,5 +1,11 @@
 # 公司官网静态发布记录
 
+2026-12-29 20:08 UTC 修正 WebKit 点按搜索后关闭弹窗时的焦点返回。为默认请求 `favicon.ico` 的浏览器提供 16、32、48、64 像素的公司标识。首页 SHA-256 为 `3dd1a7030f12dda8f8f5ca5485a1ddf05acf24fe4c96775bbd00051adc4ec8f7`。在 `deploy/company/` 中执行 `sha256sum -c ../releases/2026-12-29-3dd1a703.sha256` 核对 [19 个文件](releases/2026-12-29-3dd1a703.sha256)。使用 `node deploy/build-favicon.mjs --check` 检查从现有标识生成的图标。
+
+- 在相同的触屏操作下，WebKit 修正前失焦，修正后回到搜索按钮。`python deploy/check-finder.py` 默认启动临时本地网页服务。分别指定 `--engine chrome`、`--engine firefox`、`--engine webkit`，也可以追加 `https://www.ailurus.top`。本地和公网各验证 17 页、4 种宽度、3 种引擎，共 204 组导航操作。浏览器模拟未覆盖所有移动设备。
+- 两个域名 44 个 HTTPS 响应与最终发布内容一致。6 个静态资源从 2,145,586 字节降到 1,344,154 字节。候选包在页面默认状态及搜索弹窗打开时分别运行 38 次、34 次 axe-core 4.11.2 检查，所测规则通过。
+- 备份位于 `/var/www/ailurus-release-3dd1a703/`。在 `previous/` 核对 `../previous.sha256`，在站点根目录核对发布目录的 `candidate.sha256`。回滚时原子恢复旧脚本、16 个子页和首页，保留新增的默认图标。
+
 2026-12-29 20:01 UTC 将本地搜索扩展到 17 页，收录 80 个公开入口。首页 SHA-256 为 `a465de2feef7cd01181d29753aaa9d9211eb60d6a16850dc74f99d5de616e660`。在 `deploy/company/` 执行 `sha256sum -c ../releases/2026-12-29-a465de2f.sha256` 可核对 [18 个文件](releases/2026-12-29-a465de2f.sha256)。
 
 - 搜索词在当前页面处理。支持中文问句、分词和全角输入。试算、验收与中断演练默认在新标签页打开搜索结果。图册和进度导入框打开时保留现有对话框操作。单文件回放没有增加外部依赖。
