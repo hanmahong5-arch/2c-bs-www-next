@@ -132,6 +132,47 @@ def check_transfer(browser, url):
     target.close()
 
 
+def check_finder(page):
+    home = page.url
+    query = page.locator("#find-input")
+    dialog = page.locator("#finder")
+    entries = dialog.locator(".found")
+    for width in (1440, 1181, 981, 901, 390, 320):
+        page.set_viewport_size({"width": width, "height": 860})
+        page.locator("#find-open").click()
+        assert query.evaluate("el=>el===document.activeElement")
+        assert entries.count() == 6
+        assert dialog.evaluate("el=>el.scrollWidth===el.clientWidth")
+        for text, url in (("下载 Switch", "downloads.html#switch"), ("怎么计费", "products.html"),
+                          ("费用测算", "cost.html"), ("恢复演练", "durable.html"),
+                          ("Switch MCP", "https://docs.ailurus.top/switch/mcp-servers")):
+            query.fill(text)
+            assert entries.first.get_attribute("href") == url, text
+        query.fill("不存在的产品123")
+        assert entries.count() == 0
+        page.locator("#find-suggest button").first.click()
+        assert entries.count() > 0
+        query.press("Escape")
+        assert not dialog.is_visible()
+        assert page.locator("#find-open").evaluate("el=>el===document.activeElement")
+    page.keyboard.press("Control+k")
+    query.fill("下载Switch")
+    query.dispatch_event("keydown", {"key": "Enter", "isComposing": True})
+    assert dialog.is_visible()
+    query.press("ArrowDown")
+    assert entries.first.evaluate("el=>el===document.activeElement")
+    page.keyboard.press("Enter")
+    page.wait_for_url("**/downloads.html#switch")
+    page.goto(home)
+    page.locator("#find-open").tap()
+    query.fill("验收清单")
+    query.press("Enter")
+    page.wait_for_url("**/#plan" if home.endswith("/") else "**/index.html#plan")
+    assert not dialog.is_visible()
+    page.goto(home)
+    page.set_viewport_size({"width": 1280, "height": 900})
+
+
 def check_recovery(page):
     home = page.url
     page.locator('a[href="durable.html"]').click()
@@ -347,6 +388,7 @@ with sync_playwright() as playwright:
     assert page.locator(".lineup a").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))"
     ) == ["products.html", "switch.html", "forge.html"]
+    check_finder(page)
     check_transfer(browser, page.url.replace("index.html", "durable.html"))
     check_recovery(page)
     check_library(page)

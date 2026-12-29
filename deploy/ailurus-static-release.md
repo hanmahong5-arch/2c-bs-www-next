@@ -1,5 +1,7 @@
 # 公司官网静态发布记录
 
+2026-12-29 发布首页站内搜索，首页 SHA-256 为 `875197dd477678bb7bbc56e9d2a385e2510de0056134edc08407e1e9a8f2548a`。旧版位于 `/var/www/ailurus-release-875197dd/previous.html`。已核对两个 HTTPS 域名并运行公网搜索交互检查。更新产品或文档时运行 `python deploy/build-finder.py`，随后运行 `python deploy/build-finder.py --check` 和 `python deploy/check-company.py`。索引从资料库与手选页面生成，搜索词仅在页面中处理。设计与复核提示词见 deploy/skills/ailurus-web/SKILL.md。
+
 2026-12-29 发布知识库 3D 图解。首页 SHA-256 为 `add16502af553b30f35017e94c77317491e59a37c389e6bebd71e98b9fe0786d`，旧版位于 `/var/www/ailurus-release-add16502/previous.html`。回滚时恢复首页并保留图解页。已比对公网文件并执行 `python deploy/check-atlas.py https://www.ailurus.top`。本地另运行 `python deploy/check-company.py`。
 
 - [Mint Red Panda](https://mint.gg/free-3d-models/red-panda) 提供 CC0 GLB 和贴图。自定义骨骼权重依赖该模型的坐标，换模型时重新检查。Three.js MIT 许可保存在 three-license.txt。

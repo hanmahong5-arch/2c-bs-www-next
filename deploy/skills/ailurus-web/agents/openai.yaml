@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ailurus Web"
+  short_description: "Design and verify task flows for the Ailurus company site"
+  default_prompt: "Use $ailurus-web to improve one visitor task on the company website and verify the result."
