@@ -1,5 +1,11 @@
 # 公司官网静态发布记录
 
+2026-12-29 19:06 UTC 发布产品目录和五个交互示例，更新九个下载文件的入口与本机校验，增加模型月费试算、图解和公司名片。首页 SHA-256 为 `470c95a20752065c75ebf2ccd6e63820f2e062c048370d1cd814676ac6c01d14`。
+
+- 发布包的 17 个文件见 [SHA-256 清单](releases/2026-12-29-470c95a2.sha256)。在本次发布提交的 `deploy/company/` 目录下执行 `sha256sum -c ../releases/2026-12-29-470c95a2.sha256` 可复核发布内容。资源先上线，首页最后切换。
+- 回滚前，在 `/var/www/ailurus-release-470c95a2/previous/` 中运行 `sha256sum -c ../previous.sha256`，并在 `/var/www/ailurus/` 中运行 `sha256sum -c /var/www/ailurus-release-470c95a2/candidate.sha256`。确认线上仍是本版后，在同一文件系统逐个原子替换 14 个旧文件，最后恢复首页。保留 `product-v1.css`、`guide-rates.png` 和 `ailurus-contact.vcf` 供已打开的页面使用。
+- `www.ailurus.top` 和 `ailurus.top` 的 40 个 HTTPS 响应均与发布包一致。公网运行 `python deploy/check-journeys.py https://www.ailurus.top`。本地对 19 页各做手机与桌面两次自动无障碍检查，所测规则通过。九个下载文件均已核对字节数与 SHA-256，未执行安装。产品示例使用本地模拟数据。
+
 2026-12-29 发布首页站内搜索，首页 SHA-256 为 `875197dd477678bb7bbc56e9d2a385e2510de0056134edc08407e1e9a8f2548a`。旧版位于 `/var/www/ailurus-release-875197dd/previous.html`。已核对两个 HTTPS 域名并运行公网搜索交互检查。更新产品或文档时运行 `python deploy/build-finder.py`，随后运行 `python deploy/build-finder.py --check` 和 `python deploy/check-company.py`。索引从资料库与手选页面生成，搜索词仅在页面中处理。设计与复核提示词见 deploy/skills/ailurus-web/SKILL.md。
 
 2026-12-29 发布知识库 3D 图解。首页 SHA-256 为 `add16502af553b30f35017e94c77317491e59a37c389e6bebd71e98b9fe0786d`，旧版位于 `/var/www/ailurus-release-add16502/previous.html`。回滚时恢复首页并保留图解页。已比对公网文件并执行 `python deploy/check-atlas.py https://www.ailurus.top`。本地另运行 `python deploy/check-company.py`。

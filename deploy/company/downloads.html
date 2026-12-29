@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>产品与下载｜硅知睿智能科技</title>
-<meta name="description" content="下载 Windows 版 Lurus Switch、Android 版路途，查找 Lumen 开发工具。在线测算部署成本、生成验收清单、下载项目工作簿。">
+<meta name="description" content="下载 Windows 版 Lurus Switch、Android 版路途，选择适合 Windows、macOS 和 Linux 的 Lumen CLI，核对文件摘要。在线测算部署成本、生成验收清单、下载项目工作簿。">
 <link rel="icon" href="house-01.png">
 <style>
 *{box-sizing:border-box}
@@ -47,11 +47,63 @@ summary:after{content:"+";font:24px/1 sans-serif}
 [open] summary:after{content:"−"}
 details p{margin:16px 0}
 .extra{padding:12px 0;border-bottom:1px solid var(--line);gap:8px;color:var(--accent);flex-wrap:wrap}
+.next{display:flex;align-items:center;flex-wrap:wrap;column-gap:20px;font-size:14px;margin-top:10px}
+.next a{min-height:44px}
+.check{margin-top:24px;padding:clamp(22px,3.1vw,46px);background:#17362d;color:#fffdf7;border-radius:18px;
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,68px);align-items:center}
+.check[hidden],[hidden]{display:none}
+.check>div{min-width:0}
+.check h2{font-size:clamp(23px,2.15vw,30px);margin:10px 0}
+.check p{color:#d6e1d8;font-size:15px;max-width:31em}
+.check .eyebrow{color:#ffcd9d}.check .eyebrow:before{background:#ff9550}
+.check :focus-visible{outline-color:#ffca90}
+.check code{font:14px/1.6 ui-monospace,Consolas,monospace;display:block;overflow-wrap:anywhere;margin:8px 0}
+.pick{position:relative;display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 16px;
+  background:#fffdf7;color:var(--ink);font-weight:600;border-radius:8px;gap:10px}
+.pick:hover{background:#ffe6ca}.pick:focus-within{outline:3px solid #ffca90;outline-offset:4px}
+.pick input{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
+.pick input::file-selector-button{cursor:pointer}
+.check #result{margin-top:12px;font-size:14px;overflow-wrap:anywhere}
+.check #result[data-state=pass]{color:#b1f1bd}.check #result[data-state=fail]{color:#ffbc91}
+.check details{margin-top:10px;border-color:#526c62}
+.check summary{padding-top:12px}.check summary:hover{color:#ffca90}
+.check select{display:block;max-width:100%;width:100%;min-height:44px;margin-top:12px;font:inherit;padding:8px;
+  border:1px solid #bdcec0;background:#17362d;color:#fffdf7;border-radius:6px}
+.check button{border:none;background:none;color:#fffdf7;padding:8px 0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
 .tool{gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
 .tool strong{font-size:20px;display:block;margin-bottom:3px}
 .tool span{color:var(--muted);font-size:15px}
 .tool b{font-size:15px;flex-shrink:0}
-#lumen{margin-top:12px}
+.cli{margin-top:24px}
+.cli-intro{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.cli-intro .version{white-space:nowrap}
+.binaries{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.binaries a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:space-between;gap:6px 8px;padding:22px}
+.binaries a+a{border-left:1px solid var(--line)}
+.binaries a:hover{background:#f9f3e7}
+.binaries a:after{content:"↓";font-size:20px;grid-row:1;grid-column:2;color:var(--accent)}
+.binaries strong{font-size:17px;line-height:1.35}.binaries span{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.commands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.commands p{margin:5px 0}
+.cli code{overflow-wrap:anywhere;font:14px/1.8 ui-monospace,Consolas,monospace}
+.cli pre{padding:14px 18px;background:#edece2;border-radius:8px;white-space:pre-wrap}
+.cli summary{gap:16px}
+@media(max-width:1080px){
+ .binaries{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .binaries a:nth-child(odd){border-left:none}
+ .binaries a:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:880px){
+ .cli{margin-top:16px}.commands{grid-template-columns:1fr;gap:8px}
+ .binaries a{padding:18px 14px}.cli-intro .version{white-space:normal}
+}
+@media(max-width:540px){
+ .binaries{grid-template-columns:1fr}
+ .binaries a{grid-template-columns:1fr auto 20px;gap:10px;padding:13px 0}
+ .binaries a+a{border-top:1px solid var(--line);border-left:none}
+ .binaries strong{font-size:15px}.binaries span{grid-column:2;font-size:13px}
+ .binaries a:after{grid-column:3}.commands pre{padding:12px 10px}
+}
 #tools{padding:80px 0}
 #tools h2{margin:15px 0 26px}
 footer{border-top:1px solid var(--line);padding:30px 0 44px}
@@ -66,17 +118,18 @@ nav{height:62px}.brand{font-size:16px;gap:5px}.brand img{width:30px}
 .shortcuts{font-size:14px;gap:14px}article{padding:22px}
 .bar svg{width:48px;height:48px}.button{padding:13px 12px;font-size:15px}
 .tool{align-items:start;flex-direction:column;gap:10px}.tool b{color:var(--accent)}
-#tools{padding:54px 0}.products{gap:16px}
+#tools{padding:54px 0}.products{gap:16px}.next{column-gap:14px}
 }
+@media(max-width:880px){.check{grid-template-columns:1fr;margin-top:16px}}
 @media(max-width:360px){.shortcuts{font-size:13px;gap:10px}article{padding:16px}.button span{font-size:12px}}
 </style>
 </head>
 <body>
-<header><nav class="wrap" aria-label="主导航"><a class="brand" href="index.html"><img src="house-01.png" alt="">硅知睿智能科技</a><a href="index.html#contact">联系咨询 ↗</a></nav></header>
+<header><nav class="wrap" aria-label="主导航"><a class="brand" href="index.html"><img src="house-01.png" alt="">硅知睿智能科技</a><a href="products.html">产品与计费 →</a></nav></header>
 <main class="wrap">
 <div class="intro">
 <div><div class="eyebrow">应用与工具</div><h1>产品与下载</h1></div>
-<div class="shortcuts"><a href="guides.html">产品图解</a><a href="#switch">Windows</a><a href="#lutu">Android</a><a href="#lumen">开发者</a><a href="#tools">项目工具</a></div>
+<div class="shortcuts"><a href="#switch">Windows</a><a href="#lutu">Android</a><a href="#lumen">Lumen</a><a href="#verify" hidden>校验文件</a><a href="#tools">项目工具</a></div>
 </div>
 <div class="products">
 <article id="switch">
@@ -86,14 +139,14 @@ nav{height:62px}.brand{font-size:16px;gap:5px}.brand img{width:30px}
 </div>
 <h2>Lurus Switch</h2>
 <p>在一处管理 Claude Code、Codex 和 Gemini CLI 的配置。切换模型前保存快照，随时恢复原有设置。</p>
-<a class="button" href="https://releases.lurus.cn/lurus-switch/v1.0.0-beta.3/lurus-switch-amd64-installer.exe" data-bytes="40026260">下载安装版 <span>38.2 MiB　↓</span></a>
+<a class="button" href="https://releases.ailurus.top/lurus-switch/v1.0.0-beta.3/lurus-switch-amd64-installer.exe" data-bytes="40026260" data-sha256="9a7f99fd0ef4325a265a69690adcad9b4804bfc60fdcfba90b4fe920bfbe0b3f">下载安装版 <span>38.2 MiB　↓</span></a>
 <p class="version">v1.0.0-beta.3　·　EXE　·　2026.10.30</p>
-<a class="inline" style="display:inline-block;margin-top:10px" href="guides.html#switch">图解网络控制台 →</a>
+<div class="next"><a class="inline" href="switch.html#start">安装指南</a><a class="inline" href="guides.html#switch">界面图解</a><a class="inline" href="#verify" hidden>校验文件 ↓</a></div>
 <details><summary>便携版、安装与校验</summary>
-<a class="extra" href="https://releases.lurus.cn/lurus-switch/v1.0.0-beta.3/lurus-switch-windows-amd64.exe" data-bytes="70519296">下载便携版 <span>67.3 MiB　↓</span></a>
+<a class="extra" href="https://releases.ailurus.top/lurus-switch/v1.0.0-beta.3/lurus-switch-windows-amd64.exe" data-bytes="70519296" data-sha256="2419e27a54570d2e5539b3e88c5dfc4976e4353490adaa863a8f3a9d4b0b747a">下载便携版 <span>67.3 MiB　↓</span></a>
 <p>首次使用可选择安装版，按向导完成安装。希望直接运行时，选择便携版。两者均适用于 Windows x64。</p>
 <p>在文件属性中核对文件名，使用 SHA-256 对照发布清单中相应文件的摘要。若不一致，请勿运行。</p>
-<a class="inline" href="https://releases.lurus.cn/lurus-switch/manifest.json">查看官方发布清单 ↗</a>
+<a class="inline" href="https://releases.ailurus.top/lurus-switch/manifest.json">查看官方发布清单 ↗</a>
 </details>
 </article>
 <article id="lutu">
@@ -103,35 +156,203 @@ nav{height:62px}.brand{font-size:16px;gap:5px}.brand img{width:30px}
 </div>
 <h2>路途 Lutu</h2>
 <p>在手机上进行 AI 对话，比较不同模型的回答。此版本已停止主动维护，供已有用户按需下载。</p>
-<a class="button" href="https://releases.lurus.cn/lutu/v0.4.8/lutu-v0.4.8-arm64-v8a.apk" data-bytes="96690459">下载 ARM64 版 <span>92.2 MiB　↓</span></a>
+<a class="button" href="https://releases.ailurus.top/lutu/v0.4.8/lutu-v0.4.8-arm64-v8a.apk" data-bytes="96690459" data-sha256="6d5435510332a465ac430f7c8be71ffc543a3cf16ec5933fb08a7d85e31576fb">下载 ARM64 版 <span>92.2 MiB　↓</span></a>
 <p class="version">v0.4.8　·　APK　·　2026.11.14</p>
+<div class="next"><a class="inline" href="#verify" hidden>校验文件 ↓</a><a class="inline" href="guides.html">浏览网页版应用 →</a></div>
 <details><summary>其他架构、安装与校验</summary>
 <p>64 位 ARM 手机请选择上方的 arm64-v8a。仅支持 32 位 ARM 的设备选 armeabi-v7a，x86_64 设备或对应模拟器选 x86_64。</p>
-<a class="extra" href="https://releases.lurus.cn/lutu/v0.4.8/lutu-v0.4.8-armeabi-v7a.apk" data-bytes="83172249">armeabi-v7a <span>79.3 MiB　↓</span></a>
-<a class="extra" href="https://releases.lurus.cn/lutu/v0.4.8/lutu-v0.4.8-x86_64.apk" data-bytes="104538372">x86_64 <span>99.7 MiB　↓</span></a>
+<a class="extra" href="https://releases.ailurus.top/lutu/v0.4.8/lutu-v0.4.8-armeabi-v7a.apk" data-bytes="83172249" data-sha256="b20df51e9674f4edc14790ffd83a14c47df9a729e296a02cb7ba26d42a85da4c">armeabi-v7a <span>79.3 MiB　↓</span></a>
+<a class="extra" href="https://releases.ailurus.top/lutu/v0.4.8/lutu-v0.4.8-x86_64.apk" data-bytes="104538372" data-sha256="9894a2dd96e4297938279df62c9c3ff7ed2e7675feb5438fbbefcb557bec81d9">x86_64 <span>99.7 MiB　↓</span></a>
 <p>核对发布清单中的文件名和 SHA-256 后，在手机的下载目录打开 APK。若系统提示不兼容，请先确认设备架构。</p>
-<a class="inline" href="https://releases.lurus.cn/lutu/manifest.json">查看官方发布清单 ↗</a>
+<a class="inline" href="https://releases.ailurus.top/lutu/manifest.json">查看官方发布清单 ↗</a>
 </details>
 </article>
 </div>
-<a id="lumen" class="tool" href="https://github.com/hanmahong5-arch/lumen/releases/tag/lumen-cli-v0.3.2">
-<div><strong>Lumen CLI</strong><span>v0.3.2 · Windows、macOS 与 Linux · 在本地回放智能体的执行过程，定位失败步骤与调用成本。</span></div>
-<b>在 GitHub 选择系统版本 ↗</b></a>
+<article id="lumen" class="cli">
+  <div class="bar">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#17372f"/><g stroke="#fff9e8" stroke-width="3" stroke-linecap="round" fill="none"><path d="m13 20 10 10-10 10m18 0h17"/></g><circle cx="43" cy="21" r="6" fill="#ff9550"/></svg>
+    <small>开发工具 · 命令行</small>
+  </div>
+  <div class="cli-intro">
+    <div>
+      <h2>Lumen CLI</h2>
+      <p>在本地逐步回放智能体的执行记录，找到中断位置，查看每一步的用量。</p>
+    </div>
+    <p class="version">v0.3.2　·　2026.10.27　·　GitHub</p>
+  </div>
+  <div class="binaries" role="group" aria-label="按操作系统下载 Lumen">
+    <a href="https://github.com/hanmahong5-arch/lumen/releases/download/lumen-cli-v0.3.2/lumen-x86_64-pc-windows-msvc.exe" data-bytes="3851776" data-sha256="e9e437f4823bd4d907cb9c2b3d2d9229568bc440d966900ef1fb269b304195b9" aria-label="下载 Lumen Windows x64 版"><strong>Windows x64</strong><span>3.7 MiB</span></a>
+    <a href="https://github.com/hanmahong5-arch/lumen/releases/download/lumen-cli-v0.3.2/lumen-aarch64-apple-darwin" data-bytes="4256016" data-sha256="75c3dc2f43e80c2b7d522ebf8802f170c03f08272d5e989a7f5764722c087345" aria-label="下载 Lumen macOS · Apple 芯片 版"><strong>macOS · Apple 芯片</strong><span>4.1 MiB</span></a>
+    <a href="https://github.com/hanmahong5-arch/lumen/releases/download/lumen-cli-v0.3.2/lumen-x86_64-apple-darwin" data-bytes="4489328" data-sha256="25223b206785e1055bda9e960197efcbf3997bfaf6737da5afca09e88a23275d" aria-label="下载 Lumen macOS · Intel 版"><strong>macOS · Intel</strong><span>4.3 MiB</span></a>
+    <a href="https://github.com/hanmahong5-arch/lumen/releases/download/lumen-cli-v0.3.2/lumen-x86_64-unknown-linux-gnu" data-bytes="5017800" data-sha256="c6c1a4acbf7467aac486ce6830a9109903a6b2f05a2eb94bf91496475dd6bec3" aria-label="下载 Lumen Linux x64 版"><strong>Linux x64</strong><span>4.8 MiB</span></a>
+  </div>
+  <div class="next">
+    <a class="inline" href="#verify" hidden>校验文件 ↓</a>
+    <a class="inline" href="reports.html#recovery">预览恢复过程</a>
+    <a class="inline" href="https://github.com/hanmahong5-arch/lumen/releases/download/lumen-cli-v0.3.2/SHA256SUMS">发布摘要 ↗</a>
+    <a class="inline" href="https://github.com/hanmahong5-arch/lumen/releases/tag/lumen-cli-v0.3.2">GitHub 发布页 ↗</a>
+  </div>
+  <details id="lumen-start">
+    <summary>选择版本并运行离线示例</summary>
+    <p>Mac 请先在「关于本机」中看芯片或处理器。M 系列选 Apple 芯片版，Intel 处理器选 Intel 版。Linux 版适用于 x86_64 GNU 环境。</p>
+    <p>下载后，先核对文件摘要。将文件放在单独的空目录里，按下方说明重命名，再从这个目录打开终端。</p>
+    <div class="commands">
+      <div><strong>Windows · PowerShell</strong>
+        <p>把文件名改为 <code>lumen.exe</code>，只保留一个 .exe 后缀。</p>
+        <pre><code>.\lumen.exe --version
+.\lumen.exe demo --sample</code></pre>
+      </div>
+      <div><strong>macOS 或 Linux · 终端</strong>
+        <p>将文件重命名为 <code>lumen</code>，再为当前用户添加执行权限。</p>
+        <pre><code>chmod u+x ./lumen
+./lumen --version
+./lumen demo --sample</code></pre>
+      </div>
+    </div>
+    <p>确认版本为 0.3.2。<code>demo --sample</code> 使用内置样本，生成可离线浏览的 <code>lumen-demo-lifecycle.html</code>。在报告里找到中断的步骤，再看任务是从哪里继续的。</p>
+    <a class="inline" href="https://docs.ailurus.top/lumen/cli">查阅命令手册 ↗</a>
+  </details>
+</article>
+<section id="verify" aria-label="下载文件校验">
+<noscript>
+  <div class="check">
+    <h2>手动核对 SHA-256</h2>
+    <p>请用本机的文件校验工具计算摘要。Switch 和路途的发布清单在上方的「安装与校验」里。Lumen 请查看「发布摘要」。核对相同版本和架构的文件，若摘要不同，请勿运行。</p>
+  </div>
+</noscript>
+<div class="check" hidden>
+  <div>
+    <div class="eyebrow">本机校验 · SHA-256</div>
+    <h2 id="verify-title">下载的文件完整吗？</h2>
+    <p id="privacy">选择本页提供的 Switch、路途或 Lumen 文件。浏览器在本机核对大小和摘要，不会上传或运行文件。</p>
+    <details><summary>下载中断了怎么办？</summary>
+      <p>打开浏览器的下载列表。如果有「继续」按钮，可从断点继续。没有该选项时，请从本页重新下载，等下载完成后再校验。</p>
+      <p>如果多次校验不一致，请勿运行。<a class="inline" href="index.html#contact">联系团队</a>时写明产品、版本和操作系统即可，无需发送文件。</p>
+    </details>
+  </div>
+  <div>
+    <label class="pick">
+      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M13.5 2.75H5v18.5h14V8.3L13.5 2.75Zm0 0v5.5H19M8 14l3 3 5-5"/></svg>
+      选择下载的文件
+      <input type="file" id="package" aria-describedby="privacy">
+    </label>
+    <p id="result" role="status" aria-atomic="true">支持本页列出的全部版本，改过文件名也能核对。</p>
+    <details id="digests">
+      <summary>手动核对 SHA-256</summary>
+      <select id="release" aria-label="选择发布文件"></select>
+      <code id="filename"></code>
+      <code id="digest"></code>
+      <button type="button" id="copy">复制摘要</button>
+      <span id="copy-info" role="status"></span>
+    </details>
+  </div>
+</div>
+</section>
 <a href="guides.html#learn" class="tool"><div><strong>浏览器应用</strong><span>从中文提示词、亲子故事到部署费用测算，查看使用指南，直接在线体验。</span></div><b>浏览网页版图解 →</b></a>
 <section id="tools">
 <div class="eyebrow">企业 AI 项目工具</div>
 <h2>从估算投入，到验收交付。</h2>
+<a class="tool" href="cost.html#tokens"><div><strong>模型调用费试算</strong><span>按输入和输出单价估算每月费用，可将结果直接填入部署费用表。</span></div><b>按 Token 试算 →</b></a>
 <a class="tool" href="cost.html"><div><strong>部署费用测算</strong><span>输入资源、调用和维护费用，比较三种部署方案的总投入。</span></div><b>在线测算 →</b></a>
 <a class="tool" href="practice.html"><div><strong>试点验收练习</strong><span>用九个模拟案例练习判断，查看每道题的依据和复测建议。</span></div><b>开始练习 →</b></a>
 <a class="tool" href="index.html#plan"><div><strong>上线验收清单</strong><span>按业务场景与部署环境生成核对项，可导出 CSV 或打印。</span></div><b>生成清单 →</b></a>
 <a class="tool" href="ai-project-v1.xlsx" download><div><strong>项目工作簿</strong><span>七张可离线填写的工作表，覆盖试点设计、权限、费用、运维与复测。</span></div><b>下载 Excel ↓</b></a>
 </section>
 </main>
-<footer><div class="wrap">© 2026 硅知睿智能科技（烟台）有限公司<br><a href="index.html">返回首页</a><a href="https://beian.miit.gov.cn/">鲁ICP备2026068827号-1</a></div></footer>
+<footer><div class="wrap">© 2026 硅知睿智能科技（烟台）有限公司<br><a href="index.html">返回首页</a><a href="index.html#contact">联系咨询</a><a href="https://beian.miit.gov.cn/">鲁ICP备2026068827号-1</a></div></footer>
 <script>
 if (/Android/i.test(navigator.userAgent)) {
   document.querySelector('.products').prepend(document.querySelector('#lutu'));
   document.querySelector('.shortcuts').prepend(document.querySelector('[href="#lutu"]'));
+}
+{
+  const links = Array.from(document.querySelectorAll('a[data-sha256]'));
+  const fileInput = document.querySelector('#package');
+  const release = document.querySelector('#release');
+  const result = document.querySelector('#result');
+  const copyInfo = document.querySelector('#copy-info');
+  const digest = document.querySelector('#digest');
+  const labels = links.map(link => {
+    const product = link.closest('article');
+    const name = product.querySelector('h2').textContent;
+    const version = product.querySelector('.version').textContent.trim().split(/\s/)[0];
+    return name + ' ' + version + ' · ' + (link.querySelector('strong') || link.firstChild).textContent.trim().replace(/^下载\s*/, '');
+  });
+  function showRelease(i) {
+    release.selectedIndex = i;
+    document.querySelector('#filename').textContent = links[i].href.split('/').pop();
+    digest.textContent = links[i].dataset.sha256;
+    copyInfo.textContent = '';
+  }
+  links.forEach((link, i) => {
+    release.add(new Option(labels[i], String(i)));
+    link.addEventListener('click', () => showRelease(i));
+  });
+  for (const trigger of document.querySelectorAll('article [href="#verify"]')) {
+    trigger.addEventListener('click', () => {
+      const article = trigger.closest('article');
+      if (!article.contains(links[release.selectedIndex])) {
+        showRelease(links.indexOf(article.querySelector('a[data-sha256]')));
+      }
+    });
+  }
+  release.addEventListener('change', () => showRelease(release.selectedIndex));
+  showRelease(0);
+  document.querySelector('#copy').addEventListener('click', async () => {
+    const value = digest.textContent;
+    try {
+      await navigator.clipboard.writeText(value);
+      if (value === digest.textContent) copyInfo.textContent = '　已复制';
+    } catch {
+      if (value === digest.textContent) copyInfo.textContent = '　请选中上方摘要复制';
+    }
+  });
+  function report(text, state = '') {
+    result.dataset.state = state;
+    result.textContent = text;
+  }
+  let sequence = 0;
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    const turn = ++sequence;
+    fileInput.value = '';
+    const candidates = links.filter(link => Number(link.dataset.bytes) === file.size);
+    if (!candidates.length) {
+      report('文件大小与本页所有版本都不符。请在下载列表中确认文件已下完，并核对版本。', 'fail');
+      return;
+    }
+    report('正在本机计算文件摘要…');
+    try {
+      const bytes = await file.arrayBuffer();
+      if (turn !== sequence) return;
+      const hash = await crypto.subtle.digest('SHA-256', bytes);
+      if (turn !== sequence) return;
+      const hex = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+      const match = candidates.find(link => link.dataset.sha256 === hex);
+      if (!match) {
+        report('SHA-256 与本页发布清单不符。请勿运行此文件，建议从上方重新下载。', 'fail');
+        return;
+      }
+      const i = links.indexOf(match);
+      showRelease(i);
+      report('核对一致 · ' + labels[i] + '。文件大小和 SHA-256 均与发布清单相符。', 'pass');
+    } catch {
+      if (turn === sequence) report('未能读取或校验文件。请重试，或展开下方摘要手动核对。', 'fail');
+    }
+  });
+  if (!window.crypto?.subtle || !window.Blob?.prototype.arrayBuffer) {
+    fileInput.closest('label').hidden = true;
+    document.querySelector('#digests').open = true;
+    report('当前浏览器无法自动校验，请手动核对下方摘要。');
+  }
+  document.querySelectorAll('[href="#verify"],#verify .check').forEach(item => item.hidden = false);
+  function showGuide() {
+    if (location.hash === '#lumen-start') document.querySelector('#lumen-start').open = true;
+  }
+  window.addEventListener('hashchange',showGuide);
+  showGuide();
+  if (location.hash === '#verify') document.querySelector('#verify').scrollIntoView();
 }
 </script>
 </body>

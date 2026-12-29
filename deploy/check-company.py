@@ -249,7 +249,7 @@ def check_guides(page):
         page.set_viewport_size({"width": width, "height": 800})
         page.locator('.hero a[href="guides.html"]').click()
         page.wait_for_url("**/guides.html")
-        for name in ("switch", "creator", "learn", "stories", "cost"):
+        for name in ("switch", "creator", "learn", "stories", "rates", "cost"):
             page.locator(f'.contents a[href="#{name}"]').click()
             guide = page.locator(f"#{name}")
             assert guide.locator("li").count() == 3
@@ -260,9 +260,21 @@ def check_guides(page):
                 guide.locator(".shot").get_attribute("href"))
             page.keyboard.press("Escape")
             assert not page.locator("dialog").is_visible()
+            assert guide.locator(".shot").evaluate("el=>el===document.activeElement")
             assert page.evaluate("document.documentElement.scrollWidth") == width
         page.locator("#switch figcaption a").tap()
-        page.locator("dialog button").click()
+        page.locator("#previous").click()
+        assert page.inner_text("#position") == "6 / 6"
+        page.keyboard.press("ArrowLeft")
+        assert page.inner_text("#position") == "5 / 6"
+        assert page.get_attribute("dialog img", "src").endswith("guide-rates.png")
+        page.locator("dialog img").evaluate("img=>img.decode()")
+        page.click("#fit")
+        assert page.locator(".viewport").evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+        page.click("#next")
+        page.click("#next")
+        assert page.inner_text("#position") == "1 / 6"
+        page.click("#close")
         page.locator("#switch .cta").click()
         page.wait_for_url("**/downloads.html#switch")
         page.locator('#switch a[href="guides.html#switch"]').click()
@@ -276,14 +288,18 @@ def check_downloads(page):
         page.set_viewport_size({"width": width, "height": 800})
         page.locator('.links > a[href="downloads.html"]').click()
         page.wait_for_url("**/downloads.html")
-        assert page.locator("a[data-bytes]:visible").count() == 2
+        assert page.locator(".products a[data-bytes]:visible").count() == 2
+        assert page.locator("#lumen a[data-bytes]:visible").count() == 4
         for product in ("switch", "lutu"):
             page.locator(f'.shortcuts a[href="#{product}"]').click()
             page.locator(f"#{product} summary").press("Enter")
             assert page.locator(f"#{product} .extra").first.is_visible()
-        assert page.locator("a[data-bytes]:visible").count() == 5
+        assert page.locator("a[data-bytes]:visible").count() == 9
         assert page.evaluate("document.documentElement.scrollWidth") == width
-        assert page.locator("#lumen").get_attribute("href").startswith("https://github.com/")
+        assert page.locator('#lumen a[href*="/releases/tag/"]').get_attribute("href").startswith("https://github.com/")
+        page.locator("#lumen summary").press("Enter")
+        assert page.locator("#lumen pre").count() == 2
+        assert page.evaluate("document.documentElement.scrollWidth") == width
         with page.expect_download() as download:
             page.locator("#tools [download]").click()
         assert download.value.suggested_filename == "ai-project-v1.xlsx"
@@ -387,7 +403,7 @@ with sync_playwright() as playwright:
     page.locator(".engraving").evaluate("img => img.decode()")
     assert page.locator(".lineup a").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))"
-    ) == ["products.html", "switch.html", "forge.html"]
+    ) == ["products.html#newhub", "switch.html", "forge.html"]
     check_finder(page)
     check_transfer(browser, page.url.replace("index.html", "durable.html"))
     check_recovery(page)

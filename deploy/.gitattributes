@@ -1,0 +1,2 @@
+# vCard files are downloaded verbatim. Preserve their CRLF record separators.
+company/*.vcf -text whitespace=cr-at-eol

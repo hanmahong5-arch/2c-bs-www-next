@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>产品图解与使用指南｜硅知睿智能科技</title>
-<meta name="description" content="从真实产品界面了解 Switch、Creator、Claude2Master、寓言星球和部署费用测算。按任务查看步骤，下载桌面应用或直接在线使用。">
+<meta name="description" content="从真实产品界面了解 Switch、Creator、Claude2Master、寓言星球、模型调用费和部署费用测算。按任务查看步骤，下载桌面应用或直接在线使用。">
 <link rel="icon" href="house-01.png">
 <style>
 *{box-sizing:border-box}
@@ -49,6 +49,31 @@ dialog::backdrop{background:#121610da}
 button{font:inherit;padding:10px 14px}
 .viewport{overflow:auto;max-height:calc(94dvh - 76px)}
 .viewport img{display:block;max-width:none}
+dialog[open]{display:flex;flex-direction:column;width:min(1360px,96vw);overflow:hidden}
+dialog .bar{flex-wrap:wrap;flex:none;gap:6px 14px;border-bottom:1px solid var(--line)}
+dialog .bar form{margin:0}
+dialog #caption{font-size:16px}
+.bar-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar-tools button{background:none;border:1px solid var(--line);color:var(--ink);min-height:42px;line-height:1.3}
+.bar-tools button:hover,.bar-tools button[aria-pressed=true]{background:var(--ink);color:white}
+.bar-tools span{font-size:13px;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.viewport{align-self:stretch;min-height:0;max-height:none;overscroll-behavior:contain}
+.viewport:focus-visible{outline-offset:-4px}
+.viewport img{margin:auto}
+.viewport.fit img{width:auto;max-width:100%;max-height:calc(94dvh - 82px);object-fit:contain}
+html:has(dialog[open]){overflow:hidden}
+@media(max-width:720px){
+  dialog .bar{padding:8px 12px;gap:8px 2px}
+  .bar-tools{order:3;flex:1 0 100%;justify-content:start;gap:6px}
+  .bar-tools #fit{margin-left:auto}
+  .bar-tools button,dialog button{padding:8px 10px}
+  .bar-tools span{min-width:34px}
+  .viewport.fit img{max-height:calc(94dvh - 128px)}
+}
+@media(max-width:470px){
+  .contents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contents a{display:flex;min-height:44px;align-items:center;justify-content:center;padding-inline:6px;text-align:center}
+}
 @media(max-width:900px){
 .wrap{width:min(91%,660px)}section{display:flex;flex-direction:column;align-items:stretch;gap:20px}
 figure{order:2}section>div{display:contents}section small{order:0}h2{order:1;margin:-12px 0 0}
@@ -67,7 +92,7 @@ nav{height:62px}.brand{font-size:16px;gap:5px}.brand img{width:30px}
 <div class="intro" id="catalog">
 <small>产品图解　/　使用指南</small>
 <h1>从一个具体任务开始。</h1>
-<div class="contents"><a href="#switch">检查模型连接</a><a href="#creator">制作多平台文案</a><a href="#learn">挑选提示词</a><a href="#stories">听睡前故事</a><a href="#cost">比较部署费用</a></div>
+<div class="contents"><a href="#switch">检查模型连接</a><a href="#creator">制作多平台文案</a><a href="#learn">挑选提示词</a><a href="#stories">听睡前故事</a><a href="#rates">试算模型费用</a><a href="#cost">比较部署费用</a></div>
 </div>
 <section id="switch" aria-labelledby="switch-title" style="--tone:#c3d6cc">
 <div>
@@ -88,7 +113,7 @@ nav{height:62px}.brand{font-size:16px;gap:5px}.brand img{width:30px}
 <h2 id="creator-title">Lurus Creator</h2>
 <p>把一条视频链接整理成适合不同平台的中文文案。整理素材、起草文字和准备配图，都能从创作区进入。</p>
 <ol><li>在「创作」中选择「内容工坊」。</li><li>点击「前往设置」，配置可用的 AI 服务商。</li><li>回到工坊，粘贴有权使用的视频链接。生成后逐一核对各平台的标题和正文。</li></ol>
-<a class="cta" href="index.html#contact">咨询试用　↗</a>
+<a class="cta" href="index.html?product=creator#contact">咨询试用　↗</a>
 </div>
 <figure>
 <a class="shot" href="guide-creator.png" aria-label="放大查看Lurus Creator截图"><img src="guide-creator.png" width="1320" height="840" alt="内容工坊欢迎页，可前往设置或选择离线制作系列讲解" loading="lazy"></a>
@@ -121,43 +146,93 @@ nav{height:62px}.brand{font-size:16px;gap:5px}.brand img{width:30px}
 <figcaption>故事库 · 主题与适读年龄<a href="guide-stories.png">放大查看 ↗</a></figcaption>
 </figure>
 </section>
+<section id="rates" aria-labelledby="rates-title" style="--tone:#c4d8c5">
+<div>
+<small>05　浏览器端 B/S · 模型用量</small>
+<h2 id="rates-title">试算每月模型费用</h2>
+<p>输入和输出通常分别计价。用同一款模型的两项单价，估算一个月的请求会花多少钱。</p>
+<ol><li>打开「用 Token 数量估算月调用费」，选择计价单位和币种。</li><li>填入输入、输出单价和每次平均用量，再填每月请求次数。也可先载入示例。</li><li>核对月费，选择部署方案再填入费用表。使用美元报价时，需要自行填写预算汇率。</li></ol>
+<a class="cta" href="cost.html#tokens">试算月调用费　→</a>
+</div>
+<figure>
+<a class="shot" href="guide-rates.png" aria-label="放大查看模型费用试算截图"><img src="guide-rates.png" width="1320" height="840" alt="按输入和输出分别估算月费，示例中两项各为 24 元，合计 48 元" loading="lazy"></a>
+<figcaption>试算示例 · 单价可自行修改<a href="guide-rates.png">放大查看 ↗</a></figcaption>
+</figure>
+</section>
 <section id="cost" aria-labelledby="cost-title" style="--tone:#bdd1d4">
 <div>
-<small>05　浏览器端 B/S · 项目评估</small>
+<small>06　浏览器端 B/S · 项目评估</small>
 <h2 id="cost-title">部署费用测算</h2>
 <p>同一批任务，放在内网还是云端更合算？把首次投入与每月费用分开看，比较三种部署方式在不同周期下的单项成本。</p>
 <ol><li>选择评估周期，填写每月复核通过的任务数。</li><li>用估算值替换示例金额。无费用填 0，未知项留空。</li><li>切换周期查看总投入和单项成本，离开前导出 CSV。</li></ol>
 <a class="cta" href="cost.html">开始测算　↗</a>
 </div>
 <figure>
-<a class="shot" href="guide-cost.png" aria-label="放大查看部署费用测算截图"><img src="guide-cost.png" width="1320" height="840" alt="费用测算界面的明细输入表与三种部署方案的投入对比图" loading="lazy"></a>
-<figcaption>示例数据 · 不代表服务报价<a href="guide-cost.png">放大查看 ↗</a></figcaption>
+<a class="shot" href="guide-cost.png?v=2" aria-label="放大查看部署费用测算截图"><img src="guide-cost.png?v=2" width="1320" height="952" alt="费用测算界面的明细输入表与三种部署方案的投入对比图" loading="lazy"></a>
+<figcaption>示例数据 · 不代表服务报价<a href="guide-cost.png?v=2">放大查看 ↗</a></figcaption>
 </figure>
 </section>
 </main>
 <footer class="wrap"><a href="#catalog">返回产品目录 ↑</a><a href="downloads.html">产品与下载 →</a><a href="https://beian.miit.gov.cn/">鲁ICP备2026068827号-1</a></footer>
 <dialog aria-labelledby="caption">
-<div class="bar"><strong id="caption"></strong><form method="dialog"><button autofocus>关闭 ×</button></form></div>
+<div class="bar">
+  <strong id="caption" aria-live="polite"></strong>
+  <div class="bar-tools" aria-label="切换截图" role="group">
+    <button id="previous" type="button">上一张</button>
+    <span id="position"></span>
+    <button id="next" type="button">下一张</button>
+    <button id="fit" type="button" aria-pressed="false">适应窗口</button>
+  </div>
+  <form method="dialog"><button id="close" autofocus>关闭 ×</button></form>
+</div>
 <div class="viewport" tabindex="0" role="region" aria-label="滚动查看完整截图"><img alt=""></div>
 </dialog>
 <script>
 const zoom = document.querySelector('dialog')
 const frame = zoom.querySelector('.viewport')
 const photo = frame.querySelector('img')
+const gallery = [...document.querySelectorAll('section .shot')]
+const fit = document.querySelector('#fit')
+let active = 0
+let fitMode = false
+function positionPhoto() {
+  frame.classList.toggle('fit',fitMode)
+  fit.setAttribute('aria-pressed',String(fitMode))
+  const x = {switch: .40, creator: .585, learn: .5, stories: .36, rates: .71, cost: .70}
+  const section = gallery[active].closest('section')
+  const center = (x[section.id] ?? .5) * photo.width
+  frame.scrollTo(fitMode ? 0 : center-frame.clientWidth/2,0)
+}
+function showShot(index) {
+  active = (index + gallery.length) % gallery.length
+  const link = gallery[active]
+  const section = link.closest('section')
+  const source = link.querySelector('img')
+  photo.alt = source.alt
+  photo.width = source.naturalWidth || Number(source.getAttribute('width'))
+  photo.src = link.href
+  zoom.querySelector('#caption').textContent = section.querySelector('h2').textContent
+  zoom.querySelector('#position').textContent = (active+1) + ' / ' + gallery.length
+  if (!zoom.open) zoom.showModal()
+  positionPhoto()
+}
+photo.addEventListener('load',positionPhoto)
 if (zoom.showModal) document.querySelectorAll('.shot,figcaption a').forEach(link => {
-  link.addEventListener('click', event => {
+  link.addEventListener('click',event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    photo.src = link.href
-    const source = link.closest('figure').querySelector('img')
-    photo.alt = source.alt
-    photo.width = source.naturalWidth || Number(source.getAttribute('width'))
-    const section = link.closest('section')
-    zoom.querySelector('strong').textContent = section.querySelector('h2').textContent
-    zoom.showModal()
-    const x = {switch: .40, creator: .585, learn: .5, stories: .36, cost: .52}
-    frame.scrollTo(photo.width * x[section.id] - frame.clientWidth / 2, 0)
+    fitMode = false
+    showShot(gallery.indexOf(link.closest('figure').querySelector('.shot')))
   })
+})
+zoom.querySelector('#previous').onclick = () => showShot(active-1)
+zoom.querySelector('#next').onclick = () => showShot(active+1)
+fit.onclick = () => {fitMode=!fitMode; positionPhoto()}
+zoom.addEventListener('keydown',event => {
+  if (event.target===frame || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+  if (!['ArrowLeft','ArrowRight'].includes(event.key)) return
+  event.preventDefault()
+  showShot(active + (event.key==='ArrowLeft' ? -1 : 1))
 })
 zoom.addEventListener('click', event => {
   if (event.target === zoom) zoom.close()

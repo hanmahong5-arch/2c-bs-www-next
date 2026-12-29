@@ -88,7 +88,12 @@ details[open] summary:after{content:"−";color:#ab4119}
 details p{padding:0 1em 28px 36px;color:var(--muted);line-height:1.95;text-wrap:pretty}
 #contact{background:#f0eee5}
 #contact .lead{margin-bottom:28px}
-#contact fieldset{margin-bottom:24px}
+#contact fieldset{margin-bottom:20px}
+#contact .interest{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:20px;color:var(--muted);font-size:14px;text-align:left}
+#contact .interest select{background:var(--paper);border:1px solid #a6a597;font:inherit;font-size:16px;color:var(--ink);min-height:44px;border-radius:6px;padding:7px 10px;max-width:65%;flex:1}
+#contact .interest select:focus-visible{outline:3px solid #994221;outline-offset:3px}
+#contact #remove-plan{margin-bottom:16px}
+@media(max-width:420px){#contact fieldset label{font-size:14px}}
 .draft{white-space:pre-line;font-size:15px;line-height:1.9;user-select:all}
 #contact .actions{margin:24px 0 14px}
 footer .wrap{padding-block:38px;gap:20px;font-size:13px}
@@ -231,12 +236,13 @@ progress::-moz-progress-bar{background:#ab4119}
 }
 @media(max-width:900px){
  .links>a:not([href="downloads.html"]){display:none!important}
- .links>a[href="downloads.html"]{display:block!important;order:1;font-weight:600}
+ .links>a[href="downloads.html"]{display:block!important;order:1;font-weight:600;background:var(--ink);color:var(--paper);padding:8px 12px;border-radius:6px}
  .mobile-index div{max-height:calc(100dvh - 90px);overflow:auto}
  .mobile-index{display:block;border:0;position:relative}
  .mobile-index summary{font-size:14px;padding:10px 0;gap:6px;font-weight:400}
  .mobile-index summary:before{display:none}
- .mobile-index summary:after{font-size:16px}
+ .mobile-index summary:after,.mobile-index[open] summary:after{content:"";width:6px;height:6px;margin:0 2px 3px 0;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+ .mobile-index[open] summary:after{transform:rotate(225deg);margin-top:5px}
  .mobile-index div{position:absolute;right:-64px;top:100%;background:var(--paper);box-shadow:0 14px 26px #29271c20;width:220px;padding:8px 20px 16px}
  .links .mobile-index div a[href]{display:block;border-bottom:1px solid var(--line);padding:12px 0}
 }
@@ -335,7 +341,8 @@ html:has(#pilot[open]){overflow:hidden}
 .engraving{width:100%;height:auto;mix-blend-mode:multiply;display:block}
 .hero h1{font-size:clamp(45px,5.05vw,72px);line-height:1.2;letter-spacing:0;margin:24px 0}
 .hero i{display:inline-block;width:.4em;color:var(--orange);font-style:normal}
-.hero .lead{max-width:24em;line-height:1.85;text-wrap:pretty}
+.hero .lead{max-width:24em;line-height:1.85;text-wrap:balance}
+.hero .lead span{display:block}
 .hero .actions{margin-top:32px}
 .btn{border-radius:5px}
 .hero .btn{padding:13px 23px;gap:24px}
@@ -434,14 +441,15 @@ html:has(#finder[open]){overflow:hidden}
  .found{padding:11px 10px;gap:10px}.found span{min-width:42px;font-size:12px}.found strong{font-size:15px}
  .find-foot span{display:none}
 }
-@media(max-width:365px){.links{gap:3px}.brand{gap:2px;font-size:14px}.brand img{width:26px;height:26px}}
+@media(max-width:415px){.links>a[href="downloads.html"] span{display:none}}
+@media(max-width:365px){.links{gap:6px}.brand{gap:2px;font-size:14px}.brand img{width:26px;height:26px}.links>a[href="downloads.html"]{padding:8px 10px}}
 </style>
 </head>
 <body id="top">
 <header><nav class="wrap" aria-label="主导航">
   <a class="brand" href="#top"><img src="house-01.png" alt="">硅知睿智能科技</a>
   <div class="links">
-    <a href="products.html">产品与计费</a><a href="downloads.html">产品下载</a><a href="library.html">技术资料库</a><a href="#compare">部署选型</a><a href="#plan">验收清单</a><a href="about.html">关于我们</a>
+    <a href="products.html">产品与计费</a><a href="downloads.html" aria-label="产品下载"><span>产品</span>下载</a><a href="library.html">技术资料库</a><a href="#compare">部署选型</a><a href="#plan">验收清单</a><a href="about.html">关于我们</a>
     <button id="find-open" type="button" hidden aria-haspopup="dialog" aria-label="站内搜索" aria-keyshortcuts="Control+k Meta+k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
     <details class="mobile-index"><summary>目录</summary><div><a href="products.html">产品与计费</a><a href="downloads.html">产品下载</a><a href="library.html">技术资料库</a><a href="guides.html">产品图解</a><a href="#cases">场景实践</a><a href="#compare">部署选型</a><a href="#plan">验收清单</a><a href="#service">服务范围</a><a href="#resources">资料下载</a><a href="#review">常见问题</a><a href="about.html">关于我们</a><a href="#contact">联系咨询</a></div></details>
     <a href="#contact">联系咨询 ↗</a>
@@ -454,7 +462,7 @@ html:has(#finder[open]){overflow:hidden}
 <div id="find-suggest" hidden><button>下载</button><button>费用</button><button>恢复</button></div>
 <div class="find-foot"><span>↑ ↓ 选择　 Enter 打开　 Esc 关闭</span><a href="library.html">浏览技术资料库 →</a></div>
 </dialog>
-<script id="find-data" type="application/json">[["下载","Switch 下载 · Windows 安装版与便携版","downloads.html#switch","下载Switch 客户端 桌面版 exe 安装包 Windows下载"],["下载","路途 Lutu 下载 · Android 历史版本","downloads.html#lutu","安卓 手机 APK 下载路途 下载Lutu"],["下载","Lumen CLI 下载 · 选择操作系统","downloads.html#lumen","命令行 Mac Linux 下载Lumen"],["演示","知识库的三层检查 · 小熊猫 3D 图解","atlas.html","模型 立体 权限 三维 3D图解 小熊猫"],["产品","产品与计费 · 模型服务及软件订阅","products.html","价格 多少钱 怎么计费 充值 费用 报价 NewHub API价格"],["产品","Switch · 管理编程助手","switch.html","Claude Code Codex Gemini 配置"],["产品","Forge · 编排工作流","forge.html","workflow"],["产品","Kova · 任务执行与恢复","kova.html","durable 持久化"],["图解","Creator · 制作多平台文案","guides.html#creator","内容创作"],["图解","Claude2Master · 浏览提示词库","guides.html#learn","prompt"],["图解","寓言星球 · 亲子共读","guides.html#stories","故事 fable"],["方案","部署选型 · 内网、云端与混合","#compare","私有化 本地部署"],["方案","场景实践 · 客服、知识库与多模型","#cases","案例"],["服务","试点与运维服务范围","#service"],["服务","联系硅知睿 · 咨询项目","#contact","邮箱 联系我们"],["公司","关于硅知睿","about.html","公司介绍"],["资料","技术资料库 · 文档与测试","library.html"],["帮助","常见问题","#review","FAQ"],["工具","Kova · 中断恢复 · 模拟回执丢失，验证重试与幂等性","durable.html","恢复演练 中断恢复实验室 幂等 重试 回查 durable"],["回放","Forge · Kova · Lumen · 三款产品如何完成一次对账联测","reports.html#joint",""],["回放","Lumen · 写入被拒、进程中断后，如何恢复执行","reports.html#recovery",""],["回放","Kova · 客服 · 比较四类工单的分流与回复耗时","reports.html#tickets",""],["回放","Forge · 客服 · 从识别配送延误到起草回复","reports.html#service",""],["回放","Kova · 看清 14 次对账中的完成与失败分支","reports.html#outcomes",""],["测试","Kova · 按模块查阅 1,485 项历史测试结果","reports.html#suite",""],["入门","Hub · API · 创建令牌，发起第一次模型调用","https://docs.ailurus.top/hub/quickstart",""],["入门","模型服务 · 获取 API Key","https://docs.ailurus.top/guide/get-api-key",""],["开发","模型服务 · 调用 Chat Completions API","https://docs.ailurus.top/api/chat-completions",""],["开发","模型服务 · 从 OpenAI 迁移到 Lurus API","https://docs.ailurus.top/migrations/from-openai",""],["运维","模型服务 · 根据 API 错误码定位问题","https://docs.ailurus.top/api/errors",""],["运维","模型服务 · 常见故障排查","https://docs.ailurus.top/guide/troubleshooting",""],["运维","账户与计费 · 了解计费规则和用量","https://docs.ailurus.top/platform/billing",""],["入门","Switch · 安装桌面客户端","https://docs.ailurus.top/switch/install",""],["入门","Switch · 配置编程助手","https://docs.ailurus.top/switch/configuration",""],["开发","Switch · 管理 MCP 服务器","https://docs.ailurus.top/switch/mcp-servers",""],["运维","Switch · 同步团队配置","https://docs.ailurus.top/switch/team-config",""],["运维","Switch · 监控调用成本","https://docs.ailurus.top/switch/cost-monitoring",""],["入门","Forge · 创建第一个工作流","https://docs.ailurus.top/forge/getting-started",""],["开发","Forge · 在 Session 中从需求走到代码评审","https://docs.ailurus.top/forge/sessions",""],["入门","Kova · 运行第一个任务","https://docs.ailurus.top/kova/quickstart",""],["开发","Kova · 理解任务执行的核心概念","https://docs.ailurus.top/kova/concepts",""],["测试","Forge · Kova · Lumen · 查阅三方联测记录与验证条件","https://docs.ailurus.top/kova/triple-joint",""],["入门","Lumen · 查看第一次执行记录","https://docs.ailurus.top/lumen/quickstart",""],["开发","Lumen · 查阅 CLI 命令手册","https://docs.ailurus.top/lumen/cli",""],["开发","Lumen · 接入 Python SDK","https://docs.ailurus.top/lumen/python-sdk",""],["开发","Kova · Lumen · 跟踪 LangGraph 工作流","https://docs.ailurus.top/tutorials/lumen-kova-langgraph",""],["入门","MemX · 写入并检索第一条记忆","https://docs.ailurus.top/memx/quickstart",""],["开发","智能客服 · 搭建有记忆的 AI 客服","https://docs.ailurus.top/tutorials/memory-agent",""],["入门","Creator · 查看安装指南","https://docs.ailurus.top/creator/install",""],["开发","Creator · 查阅内容创作手册","https://docs.ailurus.top/creator/usage",""],["入门","Lucrum · 熟悉量化研究工作台","https://docs.ailurus.top/lucrum/quickstart",""],["入门","Lucrum · 浏览策略市场说明","https://docs.ailurus.top/lucrum/strategies",""],["入门","Tally · 建立商品并完成采购入库","https://docs.ailurus.top/tally/quickstart",""],["运维","企业部署 · 比较不同部署形态","https://docs.ailurus.top/solutions/enterprise-deploy",""],["测试","见证服务 · 安排恢复演练与月度报告","https://docs.ailurus.top/witness/drills",""],["工具","产品图解 · 放大查看桌面端和浏览器界面","guides.html",""],["工具","产品下载 · 选择系统与安装包","downloads.html",""],["工具","部署费用 · 比较内网、云端与混合部署成本","cost.html","算费用 费用测算 成本估算 测算 预算 价格 多少钱"],["工具","试点验收 · 完成九道验收判断练习","practice.html",""],["工具","数据流向 · 模拟断网对知识库的影响","#flow","数据流向 离线 部署演示"],["工具","验收清单 · 按场景生成上线检查项","#plan","验收清单 上线检查"],["工具","项目工作簿 · 下载七张项目评估表 · Excel","ai-project-v1.xlsx","下载工作簿 表格 模板"]]</script>
+<script id="find-data" type="application/json">[["下载","Switch 下载 · Windows 安装版与便携版","downloads.html#switch","下载Switch 客户端 桌面版 exe 安装包 Windows下载"],["下载","路途 Lutu 下载 · Android 历史版本","downloads.html#lutu","安卓 手机 APK 下载路途 下载Lutu"],["下载","Lumen CLI 下载 · Windows、macOS 与 Linux","downloads.html#lumen","命令行 Mac Intel 苹果 Apple 芯片 下载Lumen 本地回放 离线示例"],["下载","校验文件 · 本机核对 SHA-256","downloads.html#verify","下载校验 检查安装包 校验码 摘要 完整性 哈希 Switch 路途 Lutu APK EXE"],["演示","知识库的三层检查 · 小熊猫 3D 图解","atlas.html","模型 立体 权限 三维 3D图解 小熊猫"],["产品","产品与计费 · 模型服务及软件订阅","products.html","价格 多少钱 怎么计费 费用 报价"],["产品","NewHub · 模型价目与分组","https://hub.ailurus.top/pricing","模型价格 模型单价 Lurus Hub API价格 Token 价格 查模型"],["工具","模型调用费试算 · 按 Token 估算月费","cost.html#tokens","API调用费 Token计算器 单价估算 估算调用费 模型成本 每千 每百万"],["账户","Lurus 钱包 · 充值与账单","products.html#wallet","余额 充值入口 钱包充值 NewHub 账单"],["产品","Lucrum · 比较软件订阅套餐","https://lucrum.ailurus.top/pricing","量化研究 定价 回测 软件价格"],["产品","New API · 已接入用户控制台","products.html#newapi","原控制台 旧版"],["产品","Tally · 进销存试点","products.html#tally","库存 企业管理"],["产品","Switch · 切换配置与恢复快照","switch.html","Claude Code Codex Gemini 配置 编程助手"],["指南","Switch 安装指南 · 首次连接","switch.html#start","Windows安装 怎么安装Switch 新手 网络测试"],["指南","Lumen CLI · 运行离线示例","downloads.html#lumen-start","命令行怎么用 demo sample 安装指南"],["图解","模型费用 · 从单价算到月费","guides.html#rates","Token 计费示例 用量计算图解"],["产品","Forge · 试走人工复核流程","forge.html","workflow 工作流 编排 审核"],["产品","Kova · 任务执行与恢复","kova.html","durable 持久化"],["产品","Memorus · 查询业务记忆","memorus.html","业务事实 长期记忆 交付日期"],["产品","Lux · 查看编程会话用量","lux.html","命令行 缓存 /cost 编码"],["图解","Creator · 制作多平台文案","guides.html#creator","内容创作"],["图解","Claude2Master · 浏览提示词库","guides.html#learn","prompt"],["图解","寓言星球 · 亲子共读","guides.html#stories","故事 fable"],["方案","部署选型 · 内网、云端与混合","#compare","私有化 本地部署"],["方案","场景实践 · 客服、知识库与多模型","#cases","案例"],["服务","试点与运维服务范围","#service"],["服务","联系硅知睿 · 咨询项目","#contact","邮箱 联系我们"],["公司","关于硅知睿 · 企业信息与联系方式","about.html","公司介绍 公司地址 公司全称 备案 烟台 地址 联系方式"],["公司","保存公司名片 · 邮箱与地址","about.html#information","通讯录 vCard 联系人 下载公司名片"],["公司","隐私说明 · 官网与产品的数据处理","privacy.html","个人信息 文件上传 数据使用"],["公司","合同说明 · 服务范围与验收","terms.html","商务合作 问询 合同条款"],["资料","技术资料库 · 文档与测试","library.html"],["帮助","常见问题","#review","FAQ"],["工具","Kova · 中断恢复 · 模拟回执丢失，验证重试与幂等性","durable.html","恢复演练 中断恢复实验室 幂等 重试 回查 durable"],["回放","Forge · Kova · Lumen · 三款产品如何完成一次对账联测","reports.html#joint",""],["回放","Lumen · 写入被拒、进程中断后，如何恢复执行","reports.html#recovery",""],["回放","Kova · 客服 · 比较四类工单的分流与回复耗时","reports.html#tickets",""],["回放","Forge · 客服 · 从识别配送延误到起草回复","reports.html#service",""],["回放","Kova · 看清 14 次对账中的完成与失败分支","reports.html#outcomes",""],["测试","Kova · 按模块查阅 1,485 项历史测试结果","reports.html#suite",""],["入门","Hub · API · 创建令牌，发起第一次模型调用","https://docs.ailurus.top/hub/quickstart",""],["入门","模型服务 · 获取 API Key","https://docs.ailurus.top/guide/get-api-key",""],["开发","模型服务 · 调用 Chat Completions API","https://docs.ailurus.top/api/chat-completions",""],["开发","模型服务 · 从 OpenAI 迁移到 Lurus API","https://docs.ailurus.top/migrations/from-openai",""],["运维","模型服务 · 根据 API 错误码定位问题","https://docs.ailurus.top/api/errors",""],["运维","模型服务 · 常见故障排查","https://docs.ailurus.top/guide/troubleshooting",""],["运维","账户与计费 · 了解计费规则和用量","https://docs.ailurus.top/platform/billing",""],["入门","Switch · 安装桌面客户端","https://docs.ailurus.top/switch/install",""],["入门","Switch · 配置编程助手","https://docs.ailurus.top/switch/configuration",""],["开发","Switch · 管理 MCP 服务器","https://docs.ailurus.top/switch/mcp-servers",""],["运维","Switch · 同步团队配置","https://docs.ailurus.top/switch/team-config",""],["运维","Switch · 监控调用成本","https://docs.ailurus.top/switch/cost-monitoring",""],["入门","Forge · 创建第一个工作流","https://docs.ailurus.top/forge/getting-started",""],["开发","Forge · 在 Session 中从需求走到代码评审","https://docs.ailurus.top/forge/sessions",""],["入门","Kova · 运行第一个任务","https://docs.ailurus.top/kova/quickstart",""],["开发","Kova · 理解任务执行的核心概念","https://docs.ailurus.top/kova/concepts",""],["测试","Forge · Kova · Lumen · 查阅三方联测记录与验证条件","https://docs.ailurus.top/kova/triple-joint",""],["入门","Lumen · 查看第一次执行记录","https://docs.ailurus.top/lumen/quickstart",""],["开发","Lumen · 查阅 CLI 命令手册","https://docs.ailurus.top/lumen/cli",""],["开发","Lumen · 接入 Python SDK","https://docs.ailurus.top/lumen/python-sdk",""],["开发","Kova · Lumen · 跟踪 LangGraph 工作流","https://docs.ailurus.top/tutorials/lumen-kova-langgraph",""],["入门","MemX · 写入并检索第一条记忆","https://docs.ailurus.top/memx/quickstart",""],["开发","智能客服 · 搭建有记忆的 AI 客服","https://docs.ailurus.top/tutorials/memory-agent",""],["入门","Creator · 查看安装指南","https://docs.ailurus.top/creator/install",""],["开发","Creator · 查阅内容创作手册","https://docs.ailurus.top/creator/usage",""],["入门","Lucrum · 熟悉量化研究工作台","https://docs.ailurus.top/lucrum/quickstart",""],["入门","Lucrum · 浏览策略市场说明","https://docs.ailurus.top/lucrum/strategies",""],["入门","Tally · 建立商品并完成采购入库","https://docs.ailurus.top/tally/quickstart",""],["运维","企业部署 · 比较不同部署形态","https://docs.ailurus.top/solutions/enterprise-deploy",""],["测试","见证服务 · 安排恢复演练与月度报告","https://docs.ailurus.top/witness/drills",""],["工具","产品图解 · 放大查看桌面端和浏览器界面","guides.html",""],["工具","产品下载 · 选择系统与安装包","downloads.html",""],["工具","部署费用 · 比较内网、云端与混合部署成本","cost.html","算费用 费用测算 成本估算 测算 预算 价格 多少钱"],["工具","试点验收 · 完成九道验收判断练习","practice.html",""],["工具","数据流向 · 模拟断网对知识库的影响","#flow","数据流向 离线 部署演示"],["工具","验收清单 · 按场景生成上线检查项","#plan","验收清单 上线检查"],["工具","项目工作簿 · 下载七张项目评估表 · Excel","ai-project-v1.xlsx","下载工作簿 表格 模板"]]</script>
 <dialog id="pilot" aria-labelledby="pilot-title">
   <div class="pilot-bar">
     <button id="pilot-back" hidden>← 上一步</button>
@@ -493,7 +501,7 @@ html:has(#finder[open]){overflow:hidden}
     <div>
       <div class="kicker">AI 软件与企业服务</div>
       <h1 id="intro"><span>企业 AI 上线，</span><span>每一步都可验证<i>。</i></span></h1>
-      <p class="lead">接入多种 AI 模型，搭建企业知识库与客服助手。上线前核对权限和成本，上线后持续运维。</p>
+      <p class="lead">接入多种模型，搭建知识库与客服助手。<span>上线前核对权限和成本，上线后持续运维。</span></p>
       <div class="actions">
         <button class="btn primary" id="pilot-open" aria-haspopup="dialog" hidden>选择试点方案 <span aria-hidden="true">→</span></button>
         <a class="btn primary" href="#plan" id="quick-plan">生成验收清单 ↓</a>
@@ -508,7 +516,7 @@ html:has(#finder[open]){overflow:hidden}
     <a class="model-link" href="atlas.html" aria-label="打开小熊猫三维知识库图解"><img class="engraving" src="ailurus-circuit.webp" width="1536" height="1024" fetchpriority="high" alt="一只小熊猫走过三层电路板"><span>◇　探索 3D 结构　↗</span></a>
   </div>
   <div class="wrap lineup" role="group" aria-label="核心产品">
-    <a href="products.html">
+    <a href="products.html#newhub">
       <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 10h11l16 28h11M5 38h11l16-28h11M5 24h38"/><circle cx="24" cy="24" r="6"/><path d="m38 5 5 5-5 5m0 18 5 5-5 5"/></svg>
       <span><strong>NewHub</strong>统一接入多种模型，按用量计费</span>
     </a>
@@ -879,7 +887,7 @@ html:has(#finder[open]){overflow:hidden}
 </div></section>
 <section class="block" id="contact"><div class="wrap grid">
   <div><div class="kicker">服务咨询</div><h2>从您的业务场景开始。</h2>
-    <p class="lead">选择关注的主题，预览咨询邮件。您可以在邮箱中补充需求，确认后再发送。</p>
+    <p class="lead">选择主题和产品，预览邮件草稿。您可以在邮箱中补充需求，确认后再发送。</p>
     <a class="textlink" id="email" href="mailto:contact@ailurus.top">contact@ailurus.top</a>
   </div>
   <div>
@@ -887,7 +895,26 @@ html:has(#finder[open]){overflow:hidden}
       <label><input type="radio" name="topic" checked><span>应用接入</span></label>
       <label><input type="radio" name="topic"><span>权限管理</span></label>
       <label><input type="radio" name="topic"><span>部署运维</span></label>
+      <label id="product-topic" hidden><input type="radio" name="topic"><span>产品咨询</span></label>
     </fieldset>
+    <label id="interest" class="interest" hidden>相关产品
+      <select id="interest-product" autocomplete="off">
+        <option value="">不指定产品</option>
+        <option value="newhub">NewHub</option>
+        <option value="newapi">New API</option>
+        <option value="wallet">Lurus 钱包</option>
+        <option value="lucrum">Lucrum</option>
+        <option value="switch">Lurus Switch</option>
+        <option value="lutu">路途 Lutu</option>
+        <option value="lumen">Lumen CLI</option>
+        <option value="creator">Lurus Creator</option>
+        <option value="lux">Lux</option>
+        <option value="forge">Lurus Forge</option>
+        <option value="kova">Kova</option>
+        <option value="memorus">Memorus</option>
+        <option value="tally">Lurus Tally</option>
+      </select>
+    </label>
     <button type="button" id="remove-plan" class="btn" hidden>移除选型信息</button>
     <p class="draft" id="draft" aria-live="polite">您好，我想咨询企业 AI 应用接入方案。</p>
     <div class="actions"><a id="write" class="btn primary" href="mailto:contact@ailurus.top">打开邮箱 ↗</a><button class="btn" id="copy" hidden>复制正文</button></div>
@@ -903,7 +930,30 @@ html:has(#finder[open]){overflow:hidden}
 </div></footer>
 <script>
 const topics = [...document.querySelectorAll('input[name=topic]')];
-const prompts = ['计划接入的模型或应用','涉及的部门与权限需求','部署环境与恢复需求'];
+const prompts = ['计划接入的模型或应用','涉及的部门与权限需求','部署环境与恢复需求','想了解的功能'];
+const interest = document.querySelector('#interest-product');
+const questions = new Map([
+  ['newhub','希望接入的模型与预计调用量'],
+  ['newapi','希望继续使用的功能或遇到的问题'],
+  ['wallet','需要了解的充值或账单问题'],
+  ['lucrum','想比较的功能与订阅周期'],
+  ['switch','Windows 版本、编程助手与遇到的问题'],
+  ['lutu','设备架构、应用版本与遇到的问题'],
+  ['lumen','操作系统与需要回放的任务'],
+  ['creator','希望试用的创作流程'],
+  ['lux','团队开发环境与希望处理的任务'],
+  ['forge','需要编排的工作流与人工复核步骤'],
+  ['kova','希望恢复的任务与当前中断点'],
+  ['memorus','希望试点的查询场景与记录范围'],
+  ['tally','拟试点的进销存流程与现有系统'],
+]);
+const requested = new URLSearchParams(location.search).get('product');
+if (questions.has(requested)) {
+  interest.value=requested;
+  topics[3].checked=true;
+}
+document.querySelector('#product-topic').hidden=false;
+document.querySelector('#interest').hidden=false;
 const draft = document.querySelector('#draft');
 const feedback = document.querySelector('#feedback');
 const copy = document.querySelector('#copy');
@@ -912,13 +962,19 @@ let selection = '';
 function preview() {
   const index = topics.findIndex(item => item.checked);
   const topic = topics[index].nextElementSibling.textContent;
-  draft.textContent = ['您好，我想咨询企业 AI ' + topic + '方案。','','业务场景：' + selection,prompts[index] + '：','期望时间：'].join('\n');
+  const product = questions.has(interest.value) ? interest.selectedOptions[0].textContent : '';
+  const subject = (product ? product + ' · ' : '') + topic + (index===3 ? '' : '咨询');
+  const intro = index===3 ? '您好，我想了解' + (product ? ' ' + product : '贵公司的产品') + '。' :
+    '您好，我想咨询' + (product ? ' ' + product + ' 的' : '企业 AI ') + topic + '方案。';
+  const question = index===3 && product ? questions.get(interest.value) : prompts[index];
+  draft.textContent = [intro,'','业务场景：' + selection,question + '：','期望时间：'].join('\n');
   removePlan.hidden = !selection;
   document.querySelector('#write').href = document.querySelector('#email').href +
-    '?subject=' + encodeURIComponent(topic + '咨询') + '&body=' + encodeURIComponent(draft.textContent);
+    '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(draft.textContent);
   feedback.textContent = '';
 }
 topics.forEach(item => item.addEventListener('change', preview));
+interest.addEventListener('change',preview);
 window.addEventListener('pageshow', preview);
 preview();
 copy.hidden = false;

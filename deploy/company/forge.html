@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lurus Forge · 带人工复核的工作流｜硅知睿智能科技</title>
+<meta name="description" content="用客服工单试走人工复核流程，在 Forge 画布上理解分支、审批和执行记录。查阅入门指南和联测回放。">
+<link rel="icon" href="house-01.png">
+<link rel="stylesheet" href="product-v1.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="主导航">
+  <a class="brand" href="index.html"><img src="house-01.png" width="36" height="36" alt="">硅知睿智能科技</a>
+  <div class="links">
+    <a href="products.html">产品与计费</a>
+    <a href="downloads.html">软件下载</a>
+    <a href="guides.html">产品图解</a>
+    <a href="library.html">技术资料</a>
+  </div>
+</nav></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="product">
+    <div>
+      <p class="kicker">工作流编排　/　企业项目交付</p>
+      <h1 id="product">Lurus Forge</h1>
+      <p class="tagline">让 AI 起草，把决定留给人。</p>
+      <p class="lead">把查询、起草和复核连成一条看得见的流程。用一张客服工单试试看，资料不齐时，回复会停在哪一步？</p>
+      <div class="actions">
+        <a class="primary" href="https://docs.ailurus.top/forge/getting-started">创建第一个工作流 <span aria-hidden="true">↗</span></a>
+        <a href="#start">查看流程 ↓</a>
+      </div>
+    </div>
+    <div class="demo" id="demo">
+      <div class="rail"><span>交互示例</span><span>客服工单 · 不会发送消息</span></div>
+      <fieldset>
+        <legend class="sr">改变客服工单的复核结果，查看流程在哪一步停下</legend>
+        <input type="radio" name="scene" id="one" checked>
+        <input type="radio" name="scene" id="two">
+        <input type="radio" name="scene" id="three">
+        <div class="diagram" aria-hidden="true">
+          <svg viewBox="0 0 480 214" xmlns="http://www.w3.org/2000/svg">
+            <g class="wire">
+              <path d="M36 107h324m-102 0 47-62h58m-105 62 47 62h58"/>
+              <path class="etched" d="M414 190v13H144v-71"/>
+              <path d="m138 139 6-7 6 7"/>
+            </g>
+            <rect class="plate" x="4" y="84" width="86" height="46" rx="8"/>
+            <text x="47" y="107">查询</text>
+            <rect class="plate" x="115" y="84" width="78" height="46" rx="8"/>
+            <text x="154" y="107">起草</text>
+            <path class="signal" pathLength="1" d="M90 107h25m78 0h22"/>
+            <path class="shell" d="m260 60 47 47-47 47-47-47Z"/>
+            <path class="through" d="m260 67 40 40-40 40-40-40Z"/>
+            <text x="260" y="107">复核</text>
+            <circle class="bolt" cx="260" cy="82" r="4"/>
+            <g class="plate">
+              <rect x="354" y="22" width="122" height="46" rx="8"/>
+              <rect x="354" y="84" width="122" height="46" rx="8"/>
+              <rect x="354" y="146" width="122" height="46" rx="8"/>
+            </g>
+            <text class="fine" x="415" y="45">补充资料</text><text class="fine" x="415" y="107">待发送</text><text class="fine" x="415" y="169">改写草稿</text>
+            <g data-case="1">
+              <path class="signal" pathLength="1" d="M280 80 305 45h49"/>
+              <rect class="bolt" x="354" y="22" width="122" height="46" rx="8"/>
+              <text class="dark" x="415" y="45">补充资料</text>
+            </g>
+            <g data-case="2">
+              <path class="signal" pathLength="1" d="M307 107h47"/>
+              <rect class="ready" x="354" y="84" width="122" height="46" rx="8"/>
+              <text class="dark" x="415" y="107">待发送</text>
+            </g>
+            <g data-case="3">
+              <path class="signal" pathLength="1" d="m280 134 25 35h49m60 23v11H144v-71m-6 7 6-7 6 7"/>
+              <rect class="bolt" x="354" y="146" width="122" height="46" rx="8"/>
+              <text class="dark" x="415" y="169">改写草稿</text>
+            </g>
+          </svg>
+        </div>
+        <div class="choices">
+          <label for="one">资料不全</label>
+          <label for="two">复核通过</label>
+          <label for="three">退回修改</label>
+        </div>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <p data-case="1"><b>先补资料。</b> 工单没有订单号，客服无法确认适用条款。流程暂停，草稿留在队列里。</p>
+          <p data-case="2"><b>进入待发送队列。</b> 客服已核对订单和条款。示例到此结束，没有向客户发送消息。</p>
+          <p data-case="3"><b>返回起草步骤。</b> 草稿引用了过期条款。带着复核意见重新起草，修改后仍需人工确认。</p>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+  <section id="start" class="guide band" aria-labelledby="start-title">
+    <div>
+      <p class="kicker">工作流设计</p>
+      <h2 id="start-title">先画出需要人判断的地方</h2>
+      <p class="lead">用一条常见工单和一条例外工单验证流程。两条路都走得通，再接入实际业务。</p>
+    </div>
+    <ol role="list">
+      <li><span class="step" aria-hidden="true">01</span><h3>明确输入和交付结果</h3>
+        <p>例如输入订单号与客户问题，交付一份带条款来源的回复草稿。先用脱敏样本完成试跑。</p></li>
+      <li><span class="step" aria-hidden="true">02</span><h3>在画布上接入复核</h3>
+        <p>将查询结果交给起草步骤，再交给人工复核。给资料不足和需要改写的工单分别设置去向。</p></li>
+      <li><span class="step" aria-hidden="true">03</span><h3>跟踪一次实际运行</h3>
+        <p>逐步检查输入、输出与复核意见。若涉及多个系统，可先看<a href="reports.html#joint">对账联测回放</a>，了解执行记录如何衔接。</p></li>
+    </ol>
+  </section>
+  <section class="band" aria-labelledby="next-title">
+    <p class="kicker">按项目交付</p>
+    <h2 id="next-title">从试跑到团队使用</h2>
+    <div class="more">
+      <a href="https://forge.ailurus.top/"><strong>打开 Forge</strong><span aria-hidden="true">↗</span>
+        <p>适用于已开通的项目。实际工作区和可用组件由项目配置决定。</p></a>
+      <a href="kova.html"><strong>遇到中断怎么办</strong><span aria-hidden="true">→</span>
+        <p>从执行记录判断哪些步骤已经完成，哪些需要回查。</p></a>
+      <a href="index.html?product=forge#contact"><strong>讨论企业接入</strong><span aria-hidden="true">→</span>
+        <p>带上当前的业务流程、系统范围与人工复核要求，确认试点边界。</p></a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 硅知睿智能科技（烟台）有限公司</span>
+  <div class="links"><a href="index.html">首页</a><a href="products.html">产品与计费</a><a href="index.html?product=forge#contact">联系我们</a><a href="https://beian.miit.gov.cn/">鲁ICP备2026068827号-1</a></div>
+</div></footer>
+</body>
+</html>

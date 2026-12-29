@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memorus · 为业务保留可查询的记忆｜硅知睿智能科技</title>
+<meta name="description" content="用交付日期变更的例子理解业务记忆。对比暂定日期、确认记录和待核实的变更，了解企业试点如何确定记忆边界。">
+<link rel="icon" href="house-01.png">
+<link rel="stylesheet" href="product-v1.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="主导航">
+  <a class="brand" href="index.html"><img src="house-01.png" width="36" height="36" alt="">硅知睿智能科技</a>
+  <div class="links">
+    <a href="products.html">产品与计费</a>
+    <a href="downloads.html">软件下载</a>
+    <a href="guides.html">产品图解</a>
+    <a href="library.html">技术资料</a>
+  </div>
+</nav></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="product">
+    <div>
+      <p class="kicker">业务记忆　/　企业试点</p>
+      <h1 id="product">Memorus</h1>
+      <p class="tagline">上次确认的交付日，是哪一天？</p>
+      <p class="lead">Memorus 帮助应用保留可查询的业务事实。试着给同一个项目增加一条消息，看看客服该怎样区分客户的意向和双方的约定。</p>
+      <div class="actions">
+        <a class="primary" href="index.html?product=memorus#contact">讨论试点需求 <span aria-hidden="true">→</span></a>
+        <a href="#start">看试点方法 ↓</a>
+      </div>
+    </div>
+    <div class="demo" id="demo">
+      <div class="rail"><span>交互示例</span><span>模拟项目 · 交付日期</span></div>
+      <fieldset>
+        <legend class="sr">切换项目收到的消息，比较应该如何回答交付日期</legend>
+        <input type="radio" name="scene" id="one" checked>
+        <input type="radio" name="scene" id="two">
+        <input type="radio" name="scene" id="three">
+        <div class="diagram" aria-hidden="true">
+          <svg viewBox="0 0 480 214" xmlns="http://www.w3.org/2000/svg">
+            <path class="wire" d="M35 24v166m18-155h209m-209 72h209m-209 72h209"/>
+            <g class="plate">
+              <rect x="59" y="10" width="174" height="50" rx="7"/>
+              <rect x="59" y="82" width="174" height="50" rx="7"/>
+              <rect x="59" y="154" width="174" height="50" rx="7"/>
+            </g>
+            <circle class="bolt" cx="35" cy="35" r="7"/>
+            <circle class="through" cx="35" cy="107" r="7"/><circle class="through" cx="35" cy="179" r="7"/>
+            <text x="146" y="35">意向　6月12日</text>
+            <rect class="plate" x="314" y="39" width="153" height="145" rx="10"/>
+            <rect class="shell" x="307" y="31" width="153" height="145" rx="10"/>
+            <path class="wire" d="M307 74h153m-122-51v18m31-18v18m30-18v18m30-18v18"/>
+            <text class="fine" x="383" y="56">确认的交付日</text>
+            <g data-case="1">
+              <text class="fine" x="146" y="107">等待确认</text>
+              <text class="fine" x="146" y="179">尚无更新</text>
+              <path class="signal" pathLength="1" d="M233 35h35v72h38"/>
+              <text x="383" y="116">尚未确定</text>
+            </g>
+            <g data-case="2 3">
+              <rect class="ready" x="59" y="82" width="174" height="50" rx="7"/>
+              <text class="dark" x="146" y="107">确认　6月15日</text>
+              <circle class="ready" cx="35" cy="107" r="7"/>
+              <path class="signal" pathLength="1" d="M233 107h74m-10-8 10 8-10 8"/>
+              <text x="383" y="110" style="font-size:31px">06 / 15</text>
+            </g>
+            <g data-case="2"><text class="fine" x="146" y="179">尚无更新</text>
+              <path class="wire" d="m373 146 7 7 15-16"/>
+            </g>
+            <g data-case="3">
+              <text x="146" y="179">提议　6月18日</text>
+              <circle class="bolt" cx="35" cy="179" r="7"/>
+              <path class="wire etched" d="M233 179h35v-34h39"/>
+              <text class="fine" x="383" y="147">变更待核实</text>
+            </g>
+          </svg>
+        </div>
+        <div class="choices">
+          <label for="one">只有意向</label>
+          <label for="two">双方确认</label>
+          <label for="three">又有变更</label>
+        </div>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <p data-case="1"><b>还不能承诺。</b> 客户希望 6 月 12 日交付，但团队尚未确认。先询问负责人。</p>
+          <p data-case="2"><b>答复 6 月 15 日。</b> 双方已确认交付时间。保留对应的确认记录，便于同事接手时核对。</p>
+          <p data-case="3"><b>原约定仍是 6 月 15 日。</b> 改到 18 日只是一项提议。需双方确认后再更新，不能直接覆盖原约定。</p>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+  <section id="start" class="guide band" aria-labelledby="start-title">
+    <div>
+      <p class="kicker">试点设计</p>
+      <h2 id="start-title">先约定什么值得记住</h2>
+      <p class="lead">这是业务规则的模拟。实际试点需要和团队约定事实来源、确认权限以及记录的保留期限。</p>
+    </div>
+    <ol role="list">
+      <li><span class="step" aria-hidden="true">01</span><h3>圈定一个反复出现的问题</h3>
+        <p>例如交付日期、收货偏好或最近一次沟通结论。只选取业务需要的字段，用样本验证查询结果。</p></li>
+      <li><span class="step" aria-hidden="true">02</span><h3>保留确认依据</h3>
+        <p>让同事能区分提议和已经生效的约定。出现冲突时，先向负责人核实，再更新业务记录。</p></li>
+      <li><span class="step" aria-hidden="true">03</span><h3>换个人继续问</h3>
+        <p>用不同角色复测可见范围，检查过期和未确认的消息有没有被当成事实。可用<a href="index.html#plan">验收清单</a>记录结果。</p></li>
+    </ol>
+  </section>
+  <section class="band" aria-labelledby="next-title">
+    <p class="kicker">企业知识与协作</p>
+    <h2 id="next-title">把记忆放进业务流程</h2>
+    <div class="more">
+      <a href="atlas.html"><strong>知识库三维图解</strong><span aria-hidden="true">→</span>
+        <p>从一份手册出发，看看资料来源、权限和恢复各自解决什么问题。</p></a>
+      <a href="forge.html"><strong>加入人工复核</strong><span aria-hidden="true">→</span>
+        <p>遇到条件不明的工单，试着把判断交给业务负责人。</p></a>
+      <a href="practice.html"><strong>练习判断验收结果</strong><span aria-hidden="true">→</span>
+        <p>用九个模拟案例检查证据是否充分，看看还有什么需要复测。</p></a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 硅知睿智能科技（烟台）有限公司</span>
+  <div class="links"><a href="index.html">首页</a><a href="products.html">产品与计费</a><a href="index.html?product=memorus#contact">联系我们</a><a href="https://beian.miit.gov.cn/">鲁ICP备2026068827号-1</a></div>
+</div></footer>
+</body>
+</html>

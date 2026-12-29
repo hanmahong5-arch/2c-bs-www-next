@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kova · 任务执行与中断恢复｜硅知睿智能科技</title>
+<meta name="description" content="当工单系统没有返回回执，如何判断能否重试？通过三种故障场景理解 Kova 的执行记录、回查与恢复，查看历史测试。">
+<link rel="icon" href="house-01.png">
+<link rel="stylesheet" href="product-v1.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="主导航">
+  <a class="brand" href="index.html"><img src="house-01.png" width="36" height="36" alt="">硅知睿智能科技</a>
+  <div class="links">
+    <a href="products.html">产品与计费</a>
+    <a href="downloads.html">软件下载</a>
+    <a href="guides.html">产品图解</a>
+    <a href="library.html">技术资料</a>
+  </div>
+</nav></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="product">
+    <div>
+      <p class="kicker">任务执行引擎　/　企业项目交付</p>
+      <h1 id="product">Kova</h1>
+      <p class="tagline">任务中断，下一步从哪里开始？</p>
+      <p class="lead">Kova 记录任务的执行进度。以创建工单为例，系统发出请求后没收到回执。接下来该补发，还是等一等？</p>
+      <div class="actions">
+        <a class="primary" href="durable.html">进入中断恢复演练 <span aria-hidden="true">→</span></a>
+        <a href="#start">看判断依据 ↓</a>
+      </div>
+    </div>
+    <div class="demo" id="demo">
+      <div class="rail"><span>交互示例</span><span>模拟建单 · 不写入业务系统</span></div>
+      <fieldset>
+        <legend class="sr">比较三种建单回查结果，判断是否重试</legend>
+        <input type="radio" name="scene" id="one" checked>
+        <input type="radio" name="scene" id="two">
+        <input type="radio" name="scene" id="three">
+        <div class="diagram" aria-hidden="true">
+          <svg viewBox="0 0 480 214" xmlns="http://www.w3.org/2000/svg">
+            <text class="fine" x="66" y="20">执行记录</text><text class="fine" x="240" y="20">工单系统</text><text class="fine" x="413" y="20">下一步</text>
+            <g class="wire etched">
+              <path d="M66 42v151m174-151v151m173-151v151"/>
+            </g>
+            <g class="wire"><path d="M66 60h174m-10-8 10 8-10 8M66 140h174m-10-8 10 8-10 8"/></g>
+            <text class="fine" x="151" y="43">请求</text>
+            <circle class="through" cx="66" cy="60" r="6"/><circle class="through" cx="240" cy="60" r="6"/>
+            <path class="wire etched" d="M240 99h-76m-23 0H66"/>
+            <path class="signal" pathLength="1" d="m146 93 12 12m0-12-12 12"/>
+            <text class="fine" x="151" y="123">回查</text>
+            <circle class="through" cx="66" cy="140" r="6"/><circle class="bolt" cx="240" cy="140" r="6"/>
+            <g class="wire"><path d="M66 170v12h169m10 0h168v-18"/></g>
+            <rect class="plate" x="11" y="160" width="112" height="40" rx="7"/>
+            <text x="67" y="180">同一编号</text>
+            <g data-case="1">
+              <path class="signal" pathLength="1" d="M246 140h87m-10-9 10 9-10 9"/>
+              <rect class="ready" x="337" y="116" width="140" height="48" rx="8"/>
+              <text class="dark" x="407" y="140">沿用原单</text>
+              <rect class="plate" x="184" y="160" width="112" height="40" rx="7"/><text x="240" y="180">已建单</text>
+            </g>
+            <g data-case="2">
+              <path class="signal" pathLength="1" d="M246 140h87m-10-9 10 9-10 9"/>
+              <rect class="light" x="337" y="116" width="140" height="48" rx="8"/>
+              <text class="dark" x="407" y="140">按原号补发</text>
+              <rect class="plate" x="184" y="160" width="112" height="40" rx="7"/><text x="240" y="180">未建单</text>
+            </g>
+            <g data-case="3">
+              <path class="signal" pathLength="1" d="M246 140h43m8-8v16m7-16v16"/>
+              <rect class="bolt" x="337" y="116" width="140" height="48" rx="8"/>
+              <text class="dark" x="407" y="140">暂停确认</text>
+              <rect class="plate" x="184" y="160" width="112" height="40" rx="7"/><text x="240" y="180">未知</text>
+            </g>
+          </svg>
+        </div>
+        <div class="choices">
+          <label for="one">回执丢失</label>
+          <label for="two">请求未达</label>
+          <label for="three">回查超时</label>
+        </div>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <p data-case="1"><b>沿用原工单。</b> 接收方按业务编号查到了已有记录。补回工单号，继续后续步骤。</p>
+          <p data-case="2"><b>按原编号补发。</b> 本例已确认首次请求未送达，且接收方按编号去重。满足这两个条件才重试。</p>
+          <p data-case="3"><b>暂停并请人核实。</b> 超时无法说明工单是否已经创建。先保留待确认状态，避免重复建单。</p>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+  <section id="start" class="guide band" aria-labelledby="start-title">
+    <div>
+      <p class="kicker">恢复判断</p>
+      <h2 id="start-title">一笔业务，保留同一个编号</h2>
+      <p class="lead">图中是便于理解的简化示例。实际接入时，恢复策略取决于外部系统能否去重、回查和提供可靠的结果。</p>
+    </div>
+    <ol role="list">
+      <li><span class="step" aria-hidden="true">01</span><h3>执行前记录意图</h3>
+        <p>将操作和业务编号一起保存。流程重启后，即使缺少回执，也能找到这次请求的依据。</p></li>
+      <li><span class="step" aria-hidden="true">02</span><h3>恢复后核对外部结果</h3>
+        <p>查到结果就引用原记录。只有确认请求未生效且满足重试条件，才沿用同一编号再提交。</p></li>
+      <li><span class="step" aria-hidden="true">03</span><h3>让未知结果保持可见</h3>
+        <p>没有可靠结论时保留待确认状态。用<a href="durable.html">浏览器演练</a>分别模拟三种情况，再刷新页面检查恢复位置。</p></li>
+    </ol>
+  </section>
+  <section class="band" aria-labelledby="next-title">
+    <p class="kicker">验证与接入</p>
+    <h2 id="next-title">查阅记录，复现过程</h2>
+    <div class="more">
+      <a href="reports.html#suite"><strong>历史测试结果</strong><span aria-hidden="true">→</span>
+        <p>按模块查看 2026 年 3 月 1 日的 1,485 项测试，以及当次报告的覆盖范围。</p></a>
+      <a href="reports.html#joint"><strong>三方联测回放</strong><span aria-hidden="true">→</span>
+        <p>沿着五个事件，查看 Forge、Kova 与 Lumen 如何协作完成一次模拟对账。</p></a>
+      <a href="https://docs.ailurus.top/kova/quickstart"><strong>开发者入门</strong><span aria-hidden="true">↗</span>
+        <p>查看运行第一个任务需要的环境、配置与验证步骤。</p></a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 硅知睿智能科技（烟台）有限公司</span>
+  <div class="links"><a href="index.html">首页</a><a href="products.html">产品与计费</a><a href="index.html?product=kova#contact">联系我们</a><a href="https://beian.miit.gov.cn/">鲁ICP备2026068827号-1</a></div>
+</div></footer>
+</body>
+</html>

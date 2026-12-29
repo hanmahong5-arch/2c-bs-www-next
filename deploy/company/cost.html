@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>企业 AI 部署费用测算｜硅知睿智能科技</title>
-<meta name="description" content="在同一周期内比较内网、云端和混合部署的首次投入、持续费用和每项任务成本，导出可复核的测算明细。">
+<meta name="description" content="按 Token 用量估算每月调用费，在同一周期内比较内网、云端和混合部署的首次投入、持续费用和每项任务成本，导出可复核的测算明细。">
 <link rel="icon" href="house-01.png">
 <style>
 *{box-sizing:border-box}
@@ -106,11 +106,62 @@ footer{padding:0 0 48px}
  td input{border:none;padding-block:3px}
  table{margin-top:6px}figure{break-inside:avoid}
 }
+#tokens{margin:0 0 38px;scroll-margin-top:20px;border-color:#b8b7a9}
+#tokens summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;font-size:17px;line-height:1.5}
+#tokens summary::-webkit-details-marker{display:none}
+#tokens summary:before{content:"";display:inline-block;border:1px solid var(--ink);width:15px;height:16px;box-shadow:inset 0 4px var(--paper),inset 0 6px var(--ink);background:radial-gradient(circle,var(--ink) 1px,transparent 1px) .5px 0/5px 5px}
+#tokens summary span{flex:1}
+#tokens summary:after{content:"＋";font-weight:400;font-size:21px}
+#tokens[open] summary:after{content:"−"}
+#tokens summary:hover{color:var(--accent)}
+#tokens .estimate{display:grid;grid-template-columns:1.08fr 1fr;align-items:start;gap:clamp(28px,4vw,60px);padding:4px 0 32px}
+.estimate>*{min-width:0}
+#tokens p{margin:0;font-size:14px}
+#tokens p+p{margin-top:8px}
+.estimate a{display:inline-block;color:var(--accent)}
+.rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:22px}
+.rates label,.destination{display:flex;flex-direction:column;font-weight:600;font-size:14px;gap:5px}
+.rates input,#tokens select{font:400 16px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;border:1px solid #a6a597;min-height:46px;padding:9px 10px;border-radius:5px;min-width:0;max-width:100%;width:100%;color:var(--ink);background:#fffdf7;font-variant-numeric:tabular-nums}
+#tokens select{cursor:pointer}
+#tokens .actions{margin-top:18px}
+#tokens .actions button{border-radius:5px}
+#tokens .entry-msg{margin-top:12px;color:var(--accent)}
+.month-result{background:#16372e;color:#f8f6ef;border-radius:14px;padding:clamp(24px,2.7vw,36px);font-variant-numeric:tabular-nums}
+.month-result .eyebrow{color:#ffd0aa}
+.month-result .eyebrow:before{background:#ff9567}
+.month-result output{font-weight:bold;line-height:1.3;letter-spacing:-.035em;overflow-wrap:anywhere;font-size:clamp(28px,3vw,43px);display:block;margin:10px 0}
+#tokens .month-result p{color:#e0e9df;overflow-wrap:anywhere}
+#tokens .month-result .destination{margin-top:18px;padding-top:16px;border-top:1px solid #6b8879}
+#tokens .month-result button{display:block;width:100%;margin-top:14px;border-radius:5px;min-height:46px;color:var(--ink);background:var(--paper);border:none;font-size:15px}
+#tokens .month-result button:not(:disabled):hover{background:#ffe0bf}
+#tokens .month-result :focus-visible{outline-color:#ffc18a}
+#tokens #preapply{color:#ffd9b6;margin-top:12px}
+#assumptions{margin-top:12px}
+#assumptions p{margin-top:6px;font-size:14px;overflow-wrap:anywhere}
+#estimate-link{display:inline-block;color:var(--accent);padding:8px 0}
+@media(max-width:960px){
+  #tokens .estimate{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  #tokens{margin-bottom:28px}
+  #tokens .estimate{gap:18px}
+  .rates{gap:12px}
+  .rates input,#tokens select{padding:8px 6px}
+  .rates label{font-size:13px}
+  #tokens summary{font-size:16px;gap:10px}
+  .month-result{padding:20px}
+  #tokens .actions button{padding-inline:12px}
+}
+@media(max-width:380px){
+  .rates label{line-height:1.5;justify-content:space-between}
+  .rates input,#tokens select{font-size:16px;padding-inline:5px}
+}
+@media print{#estimate-link,#tokens{display:none}#assumptions p{font-size:12px}}
 </style>
 </head>
 <body>
 <header>
-<nav class="wrap"><a class="brand" href="./"><img src="house-01.png" alt="">硅知睿智能科技</a><a href="./#compare">← 部署选型</a></nav>
+<nav class="wrap"><a class="brand" href="index.html"><img src="house-01.png" alt="">硅知睿智能科技</a><a href="index.html#compare">← 部署选型</a></nav>
 <div class="wrap intro">
   <div class="eyebrow">项目工具　/　费用比较</div>
   <h1>部署费用测算</h1>
@@ -119,6 +170,42 @@ footer{padding:0 0 48px}
 </header>
 <main class="wrap">
 <noscript>在线测算需要 JavaScript。您也可以<a href="ai-project-v1.xlsx" download>下载 Excel 工作簿</a>离线比较。</noscript>
+<details id="tokens" hidden>
+  <summary><span>用 Token 数量估算月调用费</span></summary>
+  <div class="estimate">
+    <div>
+      <p>输入和输出分别计价。请使用同一款模型、同一币种的单价。<a href="https://hub.ailurus.top/pricing" target="_blank" rel="noopener noreferrer">新窗口查看模型价目 ↗</a></p>
+      <div class="rates">
+        <label>单价单位<select id="rate-unit"><option value="6">每百万 Token</option><option value="9">每千 Token</option></select></label>
+        <label>计价币种<select id="rate-currency"><option value="CNY">人民币 ¥</option><option value="USD">美元 $</option></select></label>
+        <label>输入单价<input type="text" id="rate-in" inputmode="decimal" autocomplete="off" placeholder="按价目填写"></label>
+        <label>输出单价<input type="text" id="rate-out" inputmode="decimal" autocomplete="off" placeholder="按价目填写"></label>
+        <label>每次输入 Token<input type="text" id="count-in" inputmode="numeric" autocomplete="off" placeholder="平均值"></label>
+        <label>每次输出 Token<input type="text" id="count-out" inputmode="numeric" autocomplete="off" placeholder="平均值"></label>
+        <label>每月请求次数<input type="text" id="calls" inputmode="numeric" autocomplete="off" placeholder="含重试"></label>
+        <label id="fx-label" hidden>1 美元折合人民币<input type="text" id="fx" inputmode="decimal" autocomplete="off" placeholder="自填预算汇率"></label>
+      </div>
+      <p id="rate-warning" class="entry-msg" role="status"></p>
+      <div class="actions">
+        <button id="rate-sample">试算一组示例</button>
+        <button id="rate-clear">清空试算</button>
+        <button id="rate-undo" hidden>撤销</button>
+      </div>
+    </div>
+    <div class="month-result">
+      <div class="eyebrow">每月模型调用费</div>
+      <div role="status" aria-atomic="true">
+        <output id="monthly" for="rate-in rate-out count-in count-out calls fx">待填写</output>
+        <p id="pieces"></p>
+        <p id="rate-source"></p>
+      </div>
+      <label class="destination">将试算结果填入<select id="destination"><option value="0">内网 · 月调用费</option><option value="1" selected>云端 · 月调用费</option><option value="2">混合 · 月调用费</option></select></label>
+      <p id="preapply" role="status"></p>
+      <button id="apply-rate" disabled>填入费用表</button>
+    </div>
+  </div>
+  <p class="estimate-note" style="margin-bottom:22px">月调用费 =（每次输入量 × 输入单价 + 每次输出量 × 输出单价）× 月请求次数 ÷ 单价对应的 Token 数量。这里按固定单价试算，未计缓存折扣、阶梯价格和按次收费。数据只在当前页计算。</p>
+</details>
 <div class="controls">
   <fieldset><legend>评估周期</legend>
     <div class="tabs">
@@ -140,6 +227,8 @@ footer{padding:0 0 48px}
     </table>
     <p class="quiet">没有该项费用请填 0，未知请留空。仅计算填齐的方案。</p>
     <p role="alert" id="warning"></p>
+    <div id="assumptions" role="status" aria-atomic="true"></div>
+    <a id="estimate-link" href="#tokens" hidden>不知道月调用费？从 Token 用量试算 ↑</a>
     <div class="actions">
       <button id="clear">清空输入</button>
       <button id="sample">载入示例</button>
@@ -163,7 +252,7 @@ footer{padding:0 0 48px}
   <a href="ai-project-v1.xlsx" download>下载项目工作簿，分别填写任务量 ↓</a>
 </details>
 </main>
-<footer class="wrap row"><span>硅知睿智能科技（烟台）有限公司</span><a href="./#plan">继续制定验收标准 →</a><a href="https://beian.miit.gov.cn/">鲁ICP备2026068827号-1</a></footer>
+<footer class="wrap row"><span>硅知睿智能科技（烟台）有限公司</span><a href="index.html#plan">继续制定验收标准 →</a><a href="https://beian.miit.gov.cn/">鲁ICP备2026068827号-1</a></footer>
 <script>
 const get = id => document.getElementById(id);
 const names = ['内网','云端','混合'];
@@ -229,6 +318,9 @@ function calculate() {
   const ceiling = Math.max(1,...ready.map(p=>p.total));
   const totals = document.querySelectorAll('tfoot td');
   exportRows = [['数据来源','方案','周期（月）',...fields,'每月合计','周期总投入','每月通过任务数','每项任务成本（元）','币种']];
+  const calculated = cells.some(input=>input.estimate);
+  get('assumptions').replaceChildren();
+  if (calculated) exportRows[0].push('月调用费试算依据');
   const yuan = value => value===null ? '' : (value/100).toFixed(2);
   plans.forEach((p,i)=>{
     const row = chart[i];
@@ -241,6 +333,15 @@ function calculate() {
       ? '请补充' + fields.filter((_,n)=>p.costs[n]===null).join('、')
       : '持续费用 ' + money(p.ongoing) + (p.unit===null ? ' · 暂无单项成本' : ' · 每项 ' + (p.unit>0 && p.unit<1 ? '低于 ¥0.01' : money(p.unit)));
     exportRows.push([source,p.name,months,...p.costs.map(yuan),yuan(p.monthly),yuan(p.total),tasks??'',p.unit===null?'':Number((p.unit/100).toPrecision(12)),'CNY']);
+    if (calculated) {
+      const note = cells[fields.indexOf('月调用费')*names.length+i].estimate || '';
+      exportRows.at(-1).push(note);
+      if (note) {
+        const explanation = document.createElement('p');
+        explanation.textContent = p.name + '月调用费 · ' + note;
+        get('assumptions').append(explanation);
+      }
+    }
   });
   let summary = '填齐至少两种方案后，可查看投入差额。';
   if (ready.length>=2) {
@@ -258,9 +359,13 @@ function calculate() {
   get('print').disabled = bad || !ready.length;
   get('undo').hidden = !snapshot;
 }
+function rememberInputs() {
+  snapshot = inputs.map(input=>[input.value,input.dataset.example,input.estimate]);
+}
 function replace(values) {
-  snapshot = inputs.map(input=>[input.value,input.dataset.example]);
+  rememberInputs();
   inputs.forEach((input,i)=>{
+    input.estimate = null;
     if (values) input.value = values[i];
     else input.value = '';
     input.dataset.example = values?'yes':'no';
@@ -268,6 +373,7 @@ function replace(values) {
   calculate();
 }
 inputs.forEach(input=>input.oninput=()=>{
+  input.estimate = null;
   input.dataset.example='no';
   snapshot=null;
   calculate();
@@ -276,7 +382,7 @@ document.querySelectorAll('[name=months]').forEach(input=>input.onchange=calcula
 get('sample').onclick=()=>replace(sample);
 get('clear').onclick=()=>replace(null);
 get('undo').onclick=()=>{
-  inputs.forEach((input,i)=>[input.value,input.dataset.example]=snapshot[i]);
+  inputs.forEach((input,i)=>[input.value,input.dataset.example,input.estimate]=snapshot[i]);
   snapshot=null;
   calculate();
 };
@@ -292,6 +398,180 @@ get('download').onclick=()=>{
 replace(sample);
 snapshot=null;
 calculate();
+</script>
+<script>
+// Rates use millionths per million tokens (or billionths per thousand).
+// Carry integer fractions, including the optional currency conversion, until month-end rounding.
+{
+  const panel = get('tokens');
+  const unit = get('rate-unit');
+  const currency = get('rate-currency');
+  const target = get('destination');
+  const parts = ['rate-in','rate-out','count-in','count-out','calls','fx'].map(get);
+  const [inPrice,outPrice,perIn,perOut,calls,fx] = parts;
+  const divisor = 1000000000000n;
+  let places = Number(unit.value);
+  let previousRates = null;
+  let estimate = null;
+  function parseDecimal(input, scale) {
+    const raw = input.value.trim();
+    const valid = !raw || (scale ? /^\d{1,9}(?:\.\d+)?$/ : /^\d{1,9}$/).test(raw);
+    const [a,b=''] = raw.split('.');
+    const ok = valid && b.length <= scale;
+    input.setAttribute('aria-invalid',String(!ok));
+    if (!ok || !raw) return null;
+    return BigInt(a + b.padEnd(scale,'0'));
+  }
+  function decimal(value, scale) {
+    const digits = value.toString().padStart(scale+1,'0');
+    return digits.slice(0,-scale) + '.' + digits.slice(-scale);
+  }
+  function cents(value, denominator=divisor) {
+    return (value*100n + denominator/2n)/denominator;
+  }
+  function display(value, symbol, denominator=divisor) {
+    const rounded = cents(value,denominator);
+    if (value>0n && !rounded) return '低于 ' + symbol + '0.01';
+    return symbol + (rounded/100n).toLocaleString('zh-CN') + '.' + String(rounded%100n).padStart(2,'0');
+  }
+  function currentCell() {
+    return cells[fields.indexOf('月调用费')*names.length + Number(target.value)];
+  }
+  function preview() {
+    get('apply-rate').disabled = !estimate;
+    if (!estimate) return;
+    const old = currentCell().value.trim();
+    get('preapply').textContent = (old ? '将替换原值 ' + old + ' 元' : '将填入空白项') +
+      '，可在下表撤销。调整试算后需再次填入。';
+  }
+  function recalcRates() {
+    estimate = null;
+    const usd = currency.value==='USD';
+    const symbol = usd ? '$' : '¥';
+    get('fx-label').hidden = !usd;
+    const entered = parts.slice(0,5).map((input,i)=>parseDecimal(input,i<2 ? places : 0));
+    const exchange = usd ? parseDecimal(fx,6) : 1000000n;
+    const invalid = parts.slice(0,usd ? 6 : 5).some(input=>input.getAttribute('aria-invalid')==='true');
+    const example = parts.slice(0,5).some(input=>input.dataset.example==='yes');
+    const warning = get('rate-warning');
+    const monthly = get('monthly');
+    const pieces = get('pieces');
+    const status = get('preapply');
+    const source = get('rate-source');
+    source.textContent = example ? '含演示数据，仅用于说明算法，不代表实际价格。' : '按自填单价估算，以实际账单为准。';
+    warning.textContent = invalid ? '请填写非负数字，整数部分最多 9 位。Token 量和次数须为整数，单价最多 ' + places + ' 位小数，汇率最多 6 位小数。' : '';
+    status.textContent = '';
+    get('apply-rate').disabled = true;
+    if (invalid || entered.includes(null)) {
+      monthly.textContent = invalid ? '请检查输入' : '待填写';
+      pieces.textContent = '填入两项单价、平均输入输出量和每月请求次数。免费项请填 0。';
+      return;
+    }
+    const [inputRate,outputRate,inputQty,outputQty,requests] = entered;
+    const costIn = inputRate*inputQty*requests;
+    const costOut = outputRate*outputQty*requests;
+    const total = costIn + costOut;
+    monthly.textContent = display(total,symbol);
+    pieces.textContent = '输入 ' + display(costIn,symbol) + '　·　输出 ' + display(costOut,symbol) + '。总额先合计再舍入。';
+    if (usd && !exchange) {
+      status.textContent = '填入大于零的预算汇率后，才可折算成人民币。';
+      if (exchange===0n) fx.setAttribute('aria-invalid','true');
+      return;
+    }
+    const yuanCost = total * exchange;
+    const amount = cents(yuanCost,divisor*1000000n);
+    if (usd) pieces.textContent += ' 折合 ' + display(yuanCost,'¥',divisor*1000000n) + '。';
+    if (amount>99999999999n || (yuanCost>0n && !amount)) {
+      status.textContent = amount>99999999999n ? '超过费用表可填写的金额上限。' : '金额舍入后不足一分，请单独记录。';
+      return;
+    }
+    const raw = element=>element.value.trim();
+    const note = (example?'含演示数据':'自填估算') + ' · 每月 ' + requests + ' 次，每次输入 ' + inputQty +
+      '、输出 ' + outputQty + ' Token。' + unit.selectedOptions[0].textContent + ' 输入 ' + symbol + raw(inPrice) +
+      '、输出 ' + symbol + raw(outPrice) + (usd ? '，折算汇率 ' + raw(fx) : '') + '。';
+    estimate = {value:decimal(amount,2),note,example};
+    preview();
+  }
+  function resetRates(sample) {
+    previousRates = {
+      values:parts.map(p=>[p.value,p.dataset.example]),
+      currency:currency.value,unit:unit.value
+    };
+    currency.value = 'CNY';
+    unit.value = '6';
+    places = 6;
+    parts.forEach((p,i)=>{
+      p.value = sample ? ['2','8','1200','300','10000',''][i] : '';
+      p.dataset.example = sample && i<5 ? 'yes' : 'no';
+    });
+    get('rate-undo').hidden = false;
+    recalcRates();
+  }
+  function edited() {
+    get('rate-undo').hidden = true;
+    previousRates = null;
+    recalcRates();
+  }
+  parts.forEach(input=>input.oninput=()=>{
+    input.dataset.example = 'no';
+    edited();
+  });
+  unit.onchange = () => {
+    const next = Number(unit.value);
+    const current = [inPrice,outPrice].map(input=>parseDecimal(input,places));
+    const converted = current.map(value=>value===null ? '' : decimal(value,next).replace(/0+$/,'').replace(/\.$/,''));
+    if ([inPrice,outPrice].some((input,i)=>input.getAttribute('aria-invalid')==='true'||converted[i].split('.')[0].length>9)) {
+      unit.value = String(places);
+      get('rate-warning').textContent = '当前单价无法换算，请检查单价或清空后再切换单位。';
+      return;
+    }
+    [inPrice.value,outPrice.value] = converted;
+    places = next;
+    edited();
+    get('rate-warning').textContent = converted.some(Boolean) ? '已按新单位同步换算单价，总价不变。' : '';
+  };
+  currency.onchange = () => {
+    edited();
+    if (inPrice.value || outPrice.value) get('rate-warning').textContent = '已切换币种，单价数字保持原样。请按新币种核对单价。';
+  };
+  target.onchange = recalcRates;
+  get('rate-sample').onclick = ()=>resetRates(true);
+  get('rate-clear').onclick = ()=>resetRates(false);
+  get('rate-undo').onclick = () => {
+    if (!previousRates) return;
+    parts.forEach((p,i)=>[p.value,p.dataset.example]=previousRates.values[i]);
+    currency.value = previousRates.currency;
+    unit.value = previousRates.unit;
+    places = Number(unit.value);
+    edited();
+    get('rate-sample').focus();
+  };
+  get('apply-rate').onclick = () => {
+    recalcRates();
+    if (!estimate) return;
+    const cell = currentCell();
+    rememberInputs();
+    cell.value = estimate.value;
+    cell.dataset.example = estimate.example ? 'yes' : 'no';
+    cell.estimate = estimate.note;
+    calculate();
+    cell.focus({preventScroll:true});
+    cell.scrollIntoView({block:'center'});
+  };
+  document.querySelector('.workspace').addEventListener('input',preview);
+  ['sample','clear','undo'].forEach(id=>get(id).addEventListener('click',preview));
+  function openRates() {
+    if (location.hash!=='#tokens') return;
+    panel.open = true;
+    panel.scrollIntoView({block:'start'});
+  }
+  panel.hidden = false;
+  get('estimate-link').hidden = false;
+  get('estimate-link').onclick = () => {panel.open=true;};
+  window.addEventListener('hashchange',openRates);
+  recalcRates();
+  openRates();
+}
 </script>
 </body>
 </html>

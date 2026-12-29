@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lux · 在命令行里协作编程｜硅知睿智能科技</title>
+<meta name="description" content="了解 Lux 命令行编程助手如何查看会话用量和费用估算。比较缓存读写与缺少单价的情形，了解团队接入和 Lumen 下载方式。">
+<link rel="icon" href="house-01.png">
+<link rel="stylesheet" href="product-v1.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="主导航">
+  <a class="brand" href="index.html"><img src="house-01.png" width="36" height="36" alt="">硅知睿智能科技</a>
+  <div class="links">
+    <a href="products.html">产品与计费</a>
+    <a href="downloads.html">软件下载</a>
+    <a href="guides.html">产品图解</a>
+    <a href="library.html">技术资料</a>
+  </div>
+</nav></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="product">
+    <div>
+      <p class="kicker">命令行工具　/　团队项目接入</p>
+      <h1 id="product">Lux</h1>
+      <p class="tagline">这次编程，用量花在了哪里？</p>
+      <p class="lead">Lux 在终端里协助团队完成编码任务。用会话中的 /cost 查看输入、输出和缓存用量，判断一份费用估算是否完整。</p>
+      <div class="actions">
+        <a class="primary" href="index.html?product=lux#contact">咨询团队接入 <span aria-hidden="true">→</span></a>
+        <a href="#start">使用指南 ↓</a>
+      </div>
+    </div>
+    <div class="demo" id="demo">
+      <div class="rail"><span>交互示例</span><span>用量示例 · 未调用模型</span></div>
+      <fieldset>
+        <legend class="sr">对比会话用量，了解缓存读取比例和单价缺失的含义</legend>
+        <input type="radio" name="scene" id="one" checked>
+        <input type="radio" name="scene" id="two">
+        <input type="radio" name="scene" id="three">
+        <div class="diagram" aria-hidden="true">
+          <svg viewBox="0 0 480 214" xmlns="http://www.w3.org/2000/svg">
+            <rect class="plate" x="3" y="8" width="474" height="198" rx="12"/>
+            <g class="wire"><path d="M3 48h474M27 27l6 5-6 5m13 0h9"/></g>
+            <text x="88" y="29" style="font-family:Consolas,monospace">/cost</text>
+            <text class="fine" x="401" y="29">Token 用量</text>
+            <g class="wire etched"><path d="M132 72h310M132 113h310M132 154h310"/></g>
+            <text class="fine" x="74" y="73">普通输入</text>
+            <text class="fine" x="74" y="114">缓存读取</text>
+            <text class="fine" x="74" y="155">模型输出</text>
+            <rect class="bolt" x="132" y="147" width="50" height="16" rx="4"/><text x="214" y="155">500</text>
+            <g data-case="1">
+              <rect class="light" x="132" y="65" width="200" height="16" rx="4"/>
+              <text x="374" y="73">2,000</text><text x="149" y="114">0</text>
+              <text class="fine" x="240" y="185">合计 2,500　·　缓存读取占比 0%</text>
+            </g>
+            <g data-case="2 3">
+              <rect class="light" x="132" y="65" width="50" height="16" rx="4"/>
+              <text x="214" y="73">500</text>
+              <rect class="ready" x="132" y="106" width="150" height="16" rx="4"/>
+              <text x="324" y="114">1,500</text>
+            </g>
+            <g data-case="2"><text class="fine" x="240" y="185">合计 2,500　·　缓存读取占比 75%</text></g>
+            <g data-case="3"><text x="240" y="185" style="fill:#ffbe95">缺少单价　·　总费用未知</text></g>
+          </svg>
+        </div>
+        <div class="choices">
+          <label for="one">常规输入</label>
+          <label for="two">命中缓存</label>
+          <label for="three">单价缺失</label>
+        </div>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <p data-case="1"><b>共 2,500 个 Token。</b> 2,000 个输入加 500 个输出。本例没有缓存写入，也没有读取缓存。</p>
+          <p data-case="2"><b>缓存读取占输入的 75%。</b> 1,500 ÷ 2,000 = 75%。分母只算输入，不含 500 个输出。</p>
+          <p data-case="3"><b>总费用未知。</b> 能计数，未必能算出总价。缺少单价时，只能展示已知部分的估算，不能把未知项算作免费。</p>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+  <section id="start" class="guide band" aria-labelledby="start-title">
+    <div>
+      <p class="kicker">使用指南</p>
+      <h2 id="start-title">读懂一次会话的用量</h2>
+      <p class="lead">Lux 随团队项目接入，目前没有公开安装包。以下操作适合已经开通的团队，图中数据仅用于说明计算方式。</p>
+    </div>
+    <ol role="list">
+      <li><span class="step" aria-hidden="true">01</span><h3>查看当前会话</h3>
+        <p>在当前会话输入 <code>/cost</code>。它读取本地计数，无需向模型再发一次请求。另开会话看到的计数可能不同。</p></li>
+      <li><span class="step" aria-hidden="true">02</span><h3>需要做对比时，导出明细</h3>
+        <p>输入 <code>/cost --json</code> 查看结构化数据。总量包含普通输入、缓存写入、缓存读取与模型输出。</p></li>
+      <li><span class="step" aria-hidden="true">03</span><h3>检查估算是否完整</h3>
+        <p>若 <code>costUSD</code> 为 <code>null</code>，总费用尚不确定。<code>knownCostUSD</code> 只汇总已知单价的部分。实际费用以服务账单为准。</p></li>
+    </ol>
+  </section>
+  <section class="band" aria-labelledby="next-title">
+    <p class="kicker">工具选择</p>
+    <h2 id="next-title">编程、回放与配置管理</h2>
+    <div class="more">
+      <a href="downloads.html#lumen"><strong>下载 Lumen CLI</strong><span aria-hidden="true">→</span>
+        <p>需要回放执行过程时，选择适合操作系统的公开版本。</p></a>
+      <a href="switch.html"><strong>了解 Lurus Switch</strong><span aria-hidden="true">→</span>
+        <p>偏好桌面操作时，先体验编程助手的配置切换和快照恢复。</p></a>
+      <a href="products.html#newhub"><strong>查看模型服务</strong><span aria-hidden="true">→</span>
+        <p>了解接入模型、查看价目和核对账单的方式。</p></a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 硅知睿智能科技（烟台）有限公司</span>
+  <div class="links"><a href="index.html">首页</a><a href="products.html">产品与计费</a><a href="index.html?product=lux#contact">联系我们</a><a href="https://beian.miit.gov.cn/">鲁ICP备2026068827号-1</a></div>
+</div></footer>
+</body>
+</html>
