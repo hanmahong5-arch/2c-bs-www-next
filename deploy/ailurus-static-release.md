@@ -1,5 +1,11 @@
 # 公司官网静态发布记录
 
+2026-12-29 发布知识库 3D 图解。首页 SHA-256 为 `add16502af553b30f35017e94c77317491e59a37c389e6bebd71e98b9fe0786d`，旧版位于 `/var/www/ailurus-release-add16502/previous.html`。回滚时恢复首页并保留图解页。已比对公网文件并执行 `python deploy/check-atlas.py https://www.ailurus.top`。本地另运行 `python deploy/check-company.py`。
+
+- [Mint Red Panda](https://mint.gg/free-3d-models/red-panda) 提供 CC0 GLB 和贴图。自定义骨骼权重依赖该模型的坐标，换模型时重新检查。Three.js MIT 许可保存在 three-license.txt。
+- [Poly Haven Studio Small 08](https://polyhaven.com/a/studio_small_08) 提供 CC0 1K HDR。运行 `node deploy/build-atlas.mjs` 将光照系数写入 atlas-light.json 并用 Bun 打包脚本。HDR 仅用于构建。
+- 更新静态图时以 1440 × 960 视口、1.5 倍像素密度和减少动态效果模式打开图解，在画布就绪后隐藏 #legend 并移除 figure 圆角。逐层截取 #space，以 WebP 质量 90 编码，检查三张图与动态图一致。先发布模型和资源，再发布图解页与首页。
+
 2026-12-26 在 durable.html 增加重试策略对照与 JSON 进度导入。SHA-256 为 `6724de499fed2c02f2ab39937b1fe704f328a5f2672e37aa08adbf7ab677b8f8`。回滚时将 `/var/www/ailurus-release-6724de49/previous.html` 恢复为 durable.html。两个域名均已核对，公网 Chrome 独立浏览器上下文完成三种情景的进度转移。兼容 94d1915 的已完成演练。版本 1 校验包含事件文本，修改事件文案前请保留原版本解析与迁移测试。
 
 2026-12-26 发布中断恢复实验室 durable.html。首页 SHA-256 为 `4855001b0bddb94f0e2924bade398d61cbab3dbcfb255feb6c4fef679cb973b8`。恢复旧版时从 `/var/www/ailurus-release-4855001b/previous/` 分别恢复 index.html、library.html、reports.html，保留新页面供已分享链接使用。四份公网文件与本地一致，Chrome 公网三场景验证通过。

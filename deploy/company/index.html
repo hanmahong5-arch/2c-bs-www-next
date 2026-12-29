@@ -330,6 +330,8 @@ html:has(#pilot[open]){overflow:hidden}
 :root{--paper:#faf8f1;--ink:#181915;--orange:#f04412}
 .hero{background:var(--paper)}
 .hero .grid{align-items:center;grid-template-columns:46% 54%;gap:0;min-height:0;padding-block:clamp(60px,min(8vw,11svh),138px)}
+.model-link{display:block;position:relative;mix-blend-mode:multiply}.model-link span{position:absolute;right:0;bottom:-28px;font-size:14px;font-weight:600;border-bottom:1px solid;padding-block:5px}.model-link:hover span{color:#a83b0c}
+@media(max-width:900px){.model-link{padding-bottom:26px}.model-link span{bottom:-8px;font-size:13px}}
 .engraving{width:100%;height:auto;mix-blend-mode:multiply;display:block}
 .hero h1{font-size:clamp(45px,5.05vw,72px);line-height:1.2;letter-spacing:0;margin:24px 0}
 .hero i{display:inline-block;width:.4em;color:var(--orange);font-style:normal}
@@ -447,7 +449,7 @@ html:has(#pilot[open]){overflow:hidden}
         <a href="cost.html">费用测算</a>
       </div>
     </div>
-    <img class="engraving" src="ailurus-circuit.webp" width="1536" height="1024" fetchpriority="high" alt="一只小熊猫走过三层电路板">
+    <a class="model-link" href="atlas.html" aria-label="打开小熊猫三维知识库图解"><img class="engraving" src="ailurus-circuit.webp" width="1536" height="1024" fetchpriority="high" alt="一只小熊猫走过三层电路板"><span>◇　探索 3D 结构　↗</span></a>
   </div>
   <div class="wrap lineup" role="group" aria-label="核心产品">
     <a href="products.html">
