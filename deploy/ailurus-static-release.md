@@ -1,5 +1,11 @@
 # 公司官网静态发布记录
 
+2026-12-29 20:01 UTC 将本地搜索扩展到 17 页，收录 80 个公开入口。首页 SHA-256 为 `a465de2feef7cd01181d29753aaa9d9211eb60d6a16850dc74f99d5de616e660`。在 `deploy/company/` 执行 `sha256sum -c ../releases/2026-12-29-a465de2f.sha256` 可核对 [18 个文件](releases/2026-12-29-a465de2f.sha256)。
+
+- 搜索词在当前页面处理。支持中文问句、分词和全角输入。试算、验收与中断演练默认在新标签页打开搜索结果。图册和进度导入框打开时保留现有对话框操作。单文件回放没有增加外部依赖。
+- 两个域名的 42 个 HTTPS 响应匹配。本地与公网运行 `python deploy/check-finder.py`，在 4 种宽度下分别检查 17 页的触摸操作、推荐入口和焦点。通过 Chrome 验证切换资料后保留试算及演练进度。WebKit 另有触摸关闭后焦点回到文档的问题，需要单独复测。
+- 备份目录为 `/var/www/ailurus-release-a465de2f/`。核对 `previous.sha256` 和 `candidate.sha256`，确认版本后从 `previous/` 逐个原子恢复 17 页，最后恢复首页。保留 `finder-v1.js` 供已打开的页面使用。
+
 2026-12-29 19:39 UTC 优化官网与旧版 New API 的公开静态资源传输。首页内容沿用 `42223831`。官网的 5 个脚本、样式和三维模型从 2,122,431 字节降至 1,335,293 字节。旧入口此次首屏使用的 14 个带版本号的脚本和样式从 7,543,735 字节降至 2,212,396 字节。数据仅计响应正文。
 
 - [官网规则](nginx/ailurus-static-gzip.conf) 位于 `ailurus` 的 HTTPS 服务内、默认静态资源位置之前。[旧入口规则](nginx/ailurus-newapi-gzip.conf) 位于 `ailurus-products-ssl` 的 `location /` 末尾，只对 `newapi.ailurus.top` 对应版本路径开启压缩。保留上游内容替换。合并时检查同名规则，避免重复添加。应用 [Nginx gzip 模块](https://nginx.org/en/docs/http/ngx_http_gzip_module.html) 后先检查配置，再平滑重载。

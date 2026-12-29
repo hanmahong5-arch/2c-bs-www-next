@@ -1,6 +1,6 @@
 """Check encoded and decoded website payloads over HTTPS.
 
-By default only the corporate site's five compressible static assets are fetched.
+By default only the corporate site's listed static assets are fetched.
 Use --legacy to also check the public New API web shell in an isolated guest tab.
 No sign-in or form submission is required.
 """
@@ -17,7 +17,8 @@ from urllib.request import Request, urlopen
 SITE = Path(__file__).resolve().with_name("company")
 WWW = "https://www.ailurus.top"
 LEGACY = "https://newapi.ailurus.top"
-ASSETS = ("atlas-v1.js", "ailurus-v1.glb", "product-v1.css", "share-step-v1.js", "share-step-v1.css")
+ASSETS = ("atlas-v1.js", "ailurus-v1.glb", "product-v1.css", "share-step-v1.js", "share-step-v1.css",
+          "finder-v1.js")
 VERSIONED = re.compile(r"/static/(?:js/(?:async/)?[A-Za-z0-9_-]+[.][a-f0-9]{10}[.]js"
                        r"|css/(?:async/)?[A-Za-z0-9_-]+[.][a-f0-9]{10}[.]css)")
 

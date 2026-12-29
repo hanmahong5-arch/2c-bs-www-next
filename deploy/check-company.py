@@ -113,7 +113,7 @@ def check_transfer(browser, url):
         for _ in range(2):
             upload(data)
             target.click("#confirm")
-            target.locator("dialog").wait_for(state="hidden")
+            target.locator('dialog[aria-labelledby="import-title"]').wait_for(state="hidden")
             assert target.inner_text("#key") == data["key"]
             assert target.inner_text("#writes") == "1"
         target.reload(timeout=35000)
@@ -255,11 +255,11 @@ def check_guides(page):
             assert guide.locator("li").count() == 3
             guide.locator(".shot img").evaluate("img => img.decode()")
             guide.locator(".shot").press("Enter")
-            assert page.locator("dialog").is_visible()
+            assert page.locator('dialog[aria-labelledby="caption"]').is_visible()
             assert page.locator("dialog img").get_attribute("src").endswith(
                 guide.locator(".shot").get_attribute("href"))
             page.keyboard.press("Escape")
-            assert not page.locator("dialog").is_visible()
+            assert not page.locator('dialog[aria-labelledby="caption"]').is_visible()
             assert guide.locator(".shot").evaluate("el=>el===document.activeElement")
             assert page.evaluate("document.documentElement.scrollWidth") == width
         page.locator("#switch figcaption a").tap()
